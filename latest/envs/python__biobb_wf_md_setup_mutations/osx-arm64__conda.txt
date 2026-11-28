@@ -157,7 +157,7 @@ reduce 4.15 py312h1f8763b_4 bioconda
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rpds-py 2026.9.1 py312ha80e978_0 conda-forge
+rpds-py 2026.9.1 py312he24b0df_1 conda-forge
 s2n 1.7.14 he0ce667_1 conda-forge
 scikit-learn 1.9.1 np2py312hda66c2e_1 conda-forge
 scipy 1.18.1 py312hc6ebad4_4 conda-forge

@@ -68,7 +68,7 @@ libfreetype6 2.14.3 h8afe040_2 conda-forge
 libgcc 16.2.0 h13771c8_7 conda-forge
 libgfortran 16.2.0 h7e5c614_7 conda-forge
 libgfortran5 16.2.0 h2539e6c_7 conda-forge
-libglib 2.90.1 h3b42f14_4 conda-forge
+libglib 2.90.2 hb20faa6_0 conda-forge
 libiconv 1.18 h4ae439b_3 conda-forge
 libintl 1.0 h98e67c8_1 conda-forge
 libjpeg-turbo 3.2.1 hd115831_0 conda-forge
@@ -125,7 +125,7 @@ readline 8.3 h000c2f7_1 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rpds-py 2026.9.1 py312h3b11fa5_0 conda-forge
+rpds-py 2026.9.1 py312h9353f30_1 conda-forge
 scipy 1.18.1 py312hbbb90ee_4 conda-forge
 setuptools 84.2.1 pyhe730653_0 conda-forge
 shellingham 1.5.4 pyhd8ed1ab_2 conda-forge

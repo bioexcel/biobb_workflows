@@ -59,7 +59,7 @@ debugpy 1.8.22 py312hdef455b_1 conda-forge
 defusedxml 0.7.1 pyhd8ed1ab_0 conda-forge
 executing 2.3.0 pyhd8ed1ab_0 conda-forge
 fftw 3.3.11 nompi_haf1500d_100 conda-forge
-filelock 4.3.1 pyh5ded981_0 conda-forge
+filelock 4.3.2 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -111,7 +111,7 @@ jupyter 1.1.1 pyhd8ed1ab_1 conda-forge
 jupyter-builder 1.3.1 pyh5ded981_0 conda-forge
 jupyter-lsp 2.3.1 pyhcf101f3_0 conda-forge
 jupyter_client 8.10.0 pyhcf101f3_0 conda-forge
-jupyter_console 6.6.3 pyhd8ed1ab_1 conda-forge
+jupyter_console 6.6.3 pyh5ded981_2 conda-forge
 jupyter_core 5.9.1 pyhc90fa1f_0 conda-forge
 jupyter_events 0.12.1 pyhcf101f3_0 conda-forge
 jupyter_server 2.21.1 pyh5ded981_0 conda-forge
@@ -221,7 +221,7 @@ pexpect 4.9.0 pyhd8ed1ab_1 conda-forge
 pillow 13.0.0 py312h20572eb_1 conda-forge
 pip 26.2.2 pyh8b19718_2 conda-forge
 pixman 0.46.4 h784d473_3 conda-forge
-platformdirs 4.14.8 pyh5ded981_0 conda-forge
+platformdirs 4.14.9 pyh5ded981_0 conda-forge
 plotly 7.2.0 pyhd8ed1ab_0 conda-forge
 pooch 1.9.0 pyhd8ed1ab_0 conda-forge
 prometheus_client 0.26.0 pyhd8ed1ab_0 conda-forge
@@ -259,7 +259,7 @@ rfc3339-validator 0.1.4 pyhd8ed1ab_1 conda-forge
 rfc3986-validator 0.1.1 pyh9f0ad1d_0 conda-forge
 rfc3987-syntax 1.1.0 pyhe01879c_1 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rpds-py 2026.9.1 py312ha80e978_0 conda-forge
+rpds-py 2026.9.1 py312he24b0df_1 conda-forge
 s2n 1.7.14 he0ce667_1 conda-forge
 scikit-learn 1.9.1 np2py312hda66c2e_1 conda-forge
 scipy 1.18.1 py312hc6ebad4_4 conda-forge

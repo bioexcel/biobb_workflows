@@ -135,7 +135,7 @@ readline 8.3 hd6e31c0_1 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rpds-py 2026.9.1 py314h7e8cd81_0 conda-forge
+rpds-py 2026.9.1 py314h7e8cd81_1 conda-forge
 s2n 1.7.6 h7e3ee7f_0 conda-forge
 scikit-learn 1.9.1 np2py314h9e1d7c2_1 conda-forge
 scipy 1.18.1 py314hd3a7d6b_4 conda-forge

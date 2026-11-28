@@ -182,7 +182,7 @@ reportlab 5.1.2 pyh5ded981_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
 rlpycairo 0.4.0 pyh6c17108_0 conda-forge
-rpds-py 2026.9.1 py312hc767a74_0 conda-forge
+rpds-py 2026.9.1 py312hc767a74_1 conda-forge
 s2n 1.7.14 h9f1c1ea_1 conda-forge
 scikit-learn 1.9.1 np2py312h91ec553_1 conda-forge
 scipy 1.13.0 py312hc2bc53b_1 conda-forge

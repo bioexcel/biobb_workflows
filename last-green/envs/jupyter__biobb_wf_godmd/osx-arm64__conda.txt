@@ -32,7 +32,7 @@ biobb_structure_utils 5.3.0 pyhdfd78af_0 bioconda
 biopython 1.88 py312ha053593_2 conda-forge
 bleach 6.4.0 pyhcf101f3_0 conda-forge
 bleach-with-css 6.4.0 hac0b51c_0 conda-forge
-blosc 1.21.7 h8de4e36_2 conda-forge
+blosc 1.21.7 h0a4284f_3 conda-forge
 brotli 1.2.1 hf00d406_1 conda-forge
 brotli-bin 1.2.1 he4a93e4_1 conda-forge
 bzip2 1.0.8 h4e30115_10 conda-forge
@@ -99,7 +99,7 @@ jupyter 1.1.1 pyhd8ed1ab_1 conda-forge
 jupyter-builder 1.3.1 pyh5ded981_0 conda-forge
 jupyter-lsp 2.3.1 pyhcf101f3_0 conda-forge
 jupyter_client 8.10.0 pyhcf101f3_0 conda-forge
-jupyter_console 6.6.3 pyhd8ed1ab_1 conda-forge
+jupyter_console 6.6.3 pyh5ded981_2 conda-forge
 jupyter_core 5.9.1 pyhc90fa1f_0 conda-forge
 jupyter_events 0.12.1 pyhcf101f3_0 conda-forge
 jupyter_server 2.21.1 pyh5ded981_0 conda-forge
@@ -120,7 +120,7 @@ libbrotlicommon 1.2.1 h1dcdb26_1 conda-forge
 libbrotlidec 1.2.1 h5295a6a_1 conda-forge
 libbrotlienc 1.2.1 h2ddc9cb_1 conda-forge
 libcblas 3.11.0 12_hb0561ab_openblas conda-forge
-libcurl 8.23.0 h6651222_0 conda-forge
+libcurl 8.23.0 h48bb406_1 conda-forge
 libcxx 23.1.6 hc645fd0_0 conda-forge
 libdeflate 1.26 h72bfca4_0 conda-forge
 libedit 3.1.20260512 pl5321h26f1114_0 conda-forge
@@ -142,7 +142,7 @@ libintl 1.0 hae62183_1 conda-forge
 libjpeg-turbo 3.2.1 hb001647_0 conda-forge
 liblapack 3.11.0 12_hd9741b5_openblas conda-forge
 liblzma 5.8.3 h8088a28_1 conda-forge
-libnetcdf 4.10.1 nompi_hccae3ad_203 conda-forge
+libnetcdf 4.10.1 nompi_hcb02a8c_204 conda-forge
 libnghttp2 1.71.0 h29223de_0 conda-forge
 libopenblas 0.3.34 openmp_h5e6e99c_1 conda-forge
 libpng 1.6.59 hf5e6511_0 conda-forge
@@ -152,7 +152,7 @@ libraqm 0.11.0 h45af499_0 conda-forge
 libsodium 1.0.22 h74c22ad_3 conda-forge
 libsqlite 3.54.1 hca69786_0 conda-forge
 libssh2 1.11.1 hbf2880b_2 conda-forge
-libtiff 4.7.2 h87d37ca_2 conda-forge
+libtiff 4.7.2 h2d8d499_3 conda-forge
 libwebp-base 1.6.0 h202fb40_1 conda-forge
 libxcb 1.17.0 hbffa61f_3 conda-forge
 libxml2 2.15.4 h550178d_1 conda-forge
@@ -160,7 +160,7 @@ libxml2-16 2.15.4 heb56d2d_1 conda-forge
 libzip 1.12.1 hcd2b5ac_0 conda-forge
 libzlib 1.3.2 h8088a28_3 conda-forge
 llvm-openmp 23.1.6 hdb3d66b_0 conda-forge
-llvmlite 0.50.0 py312h7256de5_1 conda-forge
+llvmlite 0.45.0 py312hc1d2442_0 conda-forge
 lz4-c 1.11.1 ha89b795_0 conda-forge
 markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
 markupsafe 3.0.4 py312h05c94ff_5 conda-forge
@@ -184,8 +184,8 @@ networkx 3.7 pyhc364b38_0 conda-forge
 nlopt 2.11.0 np2py312hd29a785_3 conda-forge
 notebook 7.6.5 pyh5ded981_0 conda-forge
 notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge
-numba 0.68.1 py312h046b616_1 conda-forge
-numpy 2.5.5 py312h5b140a5_1 conda-forge
+numba 0.62.1 py312hd24c766_0 conda-forge
+numpy 2.3.5 py312he281c53_1 conda-forge
 ocl_icd_wrapper_apple 1.0.0 h27ca646_0 conda-forge
 opencl-headers 2025.06.13 hf6b4638_0 conda-forge
 openjpeg 2.5.4 h4d1e80c_2 conda-forge
@@ -202,7 +202,7 @@ pexpect 4.9.0 pyhd8ed1ab_1 conda-forge
 pillow 13.0.0 py312h20572eb_1 conda-forge
 pip 26.2.2 pyh8b19718_2 conda-forge
 pixman 0.46.4 h784d473_3 conda-forge
-platformdirs 4.14.8 pyh5ded981_0 conda-forge
+platformdirs 4.14.9 pyh5ded981_0 conda-forge
 prometheus_client 0.26.0 pyhd8ed1ab_0 conda-forge
 prompt-toolkit 3.0.53 pyha770c72_0 conda-forge
 prompt_toolkit 3.0.53 hd8ed1ab_0 conda-forge
@@ -235,7 +235,7 @@ rfc3339-validator 0.1.4 pyhd8ed1ab_1 conda-forge
 rfc3986-validator 0.1.1 pyh9f0ad1d_0 conda-forge
 rfc3987-syntax 1.1.0 pyhe01879c_1 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rpds-py 2026.9.1 py312ha80e978_0 conda-forge
+rpds-py 2026.9.1 py312he24b0df_1 conda-forge
 s2n 1.7.14 he0ce667_1 conda-forge
 scikit-learn 1.9.1 np2py312hda66c2e_1 conda-forge
 scipy 1.18.1 py312hc6ebad4_4 conda-forge
@@ -278,4 +278,4 @@ yaml 0.2.7 h4c53d1a_0 conda-forge
 zeromq 4.3.5 h6eb0046_12 conda-forge
 zipp 4.1.2 pyh5ded981_0 conda-forge
 zlib-ng 2.3.3 h31dac16_1 conda-forge
-zstd 1.5.7 hf451053_7 conda-forge
+zstd 1.6.0 hc9dc16f_0 conda-forge
