@@ -101,7 +101,7 @@ libprotobuf 7.35.1 h33a1983_4 conda-forge
 libpython 3.12.16 h1b2126f_0_cpython conda-forge
 libsodium 1.0.22 had63097_3 conda-forge
 libsqlite 3.54.1 ha5db789_101 conda-forge
-libtorch 2.14.1 cpu_mkl_h6daab72_104 conda-forge
+libtorch 2.15.0 cpu_mkl_hcb5877d_100 conda-forge
 libuv 1.52.1 ha3d0635_1 conda-forge
 libxml2 2.15.4 h3e44c86_2 conda-forge
 libxml2-16 2.15.4 h44be935_2 conda-forge
@@ -167,7 +167,7 @@ python-gil 3.12.16 hd8ed1ab_0 conda-forge
 python-json-logger 4.2.0 pyhd8ed1ab_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
-pytorch 2.14.1 cpu_mkl_py312_h52fc09d_104 conda-forge
+pytorch 2.15.0 cpu_mkl_py312_h8a25895_100 conda-forge
 pyyaml 6.0.3 py312h9d40a6d_4 conda-forge
 pyzmq 27.3.0 py312h0293f73_1 conda-forge
 readline 8.3 h000c2f7_1 conda-forge
@@ -196,7 +196,7 @@ toml 0.10.2 pyhcf101f3_3 conda-forge
 tomli 2.5.0 pyh5ded981_0 conda-forge
 tomli-w 1.2.0 pyhd8ed1ab_0 conda-forge
 tornado 6.6.1 py312h8be31a5_1 conda-forge
-tox 4.67.16 pyh5ded981_0 conda-forge
+tox 4.67.17 pyh5ded981_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge

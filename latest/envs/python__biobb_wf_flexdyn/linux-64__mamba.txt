@@ -39,7 +39,7 @@ cycler 0.12.1 pyhcf101f3_2 conda-forge
 fftw 3.3.11 nompi_h3b011a4_100 conda-forge
 flex 2.6.4 h58526e2_1004 conda-forge
 flexserv 1.0.2 h9406089_4 bioconda
-fonttools 4.68.0 py312h8b7ec3f_2 conda-forge
+fonttools 4.69.1 py312h8b7ec3f_0 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py312h4c3975b_1 conda-forge
 freetype 2.14.3 ha770c72_2 conda-forge
@@ -47,7 +47,7 @@ gemmi 0.7.5 py312h27102bb_0 conda-forge
 gmp 6.3.0 hfd2156b_3 conda-forge
 gmpy2 2.3.2 py312h04c1168_2 conda-forge
 gromacs 2026.3 nompi_h26635d9_100 conda-forge
-hdf4 4.2.15 h2a13503_7 conda-forge
+hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 2.2.0 nompi_hc529623_100 conda-forge
 idna 3.20 pyh5ded981_0 conda-forge
 imods 1.0.4 h953ea5b_4 bioconda

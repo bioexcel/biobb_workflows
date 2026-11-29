@@ -99,7 +99,7 @@ libpython 3.12.16 ha57cdbe_0_cpython conda-forge
 libsodium 1.0.22 hebe6cf0_3 conda-forge
 libsqlite 3.54.1 h0737f62_101 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
-libtorch 2.14.1 cpu_mkl_hd931567_104 conda-forge
+libtorch 2.15.0 cpu_mkl_hd931567_100 conda-forge
 libuuid 2.42.4 hcfc3c73_1 conda-forge
 libuv 1.52.1 h280c20c_1 conda-forge
 libxcrypt 4.4.38 h280c20c_0 conda-forge
@@ -161,7 +161,7 @@ python-gil 3.12.16 hd8ed1ab_0 conda-forge
 python-json-logger 4.2.0 pyhd8ed1ab_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
-pytorch 2.14.1 cpu_mkl_py312_h161a38f_104 conda-forge
+pytorch 2.15.0 cpu_mkl_py312_h161a38f_100 conda-forge
 pytz 2026.6 pyh5ded981_0 conda-forge
 pyyaml 6.0.3 py312h8b7ec3f_4 conda-forge
 pyzmq 27.3.0 py312h8a5ba0d_1 conda-forge

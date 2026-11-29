@@ -61,7 +61,7 @@ font-ttf-ubuntu 0.83 h77eed37_4 conda-forge
 fontconfig 2.18.4 h4db4eae_0 conda-forge
 fonts-conda-ecosystem 1 0 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
-fonttools 4.68.0 py312h8b7ec3f_2 conda-forge
+fonttools 4.69.1 py312h8b7ec3f_0 conda-forge
 formulaic 1.2.2 pyhd8ed1ab_0 conda-forge
 fqdn 1.6.0 pyh5ded981_0 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
@@ -79,7 +79,7 @@ gsd 5.0.1 h7c397b8_1 conda-forge
 h11 0.16.0 pyhcf101f3_1 conda-forge
 h2 4.4.1 pyhcf101f3_0 conda-forge
 h5py 3.16.0 nompi_py312h7082e50_105 conda-forge
-hdf4 4.2.15 h2a13503_7 conda-forge
+hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 2.2.0 nompi_h918fce0_103 conda-forge
 hole2 2.3.1 h3b12eaf_1 conda-forge
 hpack 4.2.0 pyhd8ed1ab_0 conda-forge
@@ -136,7 +136,6 @@ libffi 3.7.0 h81df57d_1 conda-forge
 libfreetype 2.14.3 ha770c72_2 conda-forge
 libfreetype6 2.14.3 h5e6c136_2 conda-forge
 libgcc 16.2.0 ha9f2e26_7 conda-forge
-libgcc-ng 16.2.0 h69a702a_7 conda-forge
 libgfortran 16.2.0 h69a702a_7 conda-forge
 libgfortran5 16.2.0 h6b99dfc_7 conda-forge
 libglib 2.90.2 hb382ddc_0 conda-forge
@@ -159,7 +158,6 @@ libsodium 1.0.22 hebe6cf0_3 conda-forge
 libsqlite 3.54.1 hf739112_1 conda-forge
 libssh2 1.11.1 h6154650_1 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
-libstdcxx-ng 16.2.0 hdf11a46_7 conda-forge
 libtiff 4.7.2 h6d37cbf_2 conda-forge
 libuuid 2.42.4 hcfc3c73_1 conda-forge
 libwebp-base 1.6.0 hd42ef1d_1 conda-forge

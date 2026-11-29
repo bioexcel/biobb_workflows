@@ -47,7 +47,7 @@ libprotobuf 7.35.1 h8a00109_4 conda-forge
 libpython 3.13.18 hd51c5da_101_cp313 conda-forge
 libsqlite 3.54.1 h0737f62_101 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
-libtorch 2.14.1 cpu_mkl_hd931567_104 conda-forge
+libtorch 2.15.0 cpu_mkl_hd931567_100 conda-forge
 libuuid 2.42.4 hcfc3c73_1 conda-forge
 libuv 1.52.1 h280c20c_1 conda-forge
 libxml2 2.15.4 ha7a5771_2 conda-forge
@@ -82,7 +82,7 @@ python-dateutil 4.0.0 pyh5ded981_0 conda-forge
 python-gil 3.13.18 h4df99d1_101 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python_abi 3.13 9_cp313 conda-forge
-pytorch 2.14.1 cpu_mkl_py313_h809f5cc_104 conda-forge
+pytorch 2.15.0 cpu_mkl_py313_h809f5cc_100 conda-forge
 pytz 2026.6 pyh5ded981_0 conda-forge
 pyyaml 6.0.3 py313h2af15c8_4 conda-forge
 readline 8.3 hd6e31c0_1 conda-forge

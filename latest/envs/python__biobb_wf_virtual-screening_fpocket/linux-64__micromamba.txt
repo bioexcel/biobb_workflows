@@ -35,10 +35,10 @@ font-ttf-ubuntu 0.83 h77eed37_4 conda-forge
 fontconfig 2.18.4 h4db4eae_0 conda-forge
 fonts-conda-ecosystem 1 0 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
-fonttools 4.68.0 py312h8b7ec3f_2 conda-forge
+fonttools 4.69.1 py312h8b7ec3f_0 conda-forge
 fpocket 4.2.2 h7b35b64_0 conda-forge
 freetype 2.14.3 ha770c72_2 conda-forge
-hdf4 4.2.15 h2a13503_7 conda-forge
+hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 1.14.4 nompi_h2d575fe_105 conda-forge
 icu 73.2 h59595ed_0 conda-forge
 idna 3.20 pyh5ded981_0 conda-forge

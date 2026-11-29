@@ -40,14 +40,14 @@ font-ttf-ubuntu 0.83 h77eed37_4 conda-forge
 fontconfig 2.18.4 h0555eca_0 conda-forge
 fonts-conda-ecosystem 1 0 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
-fonttools 4.68.0 py312h9d40a6d_2 conda-forge
+fonttools 4.69.1 py312hb2825a9_0 conda-forge
 formulaic 1.2.2 pyhd8ed1ab_0 conda-forge
 freetype 2.14.3 h694c41f_2 conda-forge
 gemmi 0.7.5 py312h9493144_0 conda-forge
 griddataformats 1.2.0 pyhd8ed1ab_0 conda-forge
 gsd 5.0.1 h97dd0f2_1 conda-forge
 h5py 3.16.0 nompi_py312h8de405c_105 conda-forge
-hdf4 4.2.15 h8138101_7 conda-forge
+hdf4 4.2.15 hbb1a10c_9 conda-forge
 hdf5 1.14.6 nompi_hc8237f9_102 conda-forge
 icu 75.1 h120a0e1_0 conda-forge
 idna 3.20 pyh5ded981_0 conda-forge

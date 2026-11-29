@@ -55,7 +55,7 @@ executing 2.3.0 pyhd8ed1ab_0 conda-forge
 fftw 3.3.11 nompi_h3b011a4_100 conda-forge
 flex 2.6.4 h58526e2_1004 conda-forge
 flexserv 1.0.2 h9406089_4 bioconda
-fonttools 4.68.0 py312h8b7ec3f_2 conda-forge
+fonttools 4.69.1 py312h8b7ec3f_0 conda-forge
 fqdn 1.6.0 pyh5ded981_0 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py312h4c3975b_1 conda-forge
@@ -66,7 +66,7 @@ gmpy2 2.3.2 py312h04c1168_2 conda-forge
 gromacs 2026.3 nompi_h26635d9_100 conda-forge
 h11 0.16.0 pyhcf101f3_1 conda-forge
 h2 4.4.1 pyhcf101f3_0 conda-forge
-hdf4 4.2.15 h2a13503_7 conda-forge
+hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 2.2.0 nompi_hc529623_100 conda-forge
 hpack 4.2.0 pyhd8ed1ab_0 conda-forge
 httpcore 1.0.9 pyh29332c3_0 conda-forge
