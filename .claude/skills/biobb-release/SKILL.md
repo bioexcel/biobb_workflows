@@ -89,19 +89,34 @@ only expected when the wf has `tests/python/MACOS_SKIP` (arm64 falls back to osx
      go away once the biobb release no longer fixes Python (ask; their comment says so);
    - Colab (docs/testing.md §2.4): the notebooks' Colab cell (in the jupyter repos)
      hard-codes `lib/python3.12/site-packages` and creates the env without a Python pin,
-     while Colab runs Python 3.13 (check `meta/colab.txt` on `drift-snapshots`). First
+     while Colab runs Python 3.13 (check `latest/meta/colab.txt` on `drift-snapshots`). First
      dry-run solve the new jupyter envs with `python=<Colab's version>` added (as in
      step 2): on 2026-11-24 biobb_analysis, biobb_mem, biobb_amber, biobb_flexdyn and
      biobb_flexserv still declared `python <3.13`, and pmx pinned `scipy 1.13`. Tell the
      user which envs cannot get Colab's Python with the chosen versions. Then try the fix
      without editing anything: `gh workflow run colab-check.yaml -f try_python_fix=true`
-     (env with Colab's Python + matching paths, test copy only). Agree the cell change
-     with the user before editing the jupyter repos (`grep -rn "python3\." $BIOBB_TUTORIALS/<repo>/*/notebooks`
-     also finds pmx's `gmxlib` path). Once the Colab check passes with the new cell, remove
+     (env with Colab's Python + matching paths, test copy only).
+     Propose a cell that READS Colab's Python when it runs instead of writing `3.13`. Then
+     the next Colab move needs no notebook edits, only builds of the compiled biobb packages
+     for that Python. (No Google roadmap; Colab got 3.11 in Jan 2025, 3.12 in Aug 2025 and
+     3.13 in Aug 2026, about 22 months after each Python release, so 3.14 is likely about
+     Aug 2027; the daily check flags the change.) The `!` lines are IPython shell commands,
+     which substitute `{pyver}`:
+     ```python
+     pyver = "%d.%d" % sys.version_info[:2]  # Colab's Python, read when the cell runs
+     !/usr/local/miniforge/condabin/mamba create -f <repo>/conda_env/environment.yml python={pyver} -y
+     _ = (sys.path.append(f"/usr/local/miniforge/envs/<env>/lib/python{pyver}/site-packages/"))
+     ```
+     Use the same `pyver` wherever a cell builds a `lib/python3.x` path: today only pmx's
+     `gmxlib`, in cells that already check `google.colab` (find them with
+     `grep -rn "python3\." $BIOBB_TUTORIALS/<repo>/*/notebooks`). `try_python_fix` checks
+     the same outcome on the test image (it writes the image's version into the copy);
+     once a cell uses `{pyver}` it changes nothing there. Agree the cell change with the
+     user before editing the jupyter repos. Once the Colab check passes with the new cell, remove
      the `colab-check.yaml` line from `common/drift/known_failures.tsv` (it hides the
      Colab failures from the weekly issue until then);
    - Colab biopython workaround (added by the user in Nov 2026 to md_setup,
-     protein-complex_md_setup and ligand_parameterization): `!pip install biopython==1.86`
+     protein-complex_md_setup, ligand_parameterization and godmd): `!pip install biopython==1.86`
      after the env is created. It works only because the env (3.12) is APPENDED to the
      kernel's `sys.path`. pip puts a Python-3.13 biopython into Colab's own site-packages,
      which comes first and replaces the env's 3.12-compiled `Bio.PDB.ccealign` (the first

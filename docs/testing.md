@@ -523,7 +523,10 @@ virtual-screening. For those, the `python3.12` path in the cell does not exist a
 
 **The fix** (in the jupyter repos, at the release): create the env with Colab's Python
 (`mamba create -f ... python=3.13 -y`) and use the matching `lib/python3.13/` paths in the
-Colab cell and in the cells that build paths from it (pmx `gmxlib`). The Colab check can
+Colab cell and in the cells that build paths from it (pmx `gmxlib`). Better: read the
+version when the cell runs (`pyver = "%d.%d" % sys.version_info[:2]`, then
+`python={pyver}` and `lib/python{pyver}/`), so the next Colab move (3.14, likely about
+August 2027) needs no notebook edits (release skill, step 3). The Colab check can
 try exactly this on its test copy first: `gh workflow run colab-check.yaml -f
 try_python_fix=true`.
 
