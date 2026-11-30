@@ -23,7 +23,7 @@ biobb_model 5.3.0 pyhdfd78af_0 bioconda
 biobb_structure_checking 3.16.4 pyh84cbfca_0 bioconda
 biobb_structure_utils 5.3.0 pyhdfd78af_0 bioconda
 biopython 1.88 py312ha053593_2 conda-forge
-blosc 1.21.7 h8de4e36_2 conda-forge
+blosc 1.21.7 h0a4284f_3 conda-forge
 brotli 1.2.1 hf00d406_1 conda-forge
 brotli-bin 1.2.1 he4a93e4_1 conda-forge
 bzip2 1.0.8 h4e30115_10 conda-forge
@@ -74,7 +74,7 @@ libbrotlicommon 1.2.1 h1dcdb26_1 conda-forge
 libbrotlidec 1.2.1 h5295a6a_1 conda-forge
 libbrotlienc 1.2.1 h2ddc9cb_1 conda-forge
 libcblas 3.11.0 12_hb0561ab_openblas conda-forge
-libcurl 8.23.0 h6651222_0 conda-forge
+libcurl 8.23.0 h48bb406_1 conda-forge
 libcxx 23.1.6 hc645fd0_0 conda-forge
 libdeflate 1.26 h72bfca4_0 conda-forge
 libedit 3.1.20260512 pl5321h26f1114_0 conda-forge
@@ -94,7 +94,7 @@ libintl 1.0 hae62183_1 conda-forge
 libjpeg-turbo 3.2.1 hb001647_0 conda-forge
 liblapack 3.11.0 12_hd9741b5_openblas conda-forge
 liblzma 5.8.3 h8088a28_1 conda-forge
-libnetcdf 4.10.1 nompi_hccae3ad_203 conda-forge
+libnetcdf 4.10.1 nompi_hcb02a8c_204 conda-forge
 libnghttp2 1.71.0 h29223de_0 conda-forge
 libopenblas 0.3.34 openmp_h5e6e99c_1 conda-forge
 libpng 1.6.59 hf5e6511_0 conda-forge
@@ -103,7 +103,7 @@ libpython 3.12.16 h0677fcb_0_cpython conda-forge
 libraqm 0.11.0 h45af499_0 conda-forge
 libsqlite 3.54.1 h9f98c0b_1 conda-forge
 libssh2 1.11.1 hbf2880b_2 conda-forge
-libtiff 4.7.2 h87d37ca_2 conda-forge
+libtiff 4.7.2 h2d8d499_3 conda-forge
 libwebp-base 1.6.0 h202fb40_1 conda-forge
 libxcb 1.17.0 hbffa61f_3 conda-forge
 libxml2 2.15.4 h70d4af1_2 conda-forge
@@ -111,7 +111,7 @@ libxml2-16 2.15.4 ha49afa4_2 conda-forge
 libzip 1.12.1 hcd2b5ac_0 conda-forge
 libzlib 1.3.2 h8088a28_3 conda-forge
 llvm-openmp 23.1.6 hdb3d66b_0 conda-forge
-llvmlite 0.50.0 py312h7256de5_1 conda-forge
+llvmlite 0.50.0 py312h7d94360_2 conda-forge
 lz4-c 1.11.1 ha89b795_0 conda-forge
 markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
 matplotlib-base 3.11.2 py312h11997a8_1 conda-forge
@@ -185,4 +185,4 @@ xorg-libxext 1.3.7 hb001647_1 conda-forge
 xorg-libxt 1.3.1 hb001647_1 conda-forge
 yaml 0.2.7 h4c53d1a_0 conda-forge
 zlib-ng 2.3.3 h31dac16_1 conda-forge
-zstd 1.5.7 hf451053_7 conda-forge
+zstd 1.6.0 hc9dc16f_0 conda-forge

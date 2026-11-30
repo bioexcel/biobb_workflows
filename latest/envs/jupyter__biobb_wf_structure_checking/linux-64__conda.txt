@@ -175,6 +175,7 @@ mdurl 0.1.2 pyhd8ed1ab_1 conda-forge
 mistune 3.4.0 pyh5ded981_0 conda-forge
 mkl 2026.2.1 hd2095e1_11 conda-forge
 modeller 10.8 py312h9bf148f_0 salilab
+molviewspec 1.8.1 pyhd8ed1ab_0 conda-forge
 mpc 1.4.1 ha2cb11d_0 conda-forge
 mpfr 4.2.2 ha2cb11d_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
@@ -187,7 +188,6 @@ ncurses 6.6 hdb14827_1 conda-forge
 nest-asyncio2 1.7.4 pyh5ded981_0 conda-forge
 netcdf-fortran 4.6.4 nompi_h52816da_102 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
-nglview 4.0 pyh309af5b_0 conda-forge
 nlopt 2.11.0 np2py312h1193b9d_3 conda-forge
 notebook 7.6.5 pyh5ded981_0 conda-forge
 notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge

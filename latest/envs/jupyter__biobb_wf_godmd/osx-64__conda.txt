@@ -160,7 +160,7 @@ libxml2-16 2.15.4 h8376fb4_1 conda-forge
 libzip 1.12.1 h99362d9_0 conda-forge
 libzlib 1.3.2 hbb4bfdb_3 conda-forge
 llvm-openmp 23.1.6 h8c1e6b9_0 conda-forge
-llvmlite 0.45.0 py312h9f67ac4_0 conda-forge
+llvmlite 0.50.0 py312h5bb5e84_2 conda-forge
 lz4-c 1.11.1 h484783a_0 conda-forge
 markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
 markupsafe 3.0.4 py312h9d40a6d_5 conda-forge
@@ -184,8 +184,8 @@ networkx 3.7 pyhc364b38_0 conda-forge
 nlopt 2.11.0 np2py312hfa968ca_3 conda-forge
 notebook 7.6.5 pyh5ded981_0 conda-forge
 notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge
-numba 0.62.1 py312hae945ca_0 conda-forge
-numpy 2.3.5 py312hb34da66_1 conda-forge
+numba 0.68.1 py312h9a5cd42_1 conda-forge
+numpy 2.5.5 py312h722b997_1 conda-forge
 ocl_icd_wrapper_apple 1.0.0 hbcb3906_0 conda-forge
 opencl-headers 2025.06.13 hcc62823_0 conda-forge
 openjpeg 2.5.4 he4eae51_1 conda-forge

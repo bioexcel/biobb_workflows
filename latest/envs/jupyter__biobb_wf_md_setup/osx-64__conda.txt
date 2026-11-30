@@ -36,7 +36,7 @@ biobb_structure_utils 5.3.0 pyhdfd78af_0 bioconda
 biopython 1.88 py312h6ea13a3_2 conda-forge
 bleach 6.4.0 pyhcf101f3_0 conda-forge
 bleach-with-css 6.4.0 hac0b51c_0 conda-forge
-blosc 1.21.7 h4a00637_2 conda-forge
+blosc 1.21.7 h857728b_3 conda-forge
 brotli 1.2.1 ha9642f3_1 conda-forge
 brotli-bin 1.2.1 h086410e_1 conda-forge
 bzip2 1.0.8 h374f1ed_10 conda-forge
@@ -124,7 +124,7 @@ libbrotlicommon 1.2.1 he0616a4_1 conda-forge
 libbrotlidec 1.2.1 h4a2f56c_1 conda-forge
 libbrotlienc 1.2.1 h3d41943_1 conda-forge
 libcblas 3.11.0 12_h9b27e0a_openblas conda-forge
-libcurl 8.23.0 h5318221_0 conda-forge
+libcurl 8.23.0 h133525a_1 conda-forge
 libcxx 23.1.6 h88b51c2_0 conda-forge
 libdeflate 1.26 hb7db194_0 conda-forge
 libedit 3.1.20260512 pl5321hba2e2ab_0 conda-forge
@@ -144,7 +144,7 @@ libintl 1.0 h98e67c8_1 conda-forge
 libjpeg-turbo 3.2.1 hd115831_0 conda-forge
 liblapack 3.11.0 12_h859234e_openblas conda-forge
 liblzma 5.8.3 hbb4bfdb_1 conda-forge
-libnetcdf 4.10.1 nompi_h3bd0c3d_203 conda-forge
+libnetcdf 4.10.1 nompi_h1c1b53a_204 conda-forge
 libnghttp2 1.71.0 h180c657_0 conda-forge
 libopenblas 0.3.34 openmp_h5c7ac21_1 conda-forge
 libpng 1.6.59 h4382c61_0 conda-forge
@@ -154,7 +154,7 @@ libraqm 0.11.0 h1888d0e_0 conda-forge
 libsodium 1.0.22 had63097_3 conda-forge
 libsqlite 3.54.1 h84a4c17_1 conda-forge
 libssh2 1.11.1 hd53bb72_2 conda-forge
-libtiff 4.7.2 h293186d_2 conda-forge
+libtiff 4.7.2 h1fb3b34_3 conda-forge
 libwebp-base 1.6.0 hb276fe9_1 conda-forge
 libxcb 1.17.0 h2478c6c_3 conda-forge
 libxml2 2.15.4 h10ed765_2 conda-forge
@@ -162,7 +162,7 @@ libxml2-16 2.15.4 h80a421c_2 conda-forge
 libzip 1.12.1 h99362d9_0 conda-forge
 libzlib 1.3.2 hbb4bfdb_3 conda-forge
 llvm-openmp 23.1.6 h8c1e6b9_0 conda-forge
-llvmlite 0.50.0 py312h48412d1_1 conda-forge
+llvmlite 0.50.0 py312h5bb5e84_2 conda-forge
 lz4-c 1.11.1 h484783a_0 conda-forge
 markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
 markupsafe 3.0.4 py312h9d40a6d_5 conda-forge
@@ -286,4 +286,4 @@ yaml 0.2.7 h5a9b756_0 conda-forge
 zeromq 4.3.5 h5dbc3f3_12 conda-forge
 zipp 4.1.2 pyh5ded981_0 conda-forge
 zlib-ng 2.3.3 h646e873_1 conda-forge
-zstd 1.5.7 hbc1a06c_7 conda-forge
+zstd 1.6.0 h7710f1d_0 conda-forge

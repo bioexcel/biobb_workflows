@@ -6,4 +6,4 @@ biobb_amber==5.3.1
 biobb_structure_checking=3.16.2
 modeller
 jupyter
-nglview<=4.0
+molviewspec>=1.8
