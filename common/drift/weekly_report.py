@@ -55,6 +55,9 @@ def nice_date(iso):
 
 BAD = {"failure", "timed_out", "startup_failure"}
 BOT_STARTED = {"colab-check.yaml"}  # also counts its runs started by drift-daily.yaml
+# jobs that pick what to test (detect.yaml in the flavour tests, "Select notebooks" in the
+# Colab and Mac checks): a failure is reported, a success is not a passed test
+HELPER_JOBS = ("Detect workflows", "Select notebooks")
 KNOWN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_failures.tsv")
 
 
@@ -101,7 +104,7 @@ def jobs(repo, run_id):
     failed, cancelled, ok = {}, {}, 0
     for j in js:
         name = j["name"].split(" / ")[0]
-        if name.startswith("Detect workflows"):
+        if name.startswith(HELPER_JOBS):
             if j["conclusion"] in BAD:
                 failed[name] = j["url"]
             continue
