@@ -6,9 +6,9 @@
 # Keep the biobb_* versions in sync with workflow.env.yml and the container_image tags
 # (checked by common/python/check_versions.py).
 
-biobb_pmx==5.3.0
-biobb_gromacs==5.3.2
-biobb_analysis==5.3.0
+biobb_pmx==5.4.0
+biobb_gromacs==5.4.0
+biobb_analysis==5.4.0
 
 # non-biobb python dependencies
 scipy==1.13

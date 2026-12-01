@@ -22,7 +22,7 @@ step0_trjconv:
     dt: 1
     output_name: frame
     output_type: pdb
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step1_pmx_mutate:
   paths:
@@ -36,7 +36,7 @@ step2_gmx_pdb2gmx:
     output_top_zip_path: mut_gmx.top.zip
   properties:
     force_field: amber99sb-star-ildn-mut
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step3_pmx_gentop:
   paths:
@@ -55,7 +55,7 @@ step4_gmx_makendx:
       0 & ! 19
 
       name 20 FREEZE'
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step5_gmx_grompp:
   paths:
@@ -74,7 +74,7 @@ step5_gmx_grompp:
       nstcalcenergy: 1
       freezegrps: FREEZE
       freezedim: Y Y Y
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step6_gmx_mdrun:
   paths:
@@ -84,7 +84,7 @@ step6_gmx_mdrun:
     output_edr_path: emout.edr
     output_log_path: emout.log
   properties:
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step7_gmx_grompp:
   paths:
@@ -99,7 +99,7 @@ step7_gmx_grompp:
       nstcomm: 1
       nstcalcenergy: 1
       dt: 0.001
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step8_gmx_mdrun:
   paths:
@@ -109,7 +109,7 @@ step8_gmx_mdrun:
     output_edr_path: eqout.edr
     output_log_path: eqout.log
   properties:
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step9_gmx_grompp:
   paths:
@@ -128,7 +128,7 @@ step9_gmx_grompp:
       sc-alpha: 0.3
       sc-coul: 'yes'
       sc-sigma: 0.25
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step10_gmx_mdrun:
   paths:
@@ -139,7 +139,7 @@ step10_gmx_mdrun:
     output_log_path: ti.log
     output_dhdl_path: ti_dhdl.xvg
   properties:
-    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.3.2--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_gromacs:5.4.0--pyhdfd78af_0
     container_path: singularity
 step11_pmx_analyse:
   paths:

@@ -43,6 +43,9 @@ Only packages listed in "versions" are touched. When a new version has several i
 or builds (biobb_analysis 5.3.0 has a gromacs image and a cpptraj one) the script keeps
 the same kind of build ("family": the build string without its trailing _N); if that is
 impossible it stops and asks for an override instead of guessing.
+A file already at the release version keeps its exact image/build, unless an override
+names it: that is how a rebuild of the same version goes in
+("biobb_pmx:5.4.0--pyhdfd78af_0": "5.4.0--pyhdfd78af_1").
 
 Stdlib only. Network: api.anaconda.org, quay.io, depot.galaxyproject.org (public, no auth).
 """
@@ -261,7 +264,11 @@ def plan(versions, overrides, files):
                 continue
             seen.add((kind, pkg, ver, build))
             new = versions[pkg]
-            if ver == new:  # same version: keep the exact image/build already used
+            if ver == new:  # same version: keep the exact image/build already used,
+                # unless an override names it (a rebuild of the same version, e.g. _0 -> _1)
+                key = f"{pkg}:{ver}--{build}" if kind == "image" else f"{pkg}=={ver}={build}"
+                if build and key in overrides:
+                    mapping[(kind, pkg, ver, build)] = overrides[key]
                 continue
             if kind == "conda" or (kind == "pin" and not build):
                 if ver != new:
