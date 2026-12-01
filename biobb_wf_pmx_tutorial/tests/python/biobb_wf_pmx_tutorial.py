@@ -1,6 +1,7 @@
 import pytest
 import glob
 import os
+import sys
 import zipfile
 from biobb_common.configuration import settings
 from biobb_common.tools import file_utils as fu
@@ -60,7 +61,7 @@ def step1_pmx_mutate(config, pdb_path, ensemble, mutation, system=None):
 
     paths['step1_pmx_mutate']['input_structure_path'] = f'./{ensemble}/{pdb_path}'  # <-- ensemble subdir
     prop['step1_pmx_mutate']['mutation_list'] = mutation
-    prop['step1_pmx_mutate']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python3.12/site-packages/pmx/data/mutff/'
+    prop['step1_pmx_mutate']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python%d.%d/site-packages/pmx/data/mutff/' % sys.version_info[:2]
     pmxmutate(**paths["step1_pmx_mutate"], properties=prop["step1_pmx_mutate"])
 
     assert fx.not_empty(paths["step1_pmx_mutate"]["output_structure_path"])
@@ -74,7 +75,7 @@ def step2_gmx_pdb2gmx(config, pdb_path, ensemble, mutation, system=None):
     prop = conf.get_prop_dic(prefix=os.path.join(ensemble, pdb_name), global_log=global_log)
     paths = conf.get_paths_dic(prefix=os.path.join(ensemble, pdb_name))
 
-    prop['step2_gmx_pdb2gmx']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python3.12/site-packages/pmx/data/mutff/'
+    prop['step2_gmx_pdb2gmx']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python%d.%d/site-packages/pmx/data/mutff/' % sys.version_info[:2]
     pdb2gmx(**paths["step2_gmx_pdb2gmx"], properties=prop["step2_gmx_pdb2gmx"])
 
     assert fx.not_empty(paths["step2_gmx_pdb2gmx"]["output_gro_path"])
@@ -89,7 +90,7 @@ def step3_pmx_gentop(config, pdb_path, ensemble, mutation, system=None):
     prop = conf.get_prop_dic(prefix=os.path.join(ensemble, pdb_name), global_log=global_log)
     paths = conf.get_paths_dic(prefix=os.path.join(ensemble, pdb_name))
 
-    prop['step3_pmx_gentop']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python3.12/site-packages/pmx/data/mutff/'
+    prop['step3_pmx_gentop']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python%d.%d/site-packages/pmx/data/mutff/' % sys.version_info[:2]
     pmxgentop(**paths["step3_pmx_gentop"], properties=prop["step3_pmx_gentop"])
 
     assert fx.not_empty(paths["step3_pmx_gentop"]["output_top_zip_path"])
@@ -116,7 +117,7 @@ def step5_gmx_grompp(config, pdb_path, ensemble, mutation, system=None):
     prop = conf.get_prop_dic(prefix=os.path.join(ensemble, pdb_name), global_log=global_log)
     paths = conf.get_paths_dic(prefix=os.path.join(ensemble, pdb_name))
 
-    prop['step5_gmx_grompp']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python3.12/site-packages/pmx/data/mutff/'
+    prop['step5_gmx_grompp']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python%d.%d/site-packages/pmx/data/mutff/' % sys.version_info[:2]
     grompp(**paths["step5_gmx_grompp"], properties=prop["step5_gmx_grompp"])
 
     assert fx.not_empty(paths["step5_gmx_grompp"]["output_tpr_path"])
@@ -150,7 +151,7 @@ def step7_gmx_grompp(config, pdb_path, ensemble, mutation, system=None):
     if ensemble == 'stateA':
         paths['step7_gmx_grompp']['input_gro_path'] = paths['step2_gmx_pdb2gmx']['output_gro_path']
 
-    prop['step7_gmx_grompp']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python3.12/site-packages/pmx/data/mutff/'
+    prop['step7_gmx_grompp']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python%d.%d/site-packages/pmx/data/mutff/' % sys.version_info[:2]
     grompp(**paths["step7_gmx_grompp"], properties=prop["step7_gmx_grompp"])
 
     assert fx.not_empty(paths["step7_gmx_grompp"]["output_tpr_path"])
@@ -180,7 +181,7 @@ def step9_gmx_grompp(config, pdb_path, ensemble, mutation, system=None):
     prop = conf.get_prop_dic(prefix=os.path.join(ensemble, pdb_name), global_log=global_log)
     paths = conf.get_paths_dic(prefix=os.path.join(ensemble, pdb_name))
 
-    prop['step9_gmx_grompp']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python3.12/site-packages/pmx/data/mutff/'
+    prop['step9_gmx_grompp']['gmx_lib'] = os.getenv('CONDA_PREFIX') + '/lib/python%d.%d/site-packages/pmx/data/mutff/' % sys.version_info[:2]
     grompp(**paths["step9_gmx_grompp"], properties=prop["step9_gmx_grompp"])
 
     assert fx.not_empty(paths["step9_gmx_grompp"]["output_tpr_path"])

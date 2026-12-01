@@ -72,11 +72,12 @@ integration), then `pmx_analyse` (FDTI) over the collected dhdl files.
   those pre-computed zips** (per the notebook comment the tutorial computes
   only one transition, so the FDTI analysis uses values from a real snase
   run) instead of the dhdl files its own TI runs write.
-- **python 3.12 path**: `python/workflow.py` and the notebook hardcode the
-  pmx force-field lib under `$CONDA_PREFIX/lib/python3.12/site-packages/pmx/
-  data/mutff/` — the image env must resolve to python 3.12 (as the CI env
-  does). The `python3.10` paths in `docker/workflow.yml` are dead config
-  (overridden by `workflow.py` at runtime).
+- **pmx force-field path**: `python/workflow.py`, the python test and the
+  notebook build `$CONDA_PREFIX/lib/python<version>/site-packages/pmx/data/
+  mutff/` from the running Python, so the image env may have any Python (it
+  got 3.13 with release 2026.2, where the old fixed `python3.12` path broke
+  the docker e2e). The `python3.12` paths in `docker/workflow.yml` are dead
+  config (overridden by `workflow.py` at runtime).
 - **docker/jupyter validate the published state**: the image build picks up
   `main` content at build time, not unpushed edits (the executed notebook
   comes from the submodule/clone, not the copy baked into the image).
