@@ -1,6 +1,9 @@
 {
   "versions": {
+    "biobb_analysis": "5.4.0",
     "biobb_chemistry": "5.4.0",
+    "biobb_common": "5.4.0",
+    "biobb_dna": "5.4.0",
     "biobb_io": "5.4.0"
   },
   "overrides": {}

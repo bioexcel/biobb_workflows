@@ -11,7 +11,7 @@ step1_cpptraj_average:
     output_cpptraj_path: output.average.pdb
   properties:
     format: pdb
-    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: singularity
 
 step2_cpptraj_rms_first:
@@ -22,7 +22,7 @@ step2_cpptraj_rms_first:
     output_cpptraj_path: output.rmsf.dat
   properties:
     reference: first
-    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: singularity
 
 step3_cpptraj_rms_average:
@@ -33,7 +33,7 @@ step3_cpptraj_rms_average:
     output_cpptraj_path: output.rmsav.dat
   properties:
     reference: average
-    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: singularity
 
 step4_cpptraj_bfactor:
@@ -44,7 +44,7 @@ step4_cpptraj_bfactor:
     output_cpptraj_path: output.bfactor.dat
   properties:
     reference: first
-    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: singularity
 
 step5_cpptraj_rgyr:
@@ -54,7 +54,7 @@ step5_cpptraj_rgyr:
     input_traj_path: file:trajectory.nc
     output_cpptraj_path: output.rgyr.dat
   properties:
-    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: singularity
 
 step6_cpptraj_convert:
@@ -65,7 +65,7 @@ step6_cpptraj_convert:
     output_cpptraj_path: output.traj.trr
   properties:
     format: trr
-    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: singularity
 
 step7_gmx_cluster:
@@ -77,6 +77,6 @@ step7_gmx_cluster:
     output_cluster_log_path: output.cluster.log
   properties:
     cutoff: 0.2
-    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: https://depot.galaxyproject.org/singularity/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: singularity
 

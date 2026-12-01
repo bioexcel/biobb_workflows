@@ -99,10 +99,10 @@ process SAVE_BFACTOR {
     tag "${meta.id}"
     label 'process_single'
 
-    conda 'bioconda::biobb_common=5.3.1'
+    conda 'bioconda::biobb_common=5.4.0'
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/biobb_common:5.3.1--pyhdfd78af_0'
-        : 'quay.io/biocontainers/biobb_common:5.3.1--pyhdfd78af_0'}"
+        ? 'https://depot.galaxyproject.org/singularity/biobb_common:5.4.0--pyhdfd78af_0'
+        : 'quay.io/biocontainers/biobb_common:5.4.0--pyhdfd78af_0'}"
 
     input:
     tuple val(meta), path(structure), path(bfactors)
@@ -147,10 +147,10 @@ process SAVE_CLUSTERS {
     tag "${meta.id}"
     label 'process_single'
 
-    conda 'bioconda::biobb_common=5.3.1'
+    conda 'bioconda::biobb_common=5.4.0'
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/biobb_common:5.3.1--pyhdfd78af_0'
-        : 'quay.io/biocontainers/biobb_common:5.3.1--pyhdfd78af_0'}"
+        ? 'https://depot.galaxyproject.org/singularity/biobb_common:5.4.0--pyhdfd78af_0'
+        : 'quay.io/biocontainers/biobb_common:5.4.0--pyhdfd78af_0'}"
 
     input:
     tuple val(meta), path(cluster_log)

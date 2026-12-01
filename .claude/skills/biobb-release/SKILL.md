@@ -167,6 +167,20 @@ only expected when the wf has `tests/python/MACOS_SKIP` (arm64 falls back to osx
      Keep it only for a notebook whose env still cannot get Colab's Python, and there make
      its version match the env's biopython (`conda list -n <env> biopython` in the solve).
      It does not help for other 3.12-compiled modules (MDAnalysis, mdtraj);
+   - Colab manual instructions in the notebooks ("uncomment when running in google colab"):
+     the Colab check runs the cells as they are, so a commented-out Colab line makes the
+     notebook fail even when the env installs with Colab's Python (dna_helparms: Curves+
+     writes nothing without `stdlib_path`, then 65 cells fail in a cascade). Make each one
+     automatic, in the batch's jupyter repos, next to the `pyver` cell fix:
+     `if 'google.colab' in sys.modules:` + the line (`sys` is imported by the Colab setup
+     cell, which runs everywhere). Find them per notebook, skipping the `.web`/`.docs`
+     copies: cells whose lines mention colab with "uncomment", "comment", "don't execute"
+     or "ALWAYS". State on 2026-12-01 (`dna_helparms` done): amber ×4 (`AMBERHOME`, plus
+     `mpi_bin` lines "comment in google colab"), cmip and structure_checking (`AMBERHOME`),
+     flexdyn ×2 and flexserv (`%env CONDA_PREFIX=...`), haddock ×4 (cells that must not run
+     in Colab: skip them with the same `if`, or `import pytraj`). Each notebook's fix goes
+     in its own batch; re-run `colab-check.yaml -f try_python_fix=true` after the push to
+     `main` of the jupyter repo (the check reads the repo's `main`, not this branch).
    - `docker/VERSION` was set to `$LABEL` by `apply --docker-version`.
 4. Markdown files are not edited by the script; `scan` lists those quoting versions:
    update READMEs only where a version is part of an instruction.
