@@ -1,0 +1,7 @@
+{
+  "versions": {
+    "biobb_chemistry": "5.4.0",
+    "biobb_io": "5.4.0"
+  },
+  "overrides": {}
+}
