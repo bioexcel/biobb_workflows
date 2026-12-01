@@ -7,5 +7,7 @@
     "biobb_io": "5.4.0",
     "biobb_pmx": "5.4.0"
   },
-  "overrides": {}
+  "overrides": {
+    "biobb_pmx:5.4.0--pyhdfd78af_0": "5.4.0--pyhdfd78af_1"
+  }
 }
