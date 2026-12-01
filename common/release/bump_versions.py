@@ -27,6 +27,9 @@ Subcommands:
                             can every image tag / build pin be mapped without guessing?
   apply FILE [--jupyter] [--docker-version LABEL] [--dry-run]
                             rewrite the files; prints what changed per workflow
+Every subcommand takes --wf WF[,WF...] (repeatable; "md_setup" or "biobb_wf_md_setup"):
+only those workflow folders and their jupyter repos are read or edited, so a release can
+go out in batches (the three amber workflows share one jupyter repo: always together).
 
 Release file (JSON, written by `latest`, edited by hand or by the agent):
   {
@@ -66,8 +69,15 @@ UA = {"User-Agent": "biobb-workflows-release-script"}
 
 
 # ----------------------------------------------------------------------------- files
-def workflows():
+SELECTED = None  # --wf: only these workflow folders (and their jupyter repos); None = all
+
+
+def all_workflows():
     return sorted(d for d in os.listdir(ROOT) if d.startswith("biobb_wf_") and os.path.isdir(os.path.join(ROOT, d)))
+
+
+def workflows():
+    return [w for w in all_workflows() if SELECTED is None or w in SELECTED]
 
 
 # The jupyter tutorial repos are edited in their own checkouts, never through this repo's
@@ -76,17 +86,47 @@ def workflows():
 TUTORIALS = os.environ.get("BIOBB_TUTORIALS") or os.path.join(os.path.dirname(ROOT), "tutorials")
 
 
-def jupyter_env_files():
-    """The env files of each jupyter repo, in its checkout under TUTORIALS (one per repo:
-    the three amber sub-wfs share biobb_wf_amber).
-    returns ([files to edit], {repo_url: [all submodule paths]})."""
+def jupyter_repos():
+    """{repo_url: [workflow folders whose <wf>/jupyter submodule points to it]}."""
     cp = configparser.ConfigParser()
     cp.read(os.path.join(ROOT, ".gitmodules"))
     by_url = {}
     for sec in cp.sections():
         path, url = cp[sec].get("path", ""), cp[sec].get("url", "")
         if path.endswith("/jupyter"):
-            by_url.setdefault(url, []).append(path)
+            by_url.setdefault(url, []).append(path.split("/", 1)[0])
+    return by_url
+
+
+def select(names):
+    """Set SELECTED from --wf values ("md_setup" or "biobb_wf_md_setup", comma lists ok).
+    Workflows sharing a jupyter repo (the three amber ones) must be released together: the
+    repo's env file (and the Docker images built from it) serves all of them."""
+    global SELECTED
+    known = all_workflows()
+    want = set()
+    for n in (x.strip().rstrip("/") for v in names for x in v.split(",")):
+        if not n:
+            continue
+        wf = n if n.startswith("biobb_wf_") else "biobb_wf_" + n
+        if wf not in known:
+            sys.exit(f"ERROR: --wf {n}: no folder {wf} (known: {', '.join(w[9:] for w in known)})")
+        want.add(wf)
+    for url, wfs in jupyter_repos().items():
+        missing = sorted(set(wfs) - want)
+        if want & set(wfs) and missing:
+            sys.exit(f"ERROR: {', '.join(sorted(want & set(wfs)))} shares the jupyter repo {url} "
+                     f"with {', '.join(missing)}: add {'it' if len(missing) == 1 else 'them'} to "
+                     "--wf (one env file serves all of them, so they are released together)")
+    SELECTED = sorted(want)
+    print(f"only {len(SELECTED)} workflow(s): {', '.join(w[9:] for w in SELECTED)}\n")
+
+
+def jupyter_env_files():
+    """The env files of each jupyter repo, in its checkout under TUTORIALS (one per repo:
+    the three amber sub-wfs share biobb_wf_amber); with --wf only the selected ones' repos.
+    returns ([files to edit], {repo_url: [workflow folders]})."""
+    by_url = {u: w for u, w in jupyter_repos().items() if SELECTED is None or set(w) & set(SELECTED)}
     files = []
     for url in sorted(by_url):
         repo = os.path.join(TUTORIALS, url.rstrip("/").split("/")[-1].removesuffix(".git"))
@@ -123,7 +163,10 @@ def rel(p):
 
 
 def wf_of(p):
-    return rel(p).split(os.sep, 1)[0]
+    r = rel(p)
+    if r.startswith(".."):  # a jupyter repo checkout under TUTORIALS
+        return "tutorials/" + os.path.relpath(p, TUTORIALS).split(os.sep, 1)[0]
+    return r.split(os.sep, 1)[0]
 
 
 def occurrences(path):
@@ -288,7 +331,7 @@ def cmd_scan(args):
     for f in files:
         for kind, pkg, ver, build in occurrences(f):
             by_pkg.setdefault(pkg, {}).setdefault(ver, set()).add(wf_of(f))
-    print(f"{'package':28} versions written (number of workflows)")
+    print(f"{'package':28} versions written (number of folders: workflows, tutorial repos)")
     for pkg in sorted(by_pkg):
         vs = by_pkg[pkg]
         line = ", ".join(f"{v} ({len(w)})" for v, w in sorted(vs.items(), key=lambda x: vtuple(x[0])))
@@ -425,21 +468,28 @@ def cmd_apply(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("scan")
+    wf = argparse.ArgumentParser(add_help=False)
+    wf.add_argument("--wf", action="append", default=[], metavar="WF[,WF...]",
+                    help="only these workflows (folder name, with or without biobb_wf_; "
+                         "repeat or comma-separate); default: all")
+    s = sub.add_parser("scan", parents=[wf])
     s.add_argument("--jupyter", action="store_true", help="include the jupyter env files")
     s.add_argument("-v", "--verbose", action="store_true")
-    s = sub.add_parser("latest")
+    s = sub.add_parser("latest", parents=[wf])
     s.add_argument("--jupyter", action="store_true")
     s.add_argument("--out")
-    s = sub.add_parser("check")
+    s = sub.add_parser("check", parents=[wf])
     s.add_argument("file")
-    s = sub.add_parser("apply")
+    s = sub.add_parser("apply", parents=[wf])
     s.add_argument("file")
     s.add_argument("--jupyter", action="store_true", help="also edit the jupyter env files")
-    s.add_argument("--docker-version", help="write this label to every <wf>/docker/VERSION")
+    s.add_argument("--docker-version", help="write this label to <wf>/docker/VERSION (of the "
+                                            "selected workflows with --wf)")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
+    if args.wf:
+        select(args.wf)
     return {"scan": cmd_scan, "latest": cmd_latest, "check": cmd_check, "apply": cmd_apply}[args.cmd](args) or 0
 
 

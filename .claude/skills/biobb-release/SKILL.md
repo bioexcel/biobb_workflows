@@ -23,9 +23,49 @@ Tools (all in this repo):
 Keep a scratch folder for the release files (use the session scratchpad); below it is
 `$REL`. The release label (e.g. `2026.2`) is `$LABEL`.
 
+## Batches: some workflows now, the rest later (optional)
+
+The user may release a few workflows first (the easy ones) and the others in later
+batches. Ask at preflight. For a batch, `$WFS` is its comma list (`md_setup,godmd`), and
+steps 0-6 run once per batch with these differences:
+
+- Every `bump_versions.py` call takes `--wf $WFS`: only those folders and their jupyter
+  repos are read and edited, and `--docker-version` writes only their `docker/VERSION`.
+  The three amber workflows share one jupyter repo: the script refuses one without the
+  other two.
+- Versions (GATE 1) are chosen once for the whole release, in the first batch: `latest`
+  without `--wf`. Write the release file to `common/release/$LABEL.json` (not `$REL`:
+  the scratchpad does not survive until the next batch) and commit it with the first
+  batch. A later batch reuses it. First run `latest --wf $WFS`: if a newer version has
+  come out since (often the very reason a workflow waited), the user decides, and that
+  batch updates the file.
+- One branch per batch: `release/$LABEL-1`, `release/$LABEL-2`, ... Merge each one
+  (GATE 3) before the next batch starts.
+- `galaxy_wf.py update` / `check` and `check_versions.py --strict-flavours` take the
+  batch's full folder names (`biobb_wf_md_setup ...`). The Colab and biopython edits:
+  only in the batch's jupyter repos. In step 5.3 run
+  `git submodule update --remote <wf>/jupyter ...` with the batch's paths only (without
+  paths, every pointer moves, and other tutorials' changes would skip the daily probe's
+  test). jupyter-sync stays off from the push to the merge of each batch, and is back on
+  between batches.
+- The step 2 solve covers every env (only the batch's changed; the rest are what the daily
+  check solves anyway).
+- Tests and the publish chain run only for the changed folders (docs/ci.md §1.1b), so the
+  merge publishes only the batch's images as `$LABEL`. At GATE 3 check that each of them
+  was published. The other images stay as they are until their batch.
+- WorkflowHub: `-f tutorials=biobb_wf_x/,biobb_wf_y/` (keep the trailing `/`: entries are
+  matched by substring, and `biobb_wf_md_setup` also matches `biobb_wf_md_setup_mutations`).
+  bio.tools: `-f only=biobb_wf_x,biobb_wf_y`.
+- Only in the LAST batch: remove the Python 3.12 pin of the container tests, and switch
+  python-lint to `--strict-flavours`. Both apply to every workflow, so earlier the
+  unreleased workflows would fail. Remove the Colab `known_failures.tsv` line once all
+  notebooks pass.
+- What is left: `grep -L "^$LABEL$" biobb_wf_*/docker/VERSION`.
+
 ## 0. Preflight
 
-1. Ask the user for the release label if they did not give it.
+1. Ask the user for the release label if they did not give it, and whether all workflows
+   go out now or a batch (above).
 2. `git status` on `main`, up to date with origin (`git pull --ff-only`). Uncommitted
    user changes: leave them alone and never stage them; ask if they block a step.
 3. The jupyter tutorial repos (`bioexcel/<repo>`; the three amber sub-workflows share
