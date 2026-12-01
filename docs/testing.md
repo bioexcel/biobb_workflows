@@ -111,6 +111,19 @@ the 2026-11-16 full run failed in 21 jobs, all from these causes:
 | CI conda pulled packages from Anaconda's `defaults` channel (Miniconda sets it in its install config; `conda create -f` ignores the env files' `nodefaults`). For autoencoder this meant `mkl` 2022/2025 from defaults and an ancient `pytorch` 2.5/2.6 `cpu_generic` build, which on Ubuntu 26.04 failed with `libtorch_cpu.so: cannot enable executable stack` (old builds carry that ELF flag; the new glibc refuses it) and, once the flag was cleared, made the training step run for hours | autoencoder (conda, Linux); potentially any wf | `python-reusable.yaml`: remove `defaults` from every conda config file and pass `--override-channels -c conda-forge -c bioconda` to `conda create`; the *List installed package versions* step warns if a defaults package leaks in. Env now gets `pytorch` 2.14.1 `cpu_mkl` (as in Oct), no executable-stack library, 14 passed in 3 min. **Docker images too** (2026-11-26, first scheduled Docker round): `conda env create` does NOT honour `nodefaults` either (the build log lists `conda-forge, bioconda, nodefaults, defaults`); defaults' `mkl` 2025.0.0 + `nomkl` + `tbb` gave pytorch 2.5.1 `cpu_generic` and the same executable-stack error. Fixed in `common/docker/Dockerfile` (same channel cleanup before `conda env create`). Users who install a tutorial with Miniconda (which configures `defaults`) can hit it as well. Also: pytest now streams live (`--no-capture-output -v`) and dumps thread stacks of a test running > 30 min |
 | Ubuntu 26.04 system `python3` is 3.14: no wheels for `torch==2.5.0`, `scipy` 1.13, `biobb_mem` 5.3.0 (`<3.13`) | autoencoder, flexdyn, mem, pmx_tutorial (container mode) | **TEMPORARY** `actions/setup-python` 3.12 in `python-container-tests.yaml`; remove with the next biobb release (Python no longer fixed) |
 
+### 1.5c Release 2026.2, in batches (from 2026-12-01)
+
+Released with `/biobb-release` one batch at a time (`bump_versions.py --wf`); the versions
+are in `common/release/2026.2.json`. What is left: `grep -L "^2026.2$" biobb_wf_*/docker/VERSION`.
+
+| Batch | Workflows | Versions | What happened |
+| --- | --- | --- | --- |
+| 1 (2026-12-01, 5ff8422) | ligand_parameterization | biobb_chemistry 5.4.0, biobb_io 5.4.0 | All flavours green; nothing broke. biobb_io had to move with chemistry: every 5.4.0 package requires `biobb_common 5.4.0` and every 5.3.x one `5.3.1`, so a tutorial env mixing them does not install. Colab cell now reads Colab's Python (`pyver`, §2.4): the Colab check passes on Python 3.13 (main notebook). Galaxy steps only reach 5.3.2 (the BioBB server has no 5.4.0 tools yet). The Mac job was "not acquired" once (GitHub capacity) and passed on re-run. Image `2026.2` = digest 1fab4c891493; WorkflowHub 54, 2120, 825, 255, 294, 280, 2401 got version `2026.2`; bio.tools version added |
+
+Seen in the solves: ambertools has no osx-64 build for Python 3.13 (3.12 and 3.14 only),
+so an env forced to 3.13 does not install on an Intel Mac. Only Colab (Linux) builds the
+env with 3.13, so this does not matter today.
+
 ### 1.6 Container flavours (docker / singularity) — pip-installed biobb, no conda
 
 Some workflows ship extra python configs — `workflow.docker.yml` and
