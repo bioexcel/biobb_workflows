@@ -47,4 +47,10 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add */cwl/README.md && git commit -m "Updated CWL README" && git push
+          git add */cwl/README.md
+          # nothing to commit (the READMEs were already up to date) is not an error
+          if git diff --cached --quiet; then
+            echo "No CWL README changes to commit"
+          else
+            git commit -m "Updated CWL README" && git push
+          fi
