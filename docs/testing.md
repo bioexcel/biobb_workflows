@@ -119,6 +119,7 @@ are in `common/release/2026.2.json`. What is left: `grep -L "^2026.2$" biobb_wf_
 | Batch | Workflows | Versions | What happened |
 | --- | --- | --- | --- |
 | 1 (2026-12-01, 5ff8422) | ligand_parameterization | biobb_chemistry 5.4.0, biobb_io 5.4.0 | All flavours green; nothing broke. biobb_io had to move with chemistry: every 5.4.0 package requires `biobb_common 5.4.0` and every 5.3.x one `5.3.1`, so a tutorial env mixing them does not install. Colab cell now reads Colab's Python (`pyver`, §2.4): the Colab check passes on Python 3.13 (main notebook). Galaxy steps only reach 5.3.2 (the BioBB server has no 5.4.0 tools yet). The Mac job was "not acquired" once (GitHub capacity) and passed on re-run. Image `2026.2` = digest 1fab4c891493; WorkflowHub 54, 2120, 825, 255, 294, 280, 2401 got version `2026.2`; bio.tools version added |
+| 3 (2026-12-01, 641d19b..ab90f16) | pmx_tutorial | biobb_analysis, biobb_common, biobb_gromacs, biobb_pmx 5.4.0 | Nextflow failed in step3_pmx_gentop (`KeyError: 'N3'`) with `biobb_pmx:5.4.0--pyhdfd78af_0`: the image resolved Python 3.14, and the only pmx_biobb for 3.14 is build 1, without `cpp` (§2.2, same failure with 5.3.1). bioconda builds compiled recipes only for the Pythons of its pinning (bioconda-utils' conda-forge-pinning 2026.01.07: 3.10-3.13), so pmx_biobb builds 2-3 have no py314; build 1 got 3.14 only because its recipe had `python >=3.9,<3.15` in host (one package, newest Python). Fix: biobb_pmx 5.4.0 build 1 with `python >=3.11,<3.14` and a TODO to lift it (bioconda PR #72519) → `5.4.0--pyhdfd78af_1` (Python 3.13, pmx_biobb build 3): Nextflow 931/931. It went in as an override; `bump_versions.py` now applies an override to a rebuild of the same version (it used to skip files already at the release version). Merged before the depot had that image's singularity copy (the CI Nextflow test uses quay.io; Singularity runs of pmx's Nextflow failed until the depot had it, on 2026-12-02). Tutorial env: `scipy==1.13` (no Python 3.13 build; pmx now falls back to `simpson`) replaced by `python<3.14` (same `cpp` reason); Colab cell and `gmxlib` use the running Python; Colab check passes on 3.13. The python flavour keeps `scipy==1.13`/`numpy<2` (Python 3.12). The first publish after the merge failed: the Docker image builds from the tutorial env, now Python 3.13, and `python/workflow.py` and the python test hard-coded `lib/python3.12` for pmx's force fields (`tests/README.md` said the image env had to stay on 3.12) → `pmx mutate`: force field not found. Fixed in ab90f16 (path from the running Python, as in the notebook), checked first with the Docker e2e on the branch (`flavour-tests.yaml`, never publishes). The macOS python job was "not acquired" (GitHub capacity) on the branch and on main: bypassed (user's decision). Image `2026.2` = digest cbf873555f62; WorkflowHub 55, 827, 328, 2405 got version `2026.2` on 2026-12-02 (the first tries got HTTP 503 "heavy load" from WorkflowHub, then stopped at the main-tests gate while batch 4's tests ran); bio.tools version added. Planned after the release: pmx_biobb for every Python with `cpp` (including 3.14), then biobb_pmx without the limit |
 
 Seen in the solves: ambertools has no osx-64 build for Python 3.13 (3.12 and 3.14 only),
 so an env forced to 3.13 does not install on an Intel Mac. Only Colab (Linux) builds the
@@ -422,9 +423,13 @@ no cpptraj (§2.1). The modules of biobb_analysis 5.3.1 use `5.3.1--pyhdfd78af_0
 which has cpptraj and GROMACS.
 
 pmx_tutorial failed in step3_pmx_gentop until 2026-11-10 with the first biobb_pmx 5.3.1
-image, `5.3.1--pyhdfd78af_0` (Python 3.14, pmx `KeyError: 'N3'`). Its bioconda rebuild
-`5.3.1--pyhdfd78af_1` (Python 3.13), now in the biobb_pmx JSON schema and modules,
-passes (module tests 7/7, pmx_tutorial 931/931).
+image, `5.3.1--pyhdfd78af_0` (pmx `KeyError: 'N3'`). The cause is not Python 3.14 as
+such: pmx expands the topologies with the external `cpp`, and that image (Python 3.14) got
+pmx_biobb build 1, which has no `cpp` (build 0 had it through `cxx-compiler`; build 3,
+bioconda PR #71388, added `c-compiler` back). Its bioconda rebuild `5.3.1--pyhdfd78af_1`
+(Python 3.13, pmx_biobb build 3), now in the biobb_pmx JSON schema and modules,
+passes (module tests 7/7, pmx_tutorial 931/931). The same failure came back with
+`5.4.0--pyhdfd78af_0` (§1.5c, batch 3).
 
 Pitfalls found while testing the generated workflows (2026-10-28):
 
