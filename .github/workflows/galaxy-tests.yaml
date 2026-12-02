@@ -11,6 +11,7 @@ on:
     paths:
       - 'biobb_wf_*/galaxy/**'
       - 'biobb_wf_*/tests/galaxy/**'
+      - '!**/README*.md'   # README edits never start a test (detect.yaml drops them too)
   workflow_dispatch:
     inputs:
       wf_names:

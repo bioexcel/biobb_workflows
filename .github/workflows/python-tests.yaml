@@ -22,6 +22,7 @@ on:
       - 'biobb_wf_*/python/workflow.yml'
       - 'biobb_wf_*/python/workflow.env.yml'
       - 'biobb_wf_*/python/workflow.py'
+      - '!**/README*.md'   # README edits never start a test (detect.yaml drops them too)
   workflow_dispatch:
     inputs:
       wf_names:

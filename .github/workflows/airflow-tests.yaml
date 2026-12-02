@@ -17,6 +17,7 @@ on:
     paths:
       - 'biobb_wf_*/airflow/**'
       - 'biobb_wf_*/tests/airflow/**'
+      - '!**/README*.md'   # README edits never start a test (detect.yaml drops them too)
 
 jobs:
   detect:

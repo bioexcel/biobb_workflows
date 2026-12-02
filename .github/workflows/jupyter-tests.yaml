@@ -35,6 +35,7 @@ on:
       - 'biobb_wf_*/tests/jupyter/**'
       - 'biobb_wf_*/jupyter'
       - 'biobb_wf_*/jupyter/**'
+      - '!**/README*.md'   # README edits never start a test (detect.yaml drops them too)
 
 jobs:
   detect:
