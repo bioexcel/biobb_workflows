@@ -5,9 +5,9 @@ attrs 26.1.0 pyhcf101f3_0 conda-forge
 biobb_common 5.3.1 pyhdfd78af_0 bioconda
 biobb_haddock 5.3.3 pyh106432d_0 bioconda
 biobb_pdb_tools 5.3.2 pyhdfd78af_0 bioconda
-biobb_structure_checking 3.16.4 pyh84cbfca_0 bioconda
+biobb_structure_checking 3.16.5 pyh84cbfca_0 bioconda
 biobb_structure_utils 5.3.0 pyhdfd78af_0 bioconda
-biopython 1.88 py312ha053593_2 conda-forge
+biopython 1.88 py312hdb742fa_3 conda-forge
 bzip2 1.0.8 h4e30115_10 conda-forge
 ca-certificates 2026.11.20 hbd8a1cb_0 conda-forge
 cachetools 8.0.4 pyhd8ed1ab_0 conda-forge
@@ -47,7 +47,7 @@ libopenblas 0.3.34 openmp_h5e6e99c_1 conda-forge
 libprotobuf 7.35.1 hcde48f4_4 conda-forge
 libpython 3.12.16 h0677fcb_0_cpython conda-forge
 libsqlite 3.54.1 h34a968b_101 conda-forge
-libtorch 2.15.0 cpu_generic_h7a36818_0 conda-forge
+libtorch 2.15.0 cpu_generic_h7a36818_2 conda-forge
 libuv 1.52.1 h1a92334_1 conda-forge
 libzlib 1.3.2 h8088a28_3 conda-forge
 llvm-openmp 23.1.6 hdb3d66b_0 conda-forge
@@ -57,7 +57,7 @@ mpc 1.4.1 h071a35a_0 conda-forge
 mpfr 4.2.2 h72846b0_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 msgpack-python 1.2.4 py312hbf67821_1 conda-forge
-narwhals 2.29.0 pyh5ded981_0 conda-forge
+narwhals 2.30.0 pyh5ded981_0 conda-forge
 ncurses 6.6 he64c551_1 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 nomkl 1.0 h5ca1d4c_0 conda-forge
@@ -66,7 +66,7 @@ onednn 3.14.2 omp_hf8bcd58_1 conda-forge
 openssl 3.6.5 h55eecbc_0 conda-forge
 optree 0.20.0 py312h1178310_3 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
-pandas 3.1.1 np2py312ha2f16c6_0 conda-forge
+pandas 3.1.2 np2py312hf49124e_0 conda-forge
 pathspec 1.1.1 pyhd8ed1ab_0 conda-forge
 pdb-tools 2.7.1 pyh5ded981_0 conda-forge
 pip 26.2.2 pyh8b19718_2 conda-forge
@@ -80,10 +80,10 @@ pybind11-global 3.1.0 pyh648e204_0 conda-forge
 pyproject-api 1.12.6 pyh5ded981_0 conda-forge
 python 3.12.16 hd05a0c4_0_cpython conda-forge
 python-dateutil 4.0.0 pyh5ded981_0 conda-forge
-python-discovery 1.9.8 pyh5ded981_0 conda-forge
+python-discovery 1.9.9 pyh5ded981_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
-pytorch 2.15.0 cpu_generic_py312_h6ee3779_0 conda-forge
+pytorch 2.15.0 cpu_generic_py312_h6ee3779_2 conda-forge
 pyyaml 6.0.3 py312h05c94ff_4 conda-forge
 readline 8.3 h8b90a29_1 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge

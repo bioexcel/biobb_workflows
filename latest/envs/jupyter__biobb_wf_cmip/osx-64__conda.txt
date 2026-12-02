@@ -22,7 +22,7 @@ biobb_common 5.3.1 pyhdfd78af_0 bioconda
 biobb_io 5.3.1 pyhdfd78af_0 bioconda
 biobb_structure_checking 3.15.6 pyhdc42f0e_0 bioconda
 biobb_structure_utils 5.3.0 pyhdfd78af_0 bioconda
-biopython 1.88 py312h6ea13a3_2 conda-forge
+biopython 1.88 py312h4556137_3 conda-forge
 bleach 6.4.0 pyhcf101f3_0 conda-forge
 bleach-with-css 6.4.0 hac0b51c_0 conda-forge
 blosc 1.21.7 h4a00637_2 conda-forge
@@ -163,7 +163,7 @@ molviewspec 1.8.1 pyhd8ed1ab_0 conda-forge
 mrcfile 1.5.4 pyhd8ed1ab_0 conda-forge
 msgpack-python 1.2.4 py312ha5a0930_1 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.29.0 pyh5ded981_0 conda-forge
+narwhals 2.30.0 pyh5ded981_0 conda-forge
 nbclient 0.11.0 pyhcf101f3_1 conda-forge
 nbconvert-core 7.17.2 pyh5ded981_0 conda-forge
 nbformat 5.11.1 pyhcf101f3_0 conda-forge
@@ -182,7 +182,7 @@ overrides 7.7.0 pyhd8ed1ab_1 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
 pandas 3.0.6 np2py312h8f69d42_0 conda-forge
 pandocfilters 1.5.1 pyh5ded981_0 conda-forge
-parmed 4.3.1 py312h651baad_1 conda-forge
+parmed 4.3.1 py312h6dd0e1d_2 conda-forge
 parso 0.8.7 pyhcf101f3_0 conda-forge
 patsy 1.0.3 pyhcf101f3_0 conda-forge
 pcre2 10.49 h31793e3_0 conda-forge

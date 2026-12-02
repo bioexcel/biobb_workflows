@@ -20,9 +20,9 @@ biobb_chemistry 5.3.2 pyhdfd78af_0 bioconda
 biobb_common 5.3.1 pyhdfd78af_0 bioconda
 biobb_gromacs 5.3.2 pyhdfd78af_0 bioconda
 biobb_model 5.3.0 pyhdfd78af_0 bioconda
-biobb_structure_checking 3.16.4 pyh84cbfca_0 bioconda
+biobb_structure_checking 3.16.5 pyh84cbfca_0 bioconda
 biobb_structure_utils 5.3.0 pyhdfd78af_0 bioconda
-biopython 1.88 py312ha053593_2 conda-forge
+biopython 1.88 py312hdb742fa_3 conda-forge
 blosc 1.21.7 h0a4284f_3 conda-forge
 brotli 1.2.1 hf00d406_1 conda-forge
 brotli-bin 1.2.1 he4a93e4_1 conda-forge
@@ -120,7 +120,7 @@ mpc 1.4.1 h071a35a_0 conda-forge
 mpfr 4.2.2 h72846b0_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.29.0 pyh5ded981_0 conda-forge
+narwhals 2.30.0 pyh5ded981_0 conda-forge
 ncurses 6.6 he64c551_1 conda-forge
 netcdf-fortran 4.6.4 nompi_hfcab3f9_102 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
@@ -133,8 +133,8 @@ opencl-headers 2025.06.13 hf6b4638_0 conda-forge
 openjpeg 2.5.4 h4d1e80c_2 conda-forge
 openssl 3.6.5 h55eecbc_0 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
-pandas 3.1.1 np2py312ha2f16c6_0 conda-forge
-parmed 4.3.1 py312hc8151c1_1 conda-forge
+pandas 3.1.2 np2py312hf49124e_0 conda-forge
+parmed 4.3.1 py312h80fddd4_2 conda-forge
 pcre2 10.49 he63d830_0 conda-forge
 perl 5.44.0 1_hb001647_perl5 conda-forge
 pillow 13.0.0 py312h20572eb_1 conda-forge

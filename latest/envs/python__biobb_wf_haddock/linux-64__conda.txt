@@ -6,9 +6,9 @@ attrs 26.1.0 pyhcf101f3_0 conda-forge
 biobb_common 5.3.1 pyhdfd78af_0 bioconda
 biobb_haddock 5.3.3 pyh106432d_0 bioconda
 biobb_pdb_tools 5.3.2 pyhdfd78af_0 bioconda
-biobb_structure_checking 3.16.4 pyh84cbfca_0 bioconda
+biobb_structure_checking 3.16.5 pyh84cbfca_0 bioconda
 biobb_structure_utils 5.3.0 pyhdfd78af_0 bioconda
-biopython 1.88 py313h995f894_2 conda-forge
+biopython 1.88 py313h995f894_3 conda-forge
 bzip2 1.0.8 hda65f42_10 conda-forge
 ca-certificates 2026.11.20 hbd8a1cb_0 conda-forge
 certifi 2026.11.20 pyhd8ed1ab_0 conda-forge
@@ -47,7 +47,7 @@ libprotobuf 7.35.1 h8a00109_4 conda-forge
 libpython 3.13.18 hd51c5da_101_cp313 conda-forge
 libsqlite 3.54.1 h0737f62_101 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
-libtorch 2.15.0 cpu_mkl_hd931567_100 conda-forge
+libtorch 2.15.0 cpu_mkl_hd931567_102 conda-forge
 libuuid 2.42.4 hcfc3c73_1 conda-forge
 libuv 1.52.1 h280c20c_1 conda-forge
 libxml2 2.15.4 ha7a5771_2 conda-forge
@@ -60,7 +60,7 @@ mpc 1.4.1 ha2cb11d_0 conda-forge
 mpfr 4.2.2 ha2cb11d_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 msgpack-python 1.2.4 py313h2551ef2_1 conda-forge
-narwhals 2.29.0 pyh5ded981_0 conda-forge
+narwhals 2.30.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hdb14827_1 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 numpy 2.5.5 py313hb5f73ae_1 conda-forge
@@ -82,7 +82,7 @@ python-dateutil 4.0.0 pyh5ded981_0 conda-forge
 python-gil 3.13.18 h4df99d1_101 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python_abi 3.13 9_cp313 conda-forge
-pytorch 2.15.0 cpu_mkl_py313_h809f5cc_100 conda-forge
+pytorch 2.15.0 cpu_mkl_py313_h809f5cc_102 conda-forge
 pytz 2026.6 pyh5ded981_0 conda-forge
 pyyaml 6.0.3 py313h2af15c8_4 conda-forge
 readline 8.3 hd6e31c0_1 conda-forge

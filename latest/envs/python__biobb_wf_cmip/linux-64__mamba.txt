@@ -22,7 +22,7 @@ biobb_cmip 5.3.1 pyhdfd78af_0 bioconda
 biobb_common 5.3.1 pyhdfd78af_0 bioconda
 biobb_structure_checking 3.15.6 pyhdc42f0e_0 bioconda
 biobb_structure_utils 5.3.0 pyhdfd78af_0 bioconda
-biopython 1.88 py312h5cc1888_2 conda-forge
+biopython 1.88 py312h5cc1888_3 conda-forge
 blosc 1.21.7 ha7ee91d_2 conda-forge
 brotli 1.2.1 h505cf86_1 conda-forge
 brotli-bin 1.2.1 h9908984_1 conda-forge
@@ -114,7 +114,7 @@ libpsl 0.23.1 h7fe8442_2 conda-forge
 libpython 3.12.16 ha57cdbe_0_cpython conda-forge
 libraqm 0.11.0 h6406941_0 conda-forge
 libsqlite 3.54.1 hf739112_1 conda-forge
-libssh2 1.11.1 h6154650_1 conda-forge
+libssh2 1.11.1 h6154650_2 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
 libstdcxx-ng 16.2.0 hdf11a46_7 conda-forge
 libtiff 4.7.2 h6d37cbf_2 conda-forge
@@ -142,7 +142,7 @@ mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 mrcfile 1.5.4 pyhd8ed1ab_0 conda-forge
 msgpack-python 1.2.4 py312h9be0db6_1 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.29.0 pyh5ded981_0 conda-forge
+narwhals 2.30.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hdb14827_1 conda-forge
 netcdf-fortran 4.6.4 nompi_h52816da_102 conda-forge
 netcdf4 1.7.5 nompi_py311hd34d2e2_101 conda-forge
@@ -154,8 +154,8 @@ openbabel 3.2.1 py312hfeebd6e_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
-pandas 3.1.1 np2py312h91ec553_0 conda-forge
-parmed 4.3.1 py312he864675_1 conda-forge
+pandas 3.1.2 np2py312h91ec553_0 conda-forge
+parmed 4.3.1 py312hb50c85d_2 conda-forge
 patsy 1.0.3 pyhcf101f3_0 conda-forge
 pcre2 10.49 h8b3dc9c_0 conda-forge
 perl 5.44.0 1_h7cc23a3_perl5 conda-forge

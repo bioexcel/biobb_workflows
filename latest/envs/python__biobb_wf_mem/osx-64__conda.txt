@@ -17,7 +17,7 @@ aws-checksums 1.0.1 hfcfb7ce_1 conda-forge
 biobb_analysis 5.3.0 pyhdfd78af_1 bioconda
 biobb_common 5.3.1 pyhdfd78af_0 bioconda
 biobb_mem 5.3.0 pyhdfd78af_0 bioconda
-biopython 1.88 py312h6ea13a3_2 conda-forge
+biopython 1.88 py312h4556137_3 conda-forge
 blosc 1.21.7 h857728b_3 conda-forge
 brotli 1.2.1 ha9642f3_1 conda-forge
 brotli-bin 1.2.1 h086410e_1 conda-forge
@@ -134,7 +134,7 @@ mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 mrcfile 1.5.4 pyhd8ed1ab_0 conda-forge
 msgpack-python 1.2.4 py312ha5a0930_1 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.29.0 pyh5ded981_0 conda-forge
+narwhals 2.30.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hcc0dc9a_1 conda-forge
 netcdf-fortran 4.6.4 nompi_h4de1b4c_102 conda-forge
 netcdf4 1.7.5 nompi_py311h4ad6d3e_101 conda-forge
@@ -147,8 +147,8 @@ opencl-headers 2025.06.13 hcc62823_0 conda-forge
 openjpeg 2.5.4 he4eae51_1 conda-forge
 openssl 3.6.5 h332eb6d_0 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
-pandas 3.1.1 np2py312h3da1a71_0 conda-forge
-parmed 4.3.1 py312h651baad_1 conda-forge
+pandas 3.1.2 np2py312h95959d8_0 conda-forge
+parmed 4.3.1 py312h6dd0e1d_2 conda-forge
 parsnip-cif 1.0.0 pyhd8ed1ab_0 conda-forge
 patsy 1.0.3 pyhcf101f3_0 conda-forge
 pcre2 10.49 h31793e3_0 conda-forge
