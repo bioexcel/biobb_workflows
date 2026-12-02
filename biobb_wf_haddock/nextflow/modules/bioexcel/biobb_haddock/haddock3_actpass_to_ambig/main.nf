@@ -9,10 +9,10 @@ process BIOBB_HADDOCK_HADDOCK3_ACTPASS_TO_AMBIG {
     tag "${meta.id}"
     label 'process_single'
 
-    conda 'bioconda::biobb_haddock=5.3.3'
+    conda 'bioconda::biobb_haddock=5.4.0'
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/biobb_haddock:5.3.3--pyh106432d_0'
-        : 'quay.io/biocontainers/biobb_haddock:5.3.3--pyh106432d_0'}"
+        ? 'https://depot.galaxyproject.org/singularity/biobb_haddock:5.4.0--pyhdfd78af_0'
+        : 'quay.io/biocontainers/biobb_haddock:5.4.0--pyhdfd78af_0'}"
 
     input:
     tuple val(meta),
