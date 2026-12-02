@@ -7,7 +7,7 @@ on:
 name: Galaxy README
 jobs:
   galaxy_readme:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: peter-murray/workflow-application-token-action@v3
         id: generate_token
