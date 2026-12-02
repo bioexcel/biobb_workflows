@@ -62,10 +62,13 @@ for the bot commits via `peter-murray/workflow-application-token-action@v3`;
    2026-12-02): every push trigger of those workflows ends with `'!**/README*.md'`
    (GitHub reads `paths` in order, so the last exclusion wins), and `detect.yaml` drops
    README paths from the changed list, so a push with a README in one folder and code in
-   another tests only the second. The `github.actor != 'github-actions[bot]'` guards skip
-   pushes made with `GITHUB_TOKEN` (jupyter-sync's pointer bumps); the README and
-   Dockerfile sync workflows push with a GitHub App token, as `ghapush[bot]`, which those
-   guards do not catch.
+   another tests only the second.
+5. Bot pushes start no test or publish chain: the flavour tests and publish-ghcr skip
+   pushes by `github-actions[bot]` (`GITHUB_TOKEN`) and by `ghapush[bot]` (the GitHub App
+   token the README, Dockerfile, CITATION and jupyter-sync pointer-bump commits use).
+   Until 2026-12-02 the guards only named `github-actions[bot]`, so those App pushes
+   started tests anyway (a second jupyter e2e on every pointer bump, a second publish
+   chain after each template change).
 
 Verified locally against real commit pairs: a cmip-only commit selects only cmip;
 `require_path: tests/docker/run_test.sh` selects exactly the workflows that have a docker

@@ -41,7 +41,7 @@ jobs:
   detect:
     name: Detect workflows to test (jupyter)
     uses: ./.github/workflows/detect.yaml
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' && github.actor != 'ghapush[bot]'
     with:
       wf_names: ${{ inputs.wf_names }}
       flavour: jupyter
