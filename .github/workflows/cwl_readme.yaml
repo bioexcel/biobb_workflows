@@ -37,6 +37,9 @@ jobs:
           cp common/cwl/README.md biobb_wf_ligand_parameterization/cwl/README.md
           cp common/cwl/README.md biobb_wf_md_setup/cwl/README.md
           cp common/cwl/README.md biobb_wf_md_setup_mutations/cwl/README.md
+          sed -i '/^\* \*\*workflow\.cwl:\*\*/s/all the steps/all the common steps/' biobb_wf_md_setup_mutations/cwl/README.md
+          sed -i '/^\* \*\*workflow\.cwl:\*\*/a\* \*\*workflow_gather.cwl:\*\* the CWL file with code needed to wrap up the outcome of this workflow.' biobb_wf_md_setup_mutations/cwl/README.md
+          sed -i '/^\* \*\*workflow\.cwl:\*\*/a\* \*\*workflow_list.cwl:\*\* the CWL file with all the steps to execute each mutation for this workflow.' biobb_wf_md_setup_mutations/cwl/README.md
           cp common/cwl/README.md biobb_wf_mem/cwl/README.md
           cp common/cwl/README.md biobb_wf_protein-complex_md_setup/cwl/README.md
           cp common/cwl/README.md biobb_wf_structure_checking/cwl/README.md
