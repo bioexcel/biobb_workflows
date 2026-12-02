@@ -4,6 +4,8 @@
     "biobb_chemistry": "5.4.0",
     "biobb_common": "5.4.0",
     "biobb_dna": "5.4.0",
+    "biobb_flexdyn": "5.4.0",
+    "biobb_flexserv": "5.4.0",
     "biobb_godmd": "5.4.0",
     "biobb_gromacs": "5.4.0",
     "biobb_haddock": "5.4.0",

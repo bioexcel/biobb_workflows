@@ -183,7 +183,12 @@ only expected when the wf has `tests/python/MACOS_SKIP` (arm64 falls back to osx
      `main` of the jupyter repo (the check reads the repo's `main`, not this branch).
    - `docker/VERSION` was set to `$LABEL` by `apply --docker-version`.
 4. Markdown files are not edited by the script; `scan` lists those quoting versions:
-   update READMEs only where a version is part of an instruction.
+   update READMEs only where a version is part of an instruction. One exception, always
+   by hand: the README of each jupyter repo (in `$BIOBB_TUTORIALS/<repo>`) states the
+   release under `## Version` (e.g. `2026.1 Release`): set it to `$LABEL Release` in the
+   batch's repos, in the same commit as their other edits
+   (`grep -A1 "^## Version" $BIOBB_TUTORIALS/<repo>/README.md`). The nextflow module
+   READMEs quote the adapter's own biobb version: leave them.
 
 ## 4. Review (GATE 2)
 

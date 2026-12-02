@@ -12,7 +12,7 @@ gmx) inside a docker container while the python biobb code runs natively
 The workflow is mixed, and the config mirrors the split:
   * ``cpptraj_mask`` / ``cpptraj_rms`` / ``cpptraj_convert``
     (``biobb_analysis``) carry quay.io/biocontainers ``biobb_analysis`` - the conda
-    env pins ``biobb_analysis==5.3.0=pyhdfd78af_1`` because only that build
+    env pins ``biobb_analysis==5.4.0=pyhdfd78af_0`` because only that build
     ships ambertools/cpptraj, so the matching image tag is used.
   * ``concoord_dist`` / ``concoord_disco`` (``dist``/``disco``), ``nolb_nma``
     (``NOLB``) and ``imod_imode`` / ``imod_imc`` (``imode_gcc``/``imc``)
@@ -39,7 +39,7 @@ image pins (2.1.2=h9ee0642_4, from bioconda) into a scratch prefix, exports
 ``CONCOORDLIB`` pointing at it, and exports ``CONDA_PREFIX=/opt/conda``.
 
 Note: ``run_container_test.sh`` strips the conda build pin from
-``biobb_analysis==5.3.0=pyhdfd78af_1`` when building the pip requirements
+``biobb_analysis==5.4.0=pyhdfd78af_0`` when building the pip requirements
 (pip cannot parse conda build strings).
 
 Run it with the dedicated script (pip-installs the biobb packages from
