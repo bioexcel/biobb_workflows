@@ -12,7 +12,7 @@ baseCommand: grompp
 
 hints:
   DockerRequirement:
-    dockerPull: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0
+    dockerPull: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0
 
 inputs:
   input_gro_path:

@@ -9,7 +9,7 @@ step0_reduce_remove_hydrogens:
     input_path: file:structure.pdb
     output_path: structure.noH.pdb
   properties:    
-    container_image: quay.io/biocontainers/biobb_chemistry:5.3.2--pyhdfd78af_0
+    container_image: quay.io/biocontainers/biobb_chemistry:5.4.0--pyhdfd78af_0
     container_path: docker
 
 step1_extract_molecule:
@@ -33,7 +33,7 @@ step2_fix_side_chain:
     input_pdb_path: dependency/step00_cat_pdb/output_structure_path
     output_pdb_path: fixsidechain.pdb
   properties:
-    container_image: quay.io/biocontainers/biobb_model:5.3.0--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_model:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step4_pdb2gmx:
@@ -45,7 +45,7 @@ step4_pdb2gmx:
   properties:
     force_field: amber99sb
     water_type: tip3p
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step5_editconf:
@@ -56,7 +56,7 @@ step5_editconf:
   properties:
     distance_to_molecule: 0.8
     box_type: octahedron
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step6_solvate:
@@ -67,7 +67,7 @@ step6_solvate:
     input_top_zip_path: dependency/step4_pdb2gmx/output_top_zip_path
     output_top_zip_path: solvate_top.zip
   properties:
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step7_grompp_genion:
@@ -81,7 +81,7 @@ step7_grompp_genion:
     maxwarn: 1
     mdp:
       nsteps: 5000
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step8_genion:
@@ -94,7 +94,7 @@ step8_genion:
   properties:
     neutral: True
     concentration: 0.05
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step9_grompp_min:
@@ -108,7 +108,7 @@ step9_grompp_min:
       nsteps: 5000
       emtol: 500
     simulation_type: minimization
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step10_mdrun_min:
@@ -120,7 +120,7 @@ step10_mdrun_min:
     output_edr_path: min.edr
     output_log_path: min.log
   properties:
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step100_make_ndx:
@@ -130,7 +130,7 @@ step100_make_ndx:
     output_ndx_path: str_index.ndx
   properties:
     selection: "System"
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step11_grompp_nvt:
@@ -147,7 +147,7 @@ step11_grompp_nvt:
       Define: -DPOSRES
       tc-grps: "Protein Water_and_ions"
     simulation_type: nvt
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step12_mdrun_nvt:
@@ -160,7 +160,7 @@ step12_mdrun_nvt:
     output_log_path: nvt.log
     output_cpt_path: nvt.cpt
   properties:
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step13_grompp_npt:
@@ -176,7 +176,7 @@ step13_grompp_npt:
       nsteps: 50000
       tc-grps: "Protein Water_and_ions"
     simulation_type: npt
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step14_mdrun_npt:
@@ -189,7 +189,7 @@ step14_mdrun_npt:
     output_log_path: npt.log
     output_cpt_path: npt.cpt
   properties:
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step15_grompp_md:
@@ -205,7 +205,7 @@ step15_grompp_md:
       nsteps: 50000
       tc-grps: "Protein Water_and_ions"
     simulation_type: free
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step16_mdrun_md:
@@ -218,7 +218,7 @@ step16_mdrun_md:
     output_log_path: md.log
     output_cpt_path: md.cpt
   properties:
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step17_gmx_image1:
@@ -234,7 +234,7 @@ step17_gmx_image1:
     pbc: "mol"
     center: true
     ur: compact
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step18_gmx_image2:
@@ -248,7 +248,7 @@ step18_gmx_image2:
     fit_selection: "Protein"
     output_selection: System  
     fit: rot+trans
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step19_gmx_trjconv_str:
@@ -261,7 +261,7 @@ step19_gmx_trjconv_str:
   properties:
     pbc: "mol"
     selection: System
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step20_gmx_energy:
@@ -272,7 +272,7 @@ step20_gmx_energy:
   properties:
     xvg: xmgr
     terms: [Potential,Total-Energy]
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step21_gmx_rgyr:
@@ -285,7 +285,7 @@ step21_gmx_rgyr:
   properties:
     xvg: xmgr
     selection: "Backbone"
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step22_rmsd_first:
@@ -297,7 +297,7 @@ step22_rmsd_first:
     output_xvg_path: setup.rmsd_first.xvg
   properties:
     selection: "Protein-H"
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 step23_rmsd_exp:
@@ -309,7 +309,7 @@ step23_rmsd_exp:
     output_xvg_path: setup.rmsd_exp.xvg
   properties:
     selection: "Protein-H"
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
 # production MD
@@ -328,6 +328,6 @@ step24_grompp_md:
       nstxout: 100000
       nstxout-compressed: 500
     simulation_type: free
-    container_image: quay.io/biocontainers/biobb_gromacs:5.3.2--pyhdfd78af_0 
+    container_image: quay.io/biocontainers/biobb_gromacs:5.4.0--pyhdfd78af_0 
     container_path: docker
 
