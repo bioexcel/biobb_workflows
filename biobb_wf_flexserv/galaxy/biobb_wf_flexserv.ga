@@ -26,7 +26,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_io_pdb_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"outname_output_pdb_path\": \"mypdb.pdb\", \"properties\": {\"pdb_code\": \"1a32\", \"filter\": \"\", \"api_id\": \"pdbe\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "34313764-b46f-4358-aea2-d49f0a0ff461",
             "workflow_outputs": [
@@ -64,7 +64,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_extract_atoms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"structure_ca.pdb\", \"properties\": {\"regular_expression_pattern\": \"^CA\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "3240d4f0-caea-4f3b-a94c-e03fe3e0fdad",
             "workflow_outputs": [
@@ -106,7 +106,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_nma_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_crd_path\": \"nma_ensemble.mdcrd\", \"outname_output_log_path\": \"nma_ensemble.log\", \"properties\": {\"binary_path\": \"diaghess\", \"frames\": \"50\", \"nvecs\": \"50\", \"output_log_path_format\": \"log\", \"output_crd_path_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "4eb3ff50-9ec8-4037-99b4-4a37d6edf657",
             "workflow_outputs": [
@@ -153,7 +153,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_dmd_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_crd_path\": \"dmd_ensemble.mdcrd\", \"outname_output_log_path\": \"dmd_ensemble.log\", \"properties\": {\"binary_path\": \"dmdgoopt\", \"dt\": \"1e-12\", \"temperature\": \"300\", \"frames\": \"1000\", \"output_log_path_format\": \"log\", \"output_crd_path_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "ca4f7fd4-3c7d-44cf-8f94-e2661f609c68",
             "workflow_outputs": [
@@ -200,7 +200,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_bd_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_crd_path\": \"bd_ensemble.mdcrd\", \"outname_output_log_path\": \"bd_ensemble.log\", \"properties\": {\"binary_path\": \"bd\", \"time\": \"10000\", \"dt\": \"1e-15\", \"wfreq\": \"100\", \"output_log_path_format\": \"log\", \"output_crd_path_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "3e29f1bf-20fd-4ea4-9e83-1e1c48a5f982",
             "workflow_outputs": [
@@ -268,7 +268,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"RuntimeValue\"}, \"input_top_path\": {\"__class__\": \"RuntimeValue\"}, \"input_traj_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_cpptraj_path\": \"nma_ensemble_rmsd.dat\", \"outname_output_traj_path\": \"nma_ensemble.dcd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"dcd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "5b6522eb-efef-45c1-91cd-f629e4a9ebc6",
             "workflow_outputs": [
@@ -324,7 +324,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_zip_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_crd_path\": {\"__class__\": \"RuntimeValue\"}, \"input_pdb_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_pcz_path\": \"nma_ensemble.pcz\", \"properties\": {\"binary_path\": \"pcazip\", \"neigenv\": \"10\", \"variance\": \"90\", \"verbose\": \"false\", \"gauss_rmsd\": \"true\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "8b422502-0a44-4b08-af4e-ef0bea9c0a99",
             "workflow_outputs": [
@@ -387,7 +387,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"RuntimeValue\"}, \"input_top_path\": {\"__class__\": \"RuntimeValue\"}, \"input_traj_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_cpptraj_path\": \"dmd_ensemble_rmsd.dat\", \"outname_output_traj_path\": \"dmd_ensemble.dcd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"dcd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "14aba407-4735-4620-814c-fec00aabb407",
             "workflow_outputs": [
@@ -443,7 +443,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_zip_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_crd_path\": {\"__class__\": \"RuntimeValue\"}, \"input_pdb_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_pcz_path\": \"dmd_ensemble.pcz\", \"properties\": {\"binary_path\": \"pcazip\", \"neigenv\": \"10\", \"variance\": \"90\", \"verbose\": \"false\", \"gauss_rmsd\": \"true\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "65844fe7-19f7-4efa-b63c-5a9e3132670d",
             "workflow_outputs": [
@@ -506,7 +506,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"RuntimeValue\"}, \"input_top_path\": {\"__class__\": \"RuntimeValue\"}, \"input_traj_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_cpptraj_path\": \"bd_ensemble_rmsd.dat\", \"outname_output_traj_path\": \"bd_ensemble.dcd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"dcd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "526d390a-68a9-4bfc-a3c7-eb06b6602b71",
             "workflow_outputs": [
@@ -562,7 +562,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_zip_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_crd_path\": {\"__class__\": \"RuntimeValue\"}, \"input_pdb_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_pcz_path\": \"bd_ensemble.pcz\", \"properties\": {\"binary_path\": \"pcazip\", \"neigenv\": \"10\", \"variance\": \"90\", \"verbose\": \"false\", \"gauss_rmsd\": \"true\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "e8261def-42de-4fd6-bd5b-309cea05a336",
             "workflow_outputs": [
@@ -605,7 +605,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_unzip_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_crd_path\": \"nma_ensemble_uncompressed.crd\", \"properties\": {\"binary_path\": \"pcaunzip\", \"verbose\": \"false\", \"pdb\": \"false\", \"output_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "17549325-538c-466a-858a-9ece754fef03",
             "workflow_outputs": [
@@ -652,7 +652,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_bfactor_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_dat_path\": \"bfactor_all.dat\", \"outname_output_pdb_path\": \"bfactor_all.pdb\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"pdb\": \"true\", \"output_format\": \"dat\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "483fcfd9-a353-4dd3-9bfc-d15754646f39",
             "workflow_outputs": [
@@ -700,7 +700,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_animate_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_crd_path\": \"pcz_proj1.crd\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"1\", \"pdb\": \"false\", \"output_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "13a986ba-f487-4431-be52-04426f041ce1",
             "workflow_outputs": [
@@ -743,7 +743,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_info_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_json_path\": \"pcz_report.json\", \"properties\": {\"binary_path\": \"pczdump\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "e3a03a91-9e33-4e43-8dd1-f4f7c6a8edab",
             "workflow_outputs": [
@@ -786,7 +786,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_evecs_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_json_path\": \"pcz_evecs.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"1\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "9a483f4f-6f2d-44df-a3db-09d8612a75c3",
             "workflow_outputs": [
@@ -829,7 +829,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_stiffness_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_json_path\": \"pcz_stiffness.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"temperature\": \"300\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "bfad4f74-d3ef-4955-9ab0-62de887b67a3",
             "workflow_outputs": [
@@ -872,7 +872,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_collectivity_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_json_path\": \"pcz_collectivity.json\", \"properties\": {\"eigenvector\": \"0\", \"binary_path\": \"pczdump\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "54c0f774-bd51-41c1-a170-ebdb2c302bbe",
             "workflow_outputs": [
@@ -915,7 +915,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_unzip_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_crd_path\": \"dmd_ensemble_uncompressed.crd\", \"properties\": {\"binary_path\": \"pcaunzip\", \"verbose\": \"false\", \"pdb\": \"false\", \"output_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "f23e9b3a-d340-4ff9-98b1-0189fd7f8941",
             "workflow_outputs": [
@@ -958,7 +958,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_unzip_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_crd_path\": \"bd_ensemble_uncompressed.crd\", \"properties\": {\"binary_path\": \"pcaunzip\", \"verbose\": \"false\", \"pdb\": \"false\", \"output_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "950810c8-d94e-4116-89cc-69c8cc2a2f7e",
             "workflow_outputs": [
@@ -1001,7 +1001,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_hinges_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_json_path\": \"hinges_dyndom_report.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"method\": \"Dynamic_domain\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "17aaef9a-8c86-4634-9a8e-3e39555b2b68",
             "workflow_outputs": [
@@ -1044,7 +1044,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_hinges_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_json_path\": \"hinges_bfactor_report.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"method\": \"Bfactor_slope\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "3b38fec3-1492-4877-96ab-b33b11d711b4",
             "workflow_outputs": [
@@ -1087,7 +1087,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_hinges_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_json_path\": \"hinges_fcte_report.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"method\": \"Force_constant\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "8d876979-c007-4af8-9881-f093bc4c67f8",
             "workflow_outputs": [
@@ -1150,7 +1150,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"RuntimeValue\"}, \"input_top_path\": {\"__class__\": \"RuntimeValue\"}, \"input_traj_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_cpptraj_path\": \"nma_ensemble_uncompressed.rmsd.dat\", \"outname_output_traj_path\": \"nma_ensemble_uncompressed.dcd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"dcd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "345b02a3-6cb7-422a-ac51-32edb17fd198",
             "workflow_outputs": [
@@ -1206,7 +1206,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_analysis_cpptraj_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"RuntimeValue\"}, \"input_traj_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_cpptraj_path\": \"pcz_proj1.dcd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"format\": \"dcd\", \"binary_path\": \"cpptraj\", \"output_format\": \"dcd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "055dc46e-c8b0-4d5c-922f-a4fbbe3b2663",
             "workflow_outputs": [
@@ -1269,7 +1269,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"RuntimeValue\"}, \"input_top_path\": {\"__class__\": \"RuntimeValue\"}, \"input_traj_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_cpptraj_path\": \"dmd_ensemble_uncompressed.rmsd.dat\", \"outname_output_traj_path\": \"dmd_ensemble_uncompressed.dcd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"dcd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "5569a509-c0ac-4ed9-85c7-2107ae53b988",
             "workflow_outputs": [
@@ -1337,7 +1337,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"RuntimeValue\"}, \"input_top_path\": {\"__class__\": \"RuntimeValue\"}, \"input_traj_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_cpptraj_path\": \"bd_ensemble_uncompressed.rmsd.dat\", \"outname_output_traj_path\": \"bd_ensemble_uncompressed.dcd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"dcd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "2eb896f9-ffdc-42e0-bbfc-7e1684477d29",
             "workflow_outputs": [

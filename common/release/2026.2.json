@@ -4,9 +4,12 @@
     "biobb_chemistry": "5.4.0",
     "biobb_common": "5.4.0",
     "biobb_dna": "5.4.0",
+    "biobb_flexdyn": "5.4.0",
+    "biobb_flexserv": "5.4.0",
     "biobb_gromacs": "5.4.0",
     "biobb_io": "5.4.0",
-    "biobb_pmx": "5.4.0"
+    "biobb_pmx": "5.4.0",
+    "biobb_structure_utils": "5.4.0"
   },
   "overrides": {
     "biobb_pmx:5.4.0--pyhdfd78af_0": "5.4.0--pyhdfd78af_1"

@@ -26,7 +26,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_io_pdb_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"outname_output_pdb_path\": \"mypdb.pdb\", \"properties\": {\"pdb_code\": \"1ake\", \"filter\": \"[ATOM, MODEL, ENDMDL]\", \"api_id\": \"pdbe\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "1916ee05-27a6-41fc-935e-8222d9eb33f2",
             "workflow_outputs": [
@@ -64,7 +64,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_extract_model_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"myextract_model.pdb\", \"properties\": {\"models\": \"[1]\", \"binary_path\": \"check_structure\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "b219f249-e13d-4805-9b81-26b3078cd0d8",
             "workflow_outputs": [
@@ -102,7 +102,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_extract_chain_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"myextract_monomer.pdb\", \"properties\": {\"chains\": \"[\\\"A\\\"]\", \"permissive\": \"false\", \"binary_path\": \"check_structure\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "caac315c-9699-4c8c-9d62-de40eeb21827",
             "workflow_outputs": [
@@ -152,7 +152,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_mask_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_mask_backbone.pdb\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"backbone\", \"format\": \"pdb\", \"binary_path\": \"cpptraj\", \"output_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "ba7b2a09-c16b-4c29-8d1c-399cf1ad242a",
             "workflow_outputs": [
@@ -198,7 +198,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexdyn_concoord_dist_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_dat_path\": \"myconcoord_dist.dat\", \"outname_output_gro_path\": \"myconcoord_dist.gro\", \"outname_output_pdb_path\": \"myconcoord_dist.pdb\", \"properties\": {\"binary_path\": \"dist\", \"vdw\": \"1\", \"bond_angle\": \"1\", \"retain_hydrogens\": \"false\", \"nb_interactions\": \"false\", \"cutoff\": \"4.0\", \"min_distances\": \"50\", \"damp\": \"1.0\", \"fixed_atoms\": \"false\", \"output_format\": \"dat\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "137dd385-8590-4cc1-b444-363df3567133",
             "workflow_outputs": [
@@ -246,7 +246,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexdyn_prody_anm_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myprody_anm_traj.pdb\", \"properties\": {\"num_structs\": \"300\", \"selection\": \"backbone\", \"cutoff\": \"15.0\", \"gamma\": \"1.0\", \"rmsd\": \"2.0\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "7680e05e-1709-489b-bd6b-86704f364081",
             "workflow_outputs": [
@@ -284,7 +284,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexdyn_imod_imode_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_dat_path\": \"myimod_imode_evecs.dat\", \"properties\": {\"cg\": \"2\", \"output_format\": \"dat\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "f23c817c-c668-402e-9fe1-a548884bf864",
             "workflow_outputs": [
@@ -334,7 +334,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_mask_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_mask_ca.pdb\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"format\": \"pdb\", \"binary_path\": \"cpptraj\", \"output_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "579abae3-7835-43da-a69b-60e1fb8e0588",
             "workflow_outputs": [
@@ -384,7 +384,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexdyn_concoord_disco_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_dat_path\": {\"__class__\": \"ConnectedValue\"}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_bfactor_path\": \"myconcoord_disco_bfactor.pdb\", \"outname_output_rmsd_path\": \"myconcoord_disco_rmsd.dat\", \"outname_output_traj_path\": \"myconcoord_disco_traj.pdb\", \"properties\": {\"binary_path\": \"disco\", \"vdw\": \"4\", \"num_structs\": \"300\", \"num_iterations\": \"2500\", \"chirality_check\": \"2\", \"bs\": \"0\", \"nofit\": \"false\", \"seed\": \"741265\", \"violation\": \"1.0\", \"convergence\": \"50\", \"trials\": \"25\", \"damp\": \"1\", \"dyn\": \"1\", \"bump\": \"false\", \"pairlist_freq\": \"10\", \"cutoff\": \"0.5\", \"ref\": \"false\", \"scale\": \"1\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "398a5273-126e-4491-a44c-32124c610cc4",
             "workflow_outputs": [
@@ -450,7 +450,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_prody_rms.dat\", \"outname_output_traj_path\": \"mycpptraj_rms.mdcrd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "3f27c127-9d3a-4294-9c08-139ecefdb5a9",
             "workflow_outputs": [
@@ -500,7 +500,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_prody_anm_traj.trr\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"format\": \"trr\", \"binary_path\": \"cpptraj\", \"output_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "648eefcb-d46c-4304-a2f8-95bc4f5818be",
             "workflow_outputs": [
@@ -542,7 +542,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexdyn_imod_imc_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_dat_path\": {\"__class__\": \"ConnectedValue\"}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_traj_path\": \"myimod_imc.pdb\", \"properties\": {\"num_structs\": \"300\", \"num_modes\": \"10\", \"amplitude\": \"6\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "b94bf5e4-04d9-402c-b441-46d471198b58",
             "workflow_outputs": [
@@ -592,7 +592,7 @@
             },
             "tool_id": "biobb_flexserv_bd_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_crd_path\": \"mybd_flexserv_bd_ensemble.mdcrd\", \"outname_output_log_path\": \"mybd_flexserv_bd_ensemble.log\", \"properties\": {\"binary_path\": \"bd\", \"time\": \"30000\", \"dt\": \"1e-15\", \"wfreq\": \"100\", \"output_log_path_format\": \"log\", \"output_crd_path_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "aa181f1f-d10d-440a-a2a2-7d849beb1888",
             "workflow_outputs": [
@@ -647,7 +647,7 @@
             },
             "tool_id": "biobb_flexserv_dmd_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_crd_path\": \"mydmd_flexserv_dmd_ensemble.mdcrd\", \"outname_output_log_path\": \"mydmd_flexserv_dmd_ensemble.log\", \"properties\": {\"binary_path\": \"dmdgoopt\", \"dt\": \"1e-12\", \"temperature\": \"300\", \"frames\": \"300\", \"output_log_path_format\": \"log\", \"output_crd_path_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "9ef5b294-1bf5-4148-a3b9-b8e80009a201",
             "workflow_outputs": [
@@ -690,7 +690,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexdyn_nolb_nma_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"mynolb_ensemble.pdb\", \"properties\": {\"num_structs\": \"300\", \"cutoff\": \"5.0\", \"rmsd\": \"4.0\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.3",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "e9cfa083-7d56-48c1-9cb8-bb5abf436cda",
             "workflow_outputs": [
@@ -733,7 +733,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_gromacs_make_ndx_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_ndx_path\": {\"__class__\": \"RuntimeValue\"}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_ndx_path\": \"mymake_gmx_ndx.ndx\", \"properties\": {\"selection\": \"3\", \"gmx_lib\": \"\", \"binary_path\": \"gmx\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "94da0922-024a-4d94-9428-7023dc6af818",
             "workflow_outputs": [
@@ -783,7 +783,7 @@
             },
             "tool_id": "biobb_flexserv_nma_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_crd_path\": \"mynma_flexserv_nma_ensemble.mdcrd\", \"outname_output_log_path\": \"mynma_flexserv_nma_ensemble.log\", \"properties\": {\"binary_path\": \"diaghess\", \"frames\": \"300\", \"nvecs\": \"50\", \"output_log_path_format\": \"log\", \"output_crd_path_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "7be484df-bd5a-4d9e-8422-0a3d8960619c",
             "workflow_outputs": [
@@ -844,7 +844,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_concoord_rmsd.dat\", \"outname_output_traj_path\": \"mycpptraj_rms.mdcrd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "d5e5936d-3a03-41e1-bd54-23b815cda2f1",
             "workflow_outputs": [
@@ -886,7 +886,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_analysis_cpptraj_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_disco_traj.trr\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"format\": \"trr\", \"binary_path\": \"cpptraj\", \"output_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "39492fd2-1ec0-4d4b-97d9-cef2db4a4bca",
             "workflow_outputs": [
@@ -942,7 +942,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_rms.dat\", \"outname_output_traj_path\": \"mycpptraj_rms.mdcrd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "c9cc62aa-5356-4ba8-a591-9ea4312b116e",
             "workflow_outputs": [
@@ -992,7 +992,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_imods_ensemble.trr\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"format\": \"trr\", \"binary_path\": \"cpptraj\", \"output_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "5605bda2-ab8a-438e-8f1d-a17de3042e59",
             "workflow_outputs": [
@@ -1050,7 +1050,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_flexserv_bd_rmsd.dat\", \"outname_output_traj_path\": \"mycpptraj_flexserv_bd_traj_fitted.trr\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "f112e2e2-da31-4416-8fde-d7b1de5e3325",
             "workflow_outputs": [
@@ -1113,7 +1113,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_flexserv_dmd_rmsd.dat\", \"outname_output_traj_path\": \"mycpptraj_flexserv_dmd_traj_fitted.trr\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"trr\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "cd7f9f9b-066a-4230-a009-ed195f390be6",
             "workflow_outputs": [
@@ -1174,7 +1174,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_nolb_rmsd.dat\", \"outname_output_traj_path\": \"mycpptraj_rms.mdcrd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "870fcbab-c2bc-4fba-bdca-9731cb639f23",
             "workflow_outputs": [
@@ -1224,7 +1224,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_nolb_ensemble.trr\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"format\": \"trr\", \"binary_path\": \"cpptraj\", \"output_format\": \"trr\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "c52146c7-3118-443a-bb77-2f3e1a16509d",
             "workflow_outputs": [
@@ -1280,7 +1280,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_flexserv_nma_rmsd.dat\", \"outname_output_traj_path\": \"mycpptraj_rms.mdcrd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "5e51b912-bf39-4767-9966-77dd0f5121a4",
             "workflow_outputs": [
@@ -1330,7 +1330,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_flexserv_nma_ensemble.trr\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"format\": \"trr\", \"binary_path\": \"cpptraj\", \"output_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "cbf1eea0-ddd3-4775-9ec8-51b33460b7de",
             "workflow_outputs": [
@@ -1436,7 +1436,7 @@
             },
             "tool_id": "biobb_gromacs_trjcat_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_trj_zip_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_trj_path\": \"mytrjcat_concat_traj.trr\", \"properties\": {\"concatenate\": \"true\", \"gmx_lib\": \"\", \"binary_path\": \"gmx\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "073b10ad-ea74-4de0-b72a-c1449c43df02",
             "workflow_outputs": [
@@ -1502,7 +1502,7 @@
             },
             "tool_id": "biobb_analysis_gmx_cluster_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_index_path\": {\"__class__\": \"ConnectedValue\"}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cluster_log_path\": \"mygmx_cluster.log\", \"outname_output_pdb_path\": \"mygmx_concat.cluster.pdb\", \"outname_output_rmsd_cluster_xpm_path\": \"mygmx_cluster.xpm\", \"outname_output_rmsd_dist_xvg_path\": \"mygmx_cluster.xvg\", \"properties\": {\"fit_selection\": \"System\", \"output_selection\": \"System\", \"dista\": \"false\", \"nofit\": \"false\", \"method\": \"linkage\", \"cutoff\": \"0.12\", \"binary_path\": \"gmx\", \"output_format\": \"xtc\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "fcae496a-d084-4c23-bc0e-64571880167c",
             "workflow_outputs": [
@@ -1575,7 +1575,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_rms_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_exp_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_meta_traj_rmsd.dat\", \"outname_output_traj_path\": \"mycpptraj_meta_traj_fitted.crd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"c-alpha\", \"reference\": \"experimental\", \"nofit\": \"false\", \"norotate\": \"false\", \"nomod\": \"false\", \"binary_path\": \"cpptraj\", \"output_cpptraj_path_format\": \"dat\", \"output_traj_path_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "357560b0-2923-4e0d-93e8-4065f7a35c9d",
             "workflow_outputs": [
@@ -1637,7 +1637,7 @@
             },
             "tool_id": "biobb_flexserv_pcz_zip_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_crd_path\": {\"__class__\": \"ConnectedValue\"}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pcz_path\": \"mypcz_concat_ensemble.pcz\", \"properties\": {\"binary_path\": \"pcazip\", \"neigenv\": \"10\", \"variance\": \"90\", \"verbose\": \"false\", \"gauss_rmsd\": \"false\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "75cd9bde-72b5-43f8-801d-1aaeeda858cd",
             "workflow_outputs": [
@@ -1694,7 +1694,7 @@
             },
             "tool_id": "biobb_flexserv_pcz_zip_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_crd_path\": {\"__class__\": \"ConnectedValue\"}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pcz_path\": \"mypcz_concat_ensemble_gaussian.pcz\", \"properties\": {\"binary_path\": \"pcazip\", \"neigenv\": \"10\", \"variance\": \"90\", \"verbose\": \"false\", \"gauss_rmsd\": \"true\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "da658083-ced0-492c-bc70-a2b498ea529d",
             "workflow_outputs": [
@@ -1732,7 +1732,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_info_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_json_path\": \"mypcz_report.json\", \"properties\": {\"binary_path\": \"pczdump\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "b8844964-4a8c-4cda-a6d1-05b9ba5934df",
             "workflow_outputs": [
@@ -1770,7 +1770,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_evecs_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_json_path\": \"mypcz_evecs.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"1\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "3c66b5d2-ff62-4442-980c-9a71d1d8d3d1",
             "workflow_outputs": [
@@ -1808,7 +1808,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_animate_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_crd_path\": \"mypcz_proj1.crd\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"1\", \"pdb\": \"false\", \"output_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "f3149036-440f-4333-800a-fb6c6e2deae0",
             "workflow_outputs": [
@@ -1850,7 +1850,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_bfactor_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_dat_path\": \"mypcz_bfactor_all.dat\", \"outname_output_pdb_path\": \"mypcz_bfactor_all.pdb\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"pdb\": \"true\", \"output_format\": \"dat\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "2b605f06-ac52-45e3-87cb-a5bc42251432",
             "workflow_outputs": [
@@ -1893,7 +1893,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_stiffness_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_json_path\": \"mypcz_stiffness.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"temperature\": \"300\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "0fd0751a-5d52-4cae-b2b2-3711a946f5e2",
             "workflow_outputs": [
@@ -1931,7 +1931,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_collectivity_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_json_path\": \"mypcz_collectivity.json\", \"properties\": {\"eigenvector\": \"0\", \"binary_path\": \"pczdump\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "ea481c9e-d372-409f-88d7-019f3b2a344c",
             "workflow_outputs": [
@@ -1969,7 +1969,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_hinges_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_json_path\": \"mypcz_hinges_bfactor_report.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"method\": \"Bfactor_slope\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "0ae5036b-19c3-4fa6-8530-114b1e454c97",
             "workflow_outputs": [
@@ -2015,7 +2015,7 @@
             },
             "tool_id": "biobb_flexserv_pcz_hinges_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_json_path\": \"mypcz_hinges_dyndom_report.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"method\": \"Dynamic_domain\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "35888dd6-5c80-47ab-a307-e5fd13902edb",
             "workflow_outputs": [
@@ -2053,7 +2053,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_flexserv_pcz_hinges_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pcz_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_json_path\": \"mypcz_hinges_fcte_report.json\", \"properties\": {\"binary_path\": \"pczdump\", \"eigenvector\": \"0\", \"method\": \"Force_constant\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "f19cfb01-fe97-4503-9040-1d6923416549",
             "workflow_outputs": [
@@ -2103,7 +2103,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_pcz_proj1.dcd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"all-atoms\", \"format\": \"dcd\", \"binary_path\": \"cpptraj\", \"output_format\": \"dcd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "b720726d-7080-45b4-9468-2aafe59808cf",
             "workflow_outputs": [

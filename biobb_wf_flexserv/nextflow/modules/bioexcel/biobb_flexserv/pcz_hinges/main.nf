@@ -9,10 +9,10 @@ process BIOBB_FLEXSERV_PCZ_HINGES {
     tag "${meta.id}"
     label 'process_single'
 
-    conda 'bioconda::biobb_flexserv=5.3.0'
+    conda 'bioconda::biobb_flexserv=5.4.0'
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_0'
-        : 'quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_0'}"
+        ? 'https://depot.galaxyproject.org/singularity/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0'
+        : 'quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0'}"
 
     input:
     tuple val(meta),
