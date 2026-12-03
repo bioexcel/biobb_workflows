@@ -37,7 +37,7 @@ fonts-conda-ecosystem 1 0 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
 fonttools 4.69.1 py312h8b7ec3f_0 conda-forge
 fpocket 4.2.2 h7b35b64_0 conda-forge
-freetype 2.14.3 ha770c72_2 conda-forge
+freetype 2.15.0 ha770c72_0 conda-forge
 hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 1.14.6 nompi_h19486de_110 conda-forge
 icu 75.1 he02047a_0 conda-forge
@@ -64,8 +64,8 @@ libedit 3.1.20260512 pl5321h373387f_0 conda-forge
 libev 4.33 h280c20c_3 conda-forge
 libexpat 2.11.0 hd2095e1_0 conda-forge
 libffi 3.7.0 h81df57d_1 conda-forge
-libfreetype 2.14.3 ha770c72_2 conda-forge
-libfreetype6 2.14.3 h5e6c136_2 conda-forge
+libfreetype 2.15.0 ha770c72_0 conda-forge
+libfreetype6 2.15.0 h5e6c136_0 conda-forge
 libgcc 16.2.0 ha9f2e26_7 conda-forge
 libgcc-ng 16.2.0 h69a702a_7 conda-forge
 libgfortran 16.2.0 h69a702a_7 conda-forge
@@ -113,7 +113,7 @@ parmed 4.3.1 py312hb50c85d_2 conda-forge
 pcre2 10.49 h8b3dc9c_0 conda-forge
 perl 5.44.0 1_h7cc23a3_perl5 conda-forge
 pillow 13.0.0 py312h38079b3_1 conda-forge
-pip 26.2.2 pyh8b19718_2 conda-forge
+pip 26.3 pyh8b19718_0 conda-forge
 pixman 0.46.4 h54a6638_3 conda-forge
 psutil 7.2.2 py312h1b36aeb_4 conda-forge
 pthread-stubs 0.4 h7cc23a3_1004 conda-forge
