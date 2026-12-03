@@ -9,10 +9,10 @@ process BIOBB_CMIP_CMIP_TITRATION {
     tag "${meta.id}"
     label 'process_single'
 
-    conda 'bioconda::biobb_cmip=5.3.1'
+    conda 'bioconda::biobb_cmip=5.4.0'
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/biobb_cmip:5.3.1--pyhdfd78af_0'
-        : 'quay.io/biocontainers/biobb_cmip:5.3.1--pyhdfd78af_0'}"
+        ? 'https://depot.galaxyproject.org/singularity/biobb_cmip:5.4.0--pyhdfd78af_0'
+        : 'quay.io/biocontainers/biobb_cmip:5.4.0--pyhdfd78af_0'}"
 
     input:
     tuple val(meta),

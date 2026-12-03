@@ -26,7 +26,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_io_pdb_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"outname_output_pdb_path\": \"mypdb.pdb\", \"properties\": {\"pdb_code\": \"1z83\", \"filter\": \"[ATOM, HETATM]\", \"api_id\": \"pdbe\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "a04876ba-fd5b-4425-9ceb-157567874a28",
             "workflow_outputs": [
@@ -59,7 +59,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_io_canonical_fasta_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"outname_output_fasta_path\": \"mycanonical_fasta.fasta\", \"properties\": {\"pdb_code\": \"1z83\", \"api_id\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "ca872804-c789-4d4a-a27e-d9bdb477d123",
             "workflow_outputs": [
@@ -97,7 +97,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_structure_check_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_summary_path\": \"mystructure_check.json\", \"properties\": {\"features\": null, \"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "0d281dee-ddfe-49b3-97a9-8e225cd16f29",
             "workflow_outputs": [
@@ -135,7 +135,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_extract_model_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"myextract_model.pdb\", \"properties\": {\"models\": \"[1]\", \"binary_path\": \"check_structure\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "5005b3bf-11f2-4f00-a21c-9ca4cff364ea",
             "workflow_outputs": [
@@ -173,7 +173,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_extract_chain_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"myextract_chain.pdb\", \"properties\": {\"chains\": \"[\\\"A\\\"]\", \"permissive\": \"false\", \"binary_path\": \"check_structure\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "bf1fa671-339c-4f3b-b739-08b081bdf447",
             "workflow_outputs": [
@@ -211,7 +211,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_model_fix_altlocs_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myfix_altlocs.pdb\", \"properties\": {\"altlocs\": \"[\\\"A45:A\\\", \\\"A67:A\\\", \\\"A85:A\\\"]\", \"modeller_key\": \"\", \"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "339fd270-d80e-46e4-8dd2-63c251d9bf2b",
             "workflow_outputs": [
@@ -249,7 +249,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_model_fix_ssbonds_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myfix_ssbonds.pdb\", \"properties\": {\"modeller_key\": \"\", \"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "2560e194-2c7f-49c0-81da-04bbdb63ee8c",
             "workflow_outputs": [
@@ -287,7 +287,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_remove_molecules_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_molecules_path\": \"myremove_molecules.pdb\", \"properties\": {\"molecules\": \"[{\\\"name\\\": \\\"ZN\\\"}]\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "6fff0548-102c-4101-961e-c73f98d139f5",
             "workflow_outputs": [
@@ -325,7 +325,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_remove_molecules_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_molecules_path\": \"myremove_molecules.pdb\", \"properties\": {\"molecules\": \"[{\\\"name\\\": \\\"SO4\\\"}, {\\\"name\\\": \\\"AP5\\\"}]\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "fbc83af5-b190-4c3e-8787-0e4437535c4b",
             "workflow_outputs": [
@@ -363,7 +363,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_chemistry_reduce_remove_hydrogens_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_path\": \"myreduce_remove_hydrogens.pdb\", \"properties\": {\"binary_path\": \"reduce\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "62a39bd0-b4af-4a99-999c-cb0349ec84a4",
             "workflow_outputs": [
@@ -401,7 +401,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_remove_pdb_water_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myremove_pdb_water.pdb\", \"properties\": {\"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "5f3a7a6c-4559-4fdd-ad8d-263578f4ed76",
             "workflow_outputs": [
@@ -439,7 +439,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_model_fix_amides_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myfix_amides.pdb\", \"properties\": {\"modeller_key\": \"\", \"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "2ce04786-e7ee-421c-98ab-9ff261cb94f9",
             "workflow_outputs": [
@@ -477,7 +477,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_model_fix_chirality_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myfix_chirality.pdb\", \"properties\": {\"modeller_key\": \"\", \"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "135633dc-d822-4a00-9fb9-3245b54ccf7e",
             "workflow_outputs": [
@@ -515,7 +515,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_model_fix_side_chain_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myfix_side_chain.pdb\", \"properties\": {\"use_modeller\": \"false\", \"modeller_key\": \"\", \"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "485b8883-0e5b-40a4-a249-79dd33d92082",
             "workflow_outputs": [
@@ -557,7 +557,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_model_fix_backbone_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_fasta_canonical_sequence_path\": {\"__class__\": \"ConnectedValue\"}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myfix_backbone.pdb\", \"properties\": {\"add_caps\": \"false\", \"modeller_key\": \"\", \"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "179bce06-f693-4fca-80ef-9e033e45da18",
             "workflow_outputs": [
@@ -620,7 +620,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_amber_leap_gen_top_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_frcmod_path\": {\"__class__\": \"RuntimeValue\"}, \"input_lib_path\": {\"__class__\": \"RuntimeValue\"}, \"input_params_path\": {\"__class__\": \"RuntimeValue\"}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"input_source_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_crd_path\": \"myleap_gen_top.crd\", \"outname_output_pdb_path\": \"myleap_gen_top.pdb\", \"outname_output_top_path\": \"myleap_gen_top.top\", \"properties\": {\"forcefield\": [\"protein.ff14SB\"], \"binary_path\": \"tleap\", \"output_top_path_format\": \"top\", \"output_crd_path_format\": \"crd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.3",
             "type": "tool",
             "uuid": "605fdae9-54b5-41a5-a5a0-8bb26679f956",
             "workflow_outputs": [
@@ -721,7 +721,7 @@
             },
             "tool_id": "biobb_amber_sander_mdrun_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_cpin_path\": {\"__class__\": \"RuntimeValue\"}, \"input_crd_path\": {\"__class__\": \"RuntimeValue\"}, \"input_mdin_path\": {\"__class__\": \"RuntimeValue\"}, \"input_ref_path\": {\"__class__\": \"RuntimeValue\"}, \"input_top_path\": {\"__class__\": \"RuntimeValue\"}, \"outname_output_cpout_path\": \"mysander_mdrun.cpout\", \"outname_output_cprst_path\": \"mysander_mdrun.cprst\", \"outname_output_log_path\": \"mysander_mdrun.log\", \"outname_output_mdinfo_path\": \"mysander_mdrun.mdinfo\", \"outname_output_rst_path\": \"mysander_mdrun.rst\", \"outname_output_traj_path\": \"mysander_mdrun.crd\", \"properties\": {\"mdin\": \"{\\\"ntb\\\":0,\\\"cut\\\":12,\\\"maxcyc\\\":500,\\\"ncyc\\\":50,\\\"ntwx\\\":50}\", \"simulation_type\": \"minimization\", \"binary_path\": \"sander\", \"mpi_bin\": \"\", \"mpi_np\": \"0\", \"mpi_flags\": \"\", \"output_log_path_format\": \"log\", \"output_traj_path_format\": \"trj\", \"output_rst_path_format\": \"rst\", \"output_cprst_path_format\": \"cprst\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.3",
             "type": "tool",
             "uuid": "f3e0511b-3c6d-4aaf-be18-70b8dce2e884",
             "workflow_outputs": [
@@ -788,7 +788,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_amber_amber_to_pdb_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_crd_path\": {\"__class__\": \"ConnectedValue\"}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"myamber_to_pdb.pdb\", \"properties\": {\"binary_path\": \"ambpdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.1",
+            "tool_version": "5.3.3",
             "type": "tool",
             "uuid": "9eb67d76-ac99-41ea-a8db-03cf85b35ace",
             "workflow_outputs": [
@@ -826,7 +826,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_structure_check_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_summary_path\": \"mystructure_check.json\", \"properties\": {\"features\": null, \"binary_path\": \"check_structure\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "69cb28f3-b65d-4447-8cb8-b08ee1588998",
             "workflow_outputs": [

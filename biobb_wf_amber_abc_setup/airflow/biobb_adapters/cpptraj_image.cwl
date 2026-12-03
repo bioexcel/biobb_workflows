@@ -13,7 +13,7 @@ baseCommand: cpptraj_image
 
 hints:
   DockerRequirement:
-    dockerPull: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    dockerPull: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
 
 inputs:
   input_top_path:

@@ -26,7 +26,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_io_pdb_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"outname_output_pdb_path\": \"mypdb.pdb\", \"properties\": {\"pdb_code\": \"3HEC\", \"filter\": \"[ATOM, HETATM]\", \"api_id\": \"pdbe\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "b1346aab-0831-4856-9d55-54583694846a",
             "workflow_outputs": [
@@ -59,7 +59,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_io_ideal_sdf_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"outname_output_sdf_path\": \"myideal_sdf.sdf\", \"properties\": {\"ligand_code\": \"STI\", \"api_id\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "fdbbdba0-c722-49d1-b0cc-d94eefb74c4b",
             "workflow_outputs": [
@@ -97,7 +97,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_extract_molecule_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_molecule_path\": \"myextract_molecule.pdb\", \"properties\": {\"molecule_type\": \"protein\", \"chains\": \"[]\", \"binary_path\": \"check_structure\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "01f7f21e-49f3-421a-bd45-0fb29079c71f",
             "workflow_outputs": [
@@ -135,7 +135,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_chemistry_babel_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_path\": \"mybabel_convert.pdb\", \"properties\": {\"input_format\": \"sdf\", \"output_format\": \"pdb\", \"coordinates\": \"3\", \"ph\": \"7.4\", \"flex\": \"false\", \"binary_path\": \"obabel\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "9c3622e1-366c-4a77-93d0-481aa0be0014",
             "workflow_outputs": [
@@ -177,7 +177,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_vs_fpocket_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pockets_zip\": \"myfpocket_run.zip\", \"outname_output_summary\": \"myfpocket_run.json\", \"properties\": {\"min_radius\": \"3.0\", \"max_radius\": \"6.0\", \"num_spheres\": \"35\", \"sort_by\": \"druggability_score\", \"binary_path\": \"fpocket\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "4d53e41c-88cc-4c89-ac5c-72d4c2515e85",
             "workflow_outputs": [
@@ -228,7 +228,7 @@
             },
             "tool_id": "biobb_structure_utils_str_check_add_hydrogens_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"mystr_check_add_hydrogens.pdbqt\", \"properties\": {\"charges\": \"true\", \"mode\": \"auto\", \"ph\": \"7.4\", \"list\": \"\", \"keep_canonical_resnames\": \"true\", \"binary_path\": \"check_structure\", \"output_format\": \"pdbqt\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "3b953edf-bad3-4a40-84f8-a7dc253e4020",
             "workflow_outputs": [
@@ -266,7 +266,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_chemistry_babel_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_path\": \"mybabel_convert.pdbqt\", \"properties\": {\"input_format\": \"pdb\", \"output_format\": \"pdbqt\", \"coordinates\": \"3\", \"ph\": \"7.4\", \"flex\": \"false\", \"binary_path\": \"obabel\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "2c5f08f2-bd85-49a6-927b-7b4300dd4e60",
             "workflow_outputs": [
@@ -308,7 +308,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_vs_fpocket_filter_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pockets_zip\": {\"__class__\": \"ConnectedValue\"}, \"input_summary\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_filter_pockets_zip\": \"myfpocket_filter.zip\", \"properties\": {\"score\": \"[]\", \"druggability_score\": \"[]\", \"volume\": \"[800,2000]\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "02bac6e4-5520-4730-b76a-e0ebb85aea43",
             "workflow_outputs": [
@@ -350,7 +350,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_vs_fpocket_select_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pockets_zip\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pocket_pdb\": \"myfpocket_select.pdb\", \"outname_output_pocket_pqr\": \"myfpocket_select.pqr\", \"properties\": {\"pocket\": \"6\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "a673081c-9ebe-4a0d-a9c8-0cb3deca5083",
             "workflow_outputs": [
@@ -393,7 +393,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_vs_box_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdb_path\": \"mybox.pdb\", \"properties\": {\"offset\": \"12.0\", \"box_coordinates\": \"true\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "10b33b1b-d44c-4504-9853-652d4e43ba3f",
             "workflow_outputs": [
@@ -443,7 +443,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_vs_autodock_vina_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_box_path\": {\"__class__\": \"ConnectedValue\"}, \"input_ligand_pdbqt_path\": {\"__class__\": \"ConnectedValue\"}, \"input_receptor_pdbqt_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_log_path\": \"myautodock_vina_run.log\", \"outname_output_pdbqt_path\": \"myautodock_vina_run.pdbqt\", \"properties\": {\"cpu\": \"1\", \"binary_path\": \"vina\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "f9972721-511d-400e-ab94-b1f982b533dc",
             "workflow_outputs": [
@@ -486,7 +486,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_vs_extract_model_pdbqt_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdbqt_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_pdbqt_path\": \"myextract_model_pdbqt.pdbqt\", \"properties\": {\"model\": \"1\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "4c157b92-3933-412f-bcc3-95707e9727fc",
             "workflow_outputs": [
@@ -524,7 +524,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_chemistry_babel_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_path\": \"poses.pdb\", \"properties\": {\"input_format\": \"pdbqt\", \"output_format\": \"pdb\", \"coordinates\": \"3\", \"ph\": \"7.4\", \"flex\": \"false\", \"binary_path\": \"obabel\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "bc09e180-1fc1-48c4-97a9-a9a0b95f8328",
             "workflow_outputs": [
@@ -566,7 +566,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_cat_pdb_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure1\": {\"__class__\": \"ConnectedValue\"}, \"input_structure2\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"docking1.pdb\", \"properties\": {\"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "f4ad2bd2-13a0-4139-a965-a6efa81123fc",
             "workflow_outputs": [

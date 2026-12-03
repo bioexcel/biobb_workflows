@@ -10,7 +10,7 @@ step1_leap_gen_top:
     output_top_path: structure.leap.top
     output_crd_path: structure.leap.crd
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     # tleap writes leap.log to a root-only-writable install dir; run as root
     # (the image's default user) so it can write it. Other AMBER steps only
@@ -26,7 +26,7 @@ step2_leap_solvate:
     output_top_path: structure.solv.parmtop
     output_crd_path: structure.solv.crd
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     # tleap writes leap.log to a root-only-writable install dir; run as root
     # (the image's default user) so it can write it. Other AMBER steps only
@@ -50,7 +50,7 @@ step3_leap_add_ions:
     output_top_path: structure.ions.parmtop
     output_crd_path: structure.ions.crd
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     # tleap writes leap.log to a root-only-writable install dir; run as root
     # (the image's default user) so it can write it. Other AMBER steps only
@@ -71,7 +71,7 @@ step4_cpptraj_randomize_ions:
     output_pdb_path: structure.randIons.pdb
     output_crd_path: structure.randIons.crd
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     distance : 6.0
     overlap : 4.0
@@ -82,7 +82,7 @@ step5_parmed_hmassrepartition:
     input_top_path:  dependency/step3_leap_add_ions/output_top_path
     output_top_path: structure.leap.4fs.top
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
 
 step6_sander_mdrun_eq1:
@@ -97,7 +97,7 @@ step6_sander_mdrun_eq1:
     output_log_path: sander.eq1.log
     output_mdinfo_path: sander.eq1.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -112,7 +112,7 @@ step7_process_minout_eq1:
     input_log_path:  dependency/step6_sander_mdrun_eq1/output_log_path
     output_dat_path: sander.eq1.energy.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [ENERGY]
 
@@ -128,7 +128,7 @@ step8_sander_mdrun_eq2:
     output_log_path: sander.eq2.log
     output_mdinfo_path: sander.eq2.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -143,7 +143,7 @@ step9_process_mdout_eq2:
     input_log_path:  dependency/step8_sander_mdrun_eq2/output_log_path
     output_dat_path: sander.eq2.energy.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [TEMP]
 
@@ -159,7 +159,7 @@ step10_sander_mdrun_eq3:
     output_log_path: sander.eq3.log
     output_mdinfo_path: sander.eq3.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -174,7 +174,7 @@ step11_process_minout_eq3:
     input_log_path:  dependency/step10_sander_mdrun_eq3/output_log_path
     output_dat_path: sander.eq3.energy.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [ENERGY]
 
@@ -190,7 +190,7 @@ step12_sander_mdrun_eq4:
     output_log_path: sander.eq4.log
     output_mdinfo_path: sander.eq4.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -205,7 +205,7 @@ step13_process_minout_eq4:
     input_log_path:  dependency/step12_sander_mdrun_eq4/output_log_path
     output_dat_path: sander.eq4.energy.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [ENERGY]
 
@@ -221,7 +221,7 @@ step14_sander_mdrun_eq5:
     output_log_path: sander.eq5.log
     output_mdinfo_path: sander.eq5.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -235,7 +235,7 @@ step15_process_minout_eq5:
     input_log_path:  dependency/step14_sander_mdrun_eq5/output_log_path
     output_dat_path: sander.eq5.energy.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [ENERGY]
 
@@ -251,7 +251,7 @@ step16_sander_mdrun_eq6:
     output_log_path: sander.eq6.log
     output_mdinfo_path: sander.eq6.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -266,7 +266,7 @@ step17_process_mdout_eq6:
     input_log_path:  dependency/step16_sander_mdrun_eq6/output_log_path
     output_dat_path: sander.eq6.pressure_and_density.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [PRES]
 
@@ -282,7 +282,7 @@ step18_sander_mdrun_eq7:
     output_log_path: sander.eq7.log
     output_mdinfo_path: sander.eq7.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -297,7 +297,7 @@ step19_process_mdout_eq7:
     input_log_path:  dependency/step18_sander_mdrun_eq7/output_log_path
     output_dat_path: sander.eq7.pressure_and_density.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [PRES, DENSITY]
 
@@ -313,7 +313,7 @@ step20_sander_mdrun_eq8:
     output_log_path: sander.eq8.log
     output_mdinfo_path: sander.eq8.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -328,7 +328,7 @@ step21_process_mdout_eq8:
     input_log_path:  dependency/step20_sander_mdrun_eq8/output_log_path
     output_dat_path: sander.eq8.pressure_and_density.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [PRES, DENSITY]
 
@@ -344,7 +344,7 @@ step22_sander_mdrun_eq9:
     output_log_path: sander.eq9.log
     output_mdinfo_path: sander.eq9.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -358,7 +358,7 @@ step23_process_mdout_eq9:
     input_log_path:  dependency/step22_sander_mdrun_eq9/output_log_path
     output_dat_path: sander.eq9.pressure_and_density.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [PRES, DENSITY]
 
@@ -374,7 +374,7 @@ step24_sander_mdrun_eq10:
     output_log_path: sander.eq10.log
     output_mdinfo_path: sander.eq10.mdinfo
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -389,7 +389,7 @@ step25_process_mdout_eq10:
     input_log_path:  dependency/step24_sander_mdrun_eq10/output_log_path
     output_dat_path: sander.eq10.pressure_and_density.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     terms: [PRES, DENSITY]
 
@@ -405,7 +405,7 @@ step26_sander_mdrun_md:
     output_mdinfo_path: sander.md.mdinfo
     output_log_path: sander.md.log
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     binary_path: sander.MPI
     mpi_np: 4
@@ -422,7 +422,7 @@ step27_rmsd_first:
     input_traj_path: dependency/step26_sander_mdrun_md/output_traj_path
     output_cpptraj_path: setup.rms_first.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
     mask : backbone
     reference: first
@@ -435,7 +435,7 @@ step28_rmsd_exp:
     input_exp_path: dependency/step1_leap_gen_top/output_pdb_path
     output_cpptraj_path: setup.rms_exp.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
     mask : backbone
     reference: experimental
@@ -447,7 +447,7 @@ step29_cpptraj_rgyr:
     input_traj_path: dependency/step26_sander_mdrun_md/output_traj_path
     output_cpptraj_path: setup.rgyr.dat
   properties:
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
     mask : backbone
 
@@ -458,7 +458,7 @@ step30_cpptraj_image:
     input_traj_path: dependency/step26_sander_mdrun_md/output_traj_path
     output_cpptraj_path: setup.imaged_traj.xtc
   properties:
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
     mask : solute
     format: xtc

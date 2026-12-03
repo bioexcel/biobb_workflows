@@ -56,10 +56,11 @@ steps 0-6 run once per batch with these differences:
 - WorkflowHub: `-f tutorials=biobb_wf_x/,biobb_wf_y/` (keep the trailing `/`: entries are
   matched by substring, and `biobb_wf_md_setup` also matches `biobb_wf_md_setup_mutations`).
   bio.tools: `-f only=biobb_wf_x,biobb_wf_y`.
-- Only in the LAST batch: remove the Python 3.12 pin of the container tests, and switch
-  python-lint to `--strict-flavours`. Both apply to every workflow, so earlier the
-  unreleased workflows would fail. Remove the Colab `known_failures.tsv` line once all
-  notebooks pass.
+- Only in the LAST batch: remove the `tests/python/CONTAINER_PYTHON` files whose reason
+  the release fixes (step 3.3), and a Colab line in `common/drift/known_failures.tsv`
+  once all notebooks pass. (2026.2's last batch also replaced the global Python 3.12
+  pin of the container tests with those files, and switched python-lint to
+  `--strict-flavours`.)
 - What is left: `grep -L "^$LABEL$" biobb_wf_*/docker/VERSION`.
 
 ## 0. Preflight
@@ -111,6 +112,10 @@ python3 common/drift/solve.py --solver conda --exe "$(command -v conda)" --platf
   --work $REL/solve --out $REL/solve --jobs 3
 ```
 
+The script rewrites pins written `pkg==X` (and `bioconda::pkg=X`). A pin written with
+one `=` in an env file (`pkg=X`) stays as it was: change it to `==` and re-run `apply`
+(2026.2: structure_checking's tutorial env).
+
 Every environment must say `ok`. A failure is a real conflict in the new release: read
 the reason, compare with `docs/testing.md` §1.5b, propose a fix (usually a pin) to the
 user. osx-64 / osx-arm64 solves are optional (`--platform osx-64`): failures there are
@@ -121,12 +126,13 @@ only expected when the wf has `tests/python/MACOS_SKIP` (arm64 falls back to osx
 1. Galaxy: `python3 common/galaxy/galaxy_wf.py update` then `check`. "server behind"
    means the BioBB Galaxy server lacks the newer tool: list those for the user (the
    server admins at INB must update it); never downgrade the `.ga`. Missing tools: same.
-2. Consistency: `python3 common/python/check_versions.py --strict-flavours` must pass.
-   After the first release done with this skill, switch `.github/workflows/python-lint.yaml`
-   to `--strict-flavours` (ask).
+2. Consistency: `python3 common/python/check_versions.py --strict-flavours` must pass
+   (python-lint runs it in strict mode since 2026.2).
 3. Release-only reminders (check the user's memory notes too):
-   - the temporary `Set up Python 3.12` steps in `.github/workflows/python-container-tests.yaml`
-     go away once the biobb release no longer fixes Python (ask; their comment says so);
+   - the container tests (`python-container-tests.yaml`) use the runner's `python3`, unless
+     a workflow names another Python in the first line of `tests/python/CONTAINER_PYTHON`
+     (pmx_tutorial: 3.12 since 2026.2, until pmx_biobb is built for every Python). Remove
+     a file when the release fixes its reason (ask);
    - Colab (docs/testing.md §2.4): the notebooks' Colab cell (in the jupyter repos)
      hard-codes `lib/python3.12/site-packages` and creates the env without a Python pin,
      while Colab runs Python 3.13 (check `latest/meta/colab.txt` on `drift-snapshots`). First
@@ -175,12 +181,12 @@ only expected when the wf has `tests/python/MACOS_SKIP` (arm64 falls back to osx
      `if 'google.colab' in sys.modules:` + the line (`sys` is imported by the Colab setup
      cell, which runs everywhere). Find them per notebook, skipping the `.web`/`.docs`
      copies: cells whose lines mention colab with "uncomment", "comment", "don't execute"
-     or "ALWAYS". State on 2026-12-02 (done: `dna_helparms`, flexdyn, flexserv, haddock;
-     cells that must not run in Colab are skipped with `if 'google.colab' not in
-     sys.modules:`): amber ×4 (`AMBERHOME`, plus `mpi_bin` lines "comment in google
-     colab"), cmip and structure_checking (`AMBERHOME`). Each notebook's fix goes
-     in its own batch; re-run `colab-check.yaml -f try_python_fix=true` after the push to
-     `main` of the jupyter repo (the check reads the repo's `main`, not this branch).
+     or "ALWAYS". All done in 2026.2 (dna_helparms, flexdyn, flexserv, haddock; then
+     amber ×4, cmip and structure_checking: `AMBERHOME`). Cells that must not run in
+     Colab are skipped with `if 'google.colab' not in sys.modules:`. The amber `mpi_bin`
+     lines ("comment in google colab") are commented out by default, so they need no
+     edit. Copy the pattern for any new notebook. Re-run the Colab check after the push
+     to `main` of the jupyter repo (the check reads the repo's `main`, not this branch).
    - Output folders (biobb_common 5.4.0): a tool now stops with `FileNotFoundError ...
      Unexisting <argument> directory.` when the folder of one of its output files does
      not exist (5.3.1 had that check commented out). A notebook that writes into a folder

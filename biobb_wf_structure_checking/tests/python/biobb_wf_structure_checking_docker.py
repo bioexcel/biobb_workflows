@@ -10,7 +10,7 @@ The workflow is mixed, and that config mirrors the split:
     ``remove_molecules`` / ``remove_pdb_water`` / ``fix_*`` / ``fix_pdb``), and
     ``structure_check`` (step0 + step17) which shells out to the ``check_structure``
     console script. That one is pip-installed from ``workflow.env.yml`` — pinned to
-    ``biobb_structure_checking==3.16.2``, the last release before 3.16.3's crashing
+    ``biobb_structure_checking==3.16.5``, which fixes 3.16.3's crashing
     sequence-mismatch check — and made resolvable by the ``run_container_test.sh``
     venv ``PATH`` fix.
   * ``reduce_remove_hydrogens`` (step7) shells out to OpenBabel and carries

@@ -30,7 +30,7 @@ step3_babel_convert_prep_lig:
     output_format: pdbqt
     flex: False
     binary_path: obabel
-    container_image: https://depot.galaxyproject.org/singularity/biobb_chemistry:5.3.0--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_chemistry:5.4.1--pyhdfd78af_0
     container_path: singularity
 
 step4_str_check_add_hydrogens:
@@ -52,7 +52,7 @@ step5_autodock_vina_run:
     output_pdbqt_path: output_vina.pdbqt
     output_log_path: output_vina.log
   properties:
-    container_image: https://depot.galaxyproject.org/singularity/biobb_vs:5.3.0--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_vs:5.4.0--pyhdfd78af_0
     container_path: singularity
 
 step6_babel_convert_pose_pdb:
@@ -64,6 +64,6 @@ step6_babel_convert_pose_pdb:
     input_format: pdbqt
     output_format: pdb
     binary_path: obabel
-    container_image: https://depot.galaxyproject.org/singularity/biobb_chemistry:5.3.0--pyhdfd78af_0
+    container_image: https://depot.galaxyproject.org/singularity/biobb_chemistry:5.4.1--pyhdfd78af_0
     container_path: singularity
 

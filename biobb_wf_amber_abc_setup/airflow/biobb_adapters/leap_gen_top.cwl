@@ -12,7 +12,7 @@ baseCommand: leap_gen_top
 
 hints:
   DockerRequirement:
-    dockerPull: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_0
+    dockerPull: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
 
 inputs:
   input_pdb_path:

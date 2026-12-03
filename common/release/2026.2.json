@@ -1,7 +1,9 @@
 {
   "versions": {
+    "biobb_amber": "5.4.0",
     "biobb_analysis": "5.4.0",
     "biobb_chemistry": "5.4.1",
+    "biobb_cmip": "5.4.0",
     "biobb_common": "5.4.0",
     "biobb_dna": "5.4.0",
     "biobb_flexdyn": "5.4.0",
@@ -16,7 +18,8 @@
     "biobb_pmx": "5.4.0",
     "biobb_pytorch": "5.4.0",
     "biobb_structure_checking": "3.16.5",
-    "biobb_structure_utils": "5.4.0"
+    "biobb_structure_utils": "5.4.0",
+    "biobb_vs": "5.4.0"
   },
   "overrides": {
     "biobb_pmx:5.4.0--pyhdfd78af_0": "5.4.0--pyhdfd78af_1"

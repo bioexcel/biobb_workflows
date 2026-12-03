@@ -1,0 +1,6 @@
+3.12
+Python for the container-mode tests (python-container-tests.yaml reads the first line;
+without this file the runner's own python3 is used). pmx's pip deps in
+python/requirements.txt (scipy==1.13, numpy<2) have no wheels for Python 3.13+, and
+run_container_test.sh builds the pmx data path for python3.12. Remove this file with the
+pmx_tutorial re-release (pmx_biobb for every Python, biobb_pmx without the <3.14 limit).

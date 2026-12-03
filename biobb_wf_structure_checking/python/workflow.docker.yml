@@ -60,7 +60,7 @@ step7_reduce_remove_hydrogens:
     input_path: dependency/step6_remove_molecules_ligands/output_molecules_path
     output_path: structure.hydrogens.pdb
   properties:
-    container_image: quay.io/biocontainers/biobb_chemistry:5.3.2--pyhdfd78af_0
+    container_image: quay.io/biocontainers/biobb_chemistry:5.4.1--pyhdfd78af_0
     container_path: docker
 
 step8_remove_pdb_water:
@@ -103,7 +103,7 @@ step13_leap_gen_top:
     output_crd_path: structure.amber.crd
   properties:
     forcefield: [ protein.ff14SB ]
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
     # tleap writes <install>/dat/leap/{prep,lib,parm,cmd}/leap.log, root-only-writable
     # in the image; run as root (the image's default user) so it can. The other AMBER
@@ -130,7 +130,7 @@ step14_sander_mdrun:
       maxcyc : 500
       ncyc : 50 
       ntwx : 50
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
 
 step15_amber_to_pdb:
@@ -140,7 +140,7 @@ step15_amber_to_pdb:
     input_crd_path: dependency/step14_sander_mdrun/output_rst_path
     output_pdb_path: structure.amber-min.pdb
   properties:
-    container_image: quay.io/biocontainers/biobb_amber:5.3.1--py312hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_amber:5.4.0--py312hc5e4ab4_1
     container_path: docker
 
 step16_fix_pdb:

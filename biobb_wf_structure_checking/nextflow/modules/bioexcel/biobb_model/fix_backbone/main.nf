@@ -9,10 +9,10 @@ process BIOBB_MODEL_FIX_BACKBONE {
     tag "${meta.id}"
     label 'process_single'
 
-    conda 'bioconda::biobb_model=5.3.0'
+    conda 'bioconda::biobb_model=5.4.0'
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/biobb_model:5.3.0--pyhdfd78af_0'
-        : 'quay.io/biocontainers/biobb_model:5.3.0--pyhdfd78af_0'}"
+        ? 'https://depot.galaxyproject.org/singularity/biobb_model:5.4.0--pyhdfd78af_0'
+        : 'quay.io/biocontainers/biobb_model:5.4.0--pyhdfd78af_0'}"
 
     input:
     tuple val(meta),
