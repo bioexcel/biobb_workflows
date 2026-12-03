@@ -17,12 +17,13 @@ on:
     paths:
       - 'biobb_wf_*/airflow/**'
       - 'biobb_wf_*/tests/airflow/**'
+      - '!**/README*.md'   # README edits never start a test (detect.yaml drops them too)
 
 jobs:
   detect:
     name: Detect workflows to test (airflow)
     uses: ./.github/workflows/detect.yaml
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' && github.actor != 'ghapush[bot]'
     with:
       flavour: airflow
 

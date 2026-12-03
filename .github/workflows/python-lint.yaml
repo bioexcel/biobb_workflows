@@ -16,6 +16,7 @@ on:
       - 'biobb_wf_*/airflow/biobb_adapters/**'
       - 'biobb_wf_*/nextflow/modules/**'
       - '.github/workflows/python-lint.yaml'
+      - '!**/README*.md'   # README edits never start a test (detect.yaml drops them too)
   workflow_dispatch:
 
 jobs:

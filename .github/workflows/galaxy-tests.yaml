@@ -11,6 +11,7 @@ on:
     paths:
       - 'biobb_wf_*/galaxy/**'
       - 'biobb_wf_*/tests/galaxy/**'
+      - '!**/README*.md'   # README edits never start a test (detect.yaml drops them too)
   workflow_dispatch:
     inputs:
       wf_names:
@@ -23,7 +24,7 @@ jobs:
   detect:
     name: Detect workflows to test (galaxy)
     uses: ./.github/workflows/detect.yaml
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' && github.actor != 'ghapush[bot]'
     with:
       wf_names: ${{ inputs.wf_names }}
       flavour: galaxy

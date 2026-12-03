@@ -149,6 +149,9 @@ jobs:
               else:
                   # new branch / first push: compare against the default branch
                   changed = git_diff("origin/" + default_branch + "...HEAD")
+              # README edits never need a test (the push triggers exclude them too): a push
+              # with a README in folder A and code in folder B tests only B
+              changed = [c for c in changed if not re.search(r"(^|/)README[^/]*\.md$", c)]
               if all_on and any(re.match(all_on, c) for c in changed):
                   selected = [w for w in all_wf if eligible(w)]
               else:

@@ -175,15 +175,29 @@ only expected when the wf has `tests/python/MACOS_SKIP` (arm64 falls back to osx
      `if 'google.colab' in sys.modules:` + the line (`sys` is imported by the Colab setup
      cell, which runs everywhere). Find them per notebook, skipping the `.web`/`.docs`
      copies: cells whose lines mention colab with "uncomment", "comment", "don't execute"
-     or "ALWAYS". State on 2026-12-01 (`dna_helparms` done): amber ×4 (`AMBERHOME`, plus
-     `mpi_bin` lines "comment in google colab"), cmip and structure_checking (`AMBERHOME`),
-     flexdyn ×2 and flexserv (`%env CONDA_PREFIX=...`), haddock ×4 (cells that must not run
-     in Colab: skip them with the same `if`, or `import pytraj`). Each notebook's fix goes
+     or "ALWAYS". State on 2026-12-02 (done: `dna_helparms`, flexdyn, flexserv, haddock;
+     cells that must not run in Colab are skipped with `if 'google.colab' not in
+     sys.modules:`): amber ×4 (`AMBERHOME`, plus `mpi_bin` lines "comment in google
+     colab"), cmip and structure_checking (`AMBERHOME`). Each notebook's fix goes
      in its own batch; re-run `colab-check.yaml -f try_python_fix=true` after the push to
      `main` of the jupyter repo (the check reads the repo's `main`, not this branch).
+   - Output folders (biobb_common 5.4.0): a tool now stops with `FileNotFoundError ...
+     Unexisting <argument> directory.` when the folder of one of its output files does
+     not exist (5.3.1 had that check commented out). A notebook that writes into a folder
+     no cell creates then fails in the jupyter e2e test and in Colab (haddock, batch 6:
+     `docking/step_outputs` was never created, so `topology` and the 15 docking cells
+     after it failed; the python flavour was not affected). In the batch's notebooks,
+     check that every output path's folder is created by an `os.makedirs(...,
+     exist_ok=True)` before the tool runs, and add the missing ones next to the cell that
+     creates the other folders;
    - `docker/VERSION` was set to `$LABEL` by `apply --docker-version`.
 4. Markdown files are not edited by the script; `scan` lists those quoting versions:
-   update READMEs only where a version is part of an instruction.
+   update READMEs only where a version is part of an instruction. One exception, always
+   by hand: the README of each jupyter repo (in `$BIOBB_TUTORIALS/<repo>`) states the
+   release under `## Version` (e.g. `2026.1 Release`): set it to `$LABEL Release` in the
+   batch's repos, in the same commit as their other edits
+   (`grep -A1 "^## Version" $BIOBB_TUTORIALS/<repo>/README.md`). The nextflow module
+   READMEs quote the adapter's own biobb version: leave them.
 
 ## 4. Review (GATE 2)
 

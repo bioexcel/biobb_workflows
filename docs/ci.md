@@ -36,8 +36,8 @@
 | `retag-ghcr.yaml` | `workflow_dispatch` (inputs: `wf`, `source` = tag or `sha256:` digest, `tag`) | `ubuntu-latest` | **Tag surgery without rebuilding**: pulls an existing image from GHCR (by digest or tag) and pushes it under a new tag. Use it to restore an overwritten version tag or assign a proper tag — the old digest of an overwritten tag is visible on the package *versions* page (`github.com/orgs/bioexcel/packages/container/<wf>/versions`) even though it has no tag |
 | `python_readme.yaml` | push to `common/python/README_*.md`, `common/python/conda_notes/**` or `common/python/container_notes/**` + dispatch | `ubuntu-latest` | Regenerates `<wf>/python/README.md` (cp + `sed` placeholders; `common/python/{conda,container}_notes/<wf>.md`, when present, replace the `<!-- conda-notes -->` / `<!-- container-notes -->` lines), bot commit |
 | `docker_readme.yaml` | push to `common/docker/README_*.md` + dispatch | `ubuntu-latest` | Same for `docker/README.md` |
-| `cwl_readme.yaml` | push to `common/cwl/README.md` + dispatch | **`self-hosted`** | Same for `cwl/README.md` |
-| `galaxy_readme.yaml` | push to `common/galaxy/README.md` + dispatch | **`self-hosted`** | Same for `galaxy/README.md` |
+| `cwl_readme.yaml` | push to `common/cwl/README.md` + dispatch | `ubuntu-latest` (was `self-hosted` until 2026-12-02: no such runner left, its jobs stayed queued) | Same for `cwl/README.md` (md_setup_mutations gets its `workflow_list.cwl` / `workflow_gather.cwl` lines by `sed`) |
+| `galaxy_readme.yaml` | push to `common/galaxy/README.md` + dispatch | `ubuntu-latest` (was `self-hosted` until 2026-12-02) | Same for `galaxy/README.md` |
 | `airflow_readme.yaml` | push to `common/airflow/README.md` + dispatch | `ubuntu-latest` | Same for `airflow/README.md` |
 | `citation.yaml` | weekly cron (Mon 00:00) + push to `main` | `ubuntu-latest` | Syncs `CITATION.cff` from `bioexcel/biobb` main; bot commit if changed |
 | `inactive_issues.yml` | daily cron | **`self-hosted`** | `actions/stale@v5`: stale after 30d, close after 14d more |
@@ -58,7 +58,17 @@ for the bot commits via `peter-murray/workflow-application-token-action@v3`;
    changes *every* image.)
 3. The selected list becomes a matrix; each entry is one job. `workflow_dispatch` lets
    you force a subset (`wf_names=biobb_wf_cmip`) or everything (empty).
-4. Pushes by `github-actions[bot]` (Dockerfile/README sync) are ignored entirely.
+4. README files never start a test, the publish chain or the jupyter probe (since
+   2026-12-02): every push trigger of those workflows ends with `'!**/README*.md'`
+   (GitHub reads `paths` in order, so the last exclusion wins), and `detect.yaml` drops
+   README paths from the changed list, so a push with a README in one folder and code in
+   another tests only the second.
+5. Bot pushes start no test or publish chain: the flavour tests and publish-ghcr skip
+   pushes by `github-actions[bot]` (`GITHUB_TOKEN`) and by `ghapush[bot]` (the GitHub App
+   token the README, Dockerfile, CITATION and jupyter-sync pointer-bump commits use).
+   Until 2026-12-02 the guards only named `github-actions[bot]`, so those App pushes
+   started tests anyway (a second jupyter e2e on every pointer bump, a second publish
+   chain after each template change).
 
 Verified locally against real commit pairs: a cmip-only commit selects only cmip;
 `require_path: tests/docker/run_test.sh` selects exactly the workflows that have a docker

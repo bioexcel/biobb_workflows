@@ -19,7 +19,7 @@ step1_bd_run:
     binary_path: bd
     time: 10000
     wfreq: 100
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step2_cpptraj_rms:
   tool: cpptraj_rms
@@ -35,7 +35,7 @@ step2_cpptraj_rms:
     steps: 1
     mask: c-alpha
     reference: experimental
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
 step3_dmd_run:
   tool: dmd_run
@@ -44,7 +44,7 @@ step3_dmd_run:
     output_crd_path: dmd_ensemble.mdcrd
     output_log_path: dmd_ensemble.log
   properties:
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step4_cpptraj_rms:
   tool: cpptraj_rms
@@ -60,7 +60,7 @@ step4_cpptraj_rms:
     steps: 1
     mask: c-alpha
     reference: experimental
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
 step5_nma_run:
   tool: nma_run
@@ -70,7 +70,7 @@ step5_nma_run:
     output_log_path: nma_ensemble.log
   properties:
     frames: 50
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step6_cpptraj_rms:
   tool: cpptraj_rms
@@ -86,7 +86,7 @@ step6_cpptraj_rms:
     steps: 1
     mask: c-alpha
     reference: experimental
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
 step7_pcz_zip:
   tool: pcz_zip
@@ -98,7 +98,7 @@ step7_pcz_zip:
     variance: 90
     neigenv: 10
     gauss_rmsd: true
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step8_pcz_zip:
   tool: pcz_zip
@@ -110,7 +110,7 @@ step8_pcz_zip:
     variance: 90
     neigenv: 10
     gauss_rmsd: true
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step9_pcz_zip:
   tool: pcz_zip
@@ -122,7 +122,7 @@ step9_pcz_zip:
     variance: 90
     neigenv: 10
     gauss_rmsd: true
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step10_pcz_unzip:
   tool: pcz_unzip
@@ -130,7 +130,7 @@ step10_pcz_unzip:
     input_pcz_path: dependency/step7_pcz_zip/output_pcz_path
     output_crd_path: bd_ensemble_uncompressed.crd
   properties:
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step11_pcz_unzip:
   tool: pcz_unzip
@@ -138,7 +138,7 @@ step11_pcz_unzip:
     input_pcz_path: dependency/step8_pcz_zip/output_pcz_path
     output_crd_path: dmd_ensemble_uncompressed.crd
   properties:
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step12_pcz_unzip:
   tool: pcz_unzip
@@ -146,7 +146,7 @@ step12_pcz_unzip:
     input_pcz_path: dependency/step9_pcz_zip/output_pcz_path
     output_crd_path: nma_ensemble_uncompressed.crd
   properties:
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step13_cpptraj_rms:
   tool: cpptraj_rms
@@ -162,7 +162,7 @@ step13_cpptraj_rms:
     steps: 1
     mask: c-alpha
     reference: experimental
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
 step14_cpptraj_rms:
   tool: cpptraj_rms
@@ -178,7 +178,7 @@ step14_cpptraj_rms:
     steps: 1
     mask: c-alpha
     reference: experimental
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
 step15_cpptraj_rms:
   tool: cpptraj_rms
@@ -194,7 +194,7 @@ step15_cpptraj_rms:
     steps: 1
     mask: c-alpha
     reference: experimental
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
 step16_pcz_info:
   tool: pcz_info
@@ -202,7 +202,7 @@ step16_pcz_info:
     input_pcz_path: dependency/step9_pcz_zip/output_pcz_path
     output_json_path: pcz_report.json
   properties:
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step17_pcz_evecs:
   tool: pcz_evecs
@@ -211,7 +211,7 @@ step17_pcz_evecs:
     output_json_path: pcz_evecs.json
   properties:
     eigenvector: 1
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step18_pcz_animate:
   tool: pcz_animate
@@ -220,7 +220,7 @@ step18_pcz_animate:
     output_crd_path: pcz_proj1.crd
   properties:
     eigenvector: 1
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step19_cpptraj_convert:
   tool: cpptraj_convert
@@ -234,7 +234,7 @@ step19_cpptraj_convert:
     steps: 1
     mask: c-alpha
     format: dcd
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker
 step20_pcz_bfactor:
   tool: pcz_bfactor
@@ -245,7 +245,7 @@ step20_pcz_bfactor:
   properties:
     eigenvector: 0
     pdb: true
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step21_pcz_hinges:
   tool: pcz_hinges
@@ -255,7 +255,7 @@ step21_pcz_hinges:
   properties:
     eigenvector: 0
     method: Bfactor_slope
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step22_pcz_hinges:
   tool: pcz_hinges
@@ -265,7 +265,7 @@ step22_pcz_hinges:
   properties:
     eigenvector: 0
     method: Dynamic_domain
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step23_pcz_hinges:
   tool: pcz_hinges
@@ -275,7 +275,7 @@ step23_pcz_hinges:
   properties:
     eigenvector: 0
     method: Force_constant
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step24_pcz_stiffness:
   tool: pcz_stiffness
@@ -284,7 +284,7 @@ step24_pcz_stiffness:
     output_json_path: pcz_stiffness.json
   properties:
     eigenvector: 0
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step25_pcz_collectivity:
   tool: pcz_collectivity
@@ -293,7 +293,7 @@ step25_pcz_collectivity:
     output_json_path: pcz_collectivity.json
   properties:
     eigenvector: 0
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step26_pcz_similarity:
   tool: pcz_similarity
@@ -302,7 +302,7 @@ step26_pcz_similarity:
     input_pcz_path2: file:Files/1a32.MoDEL.pcz
     output_json_path: simIndex_bd_report_bd_vs_md.json
   properties:
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step27_pcz_similarity:
   tool: pcz_similarity
@@ -311,7 +311,7 @@ step27_pcz_similarity:
     input_pcz_path2: file:Files/1a32.MoDEL.pcz
     output_json_path: simIndex_bd_report_dmd_vs_md.json
   properties:
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker
 step28_pcz_similarity:
   tool: pcz_similarity
@@ -320,5 +320,5 @@ step28_pcz_similarity:
     input_pcz_path2: file:Files/1a32.MoDEL.pcz
     output_json_path: simIndex_bd_report_nma_vs_md.json
   properties:
-    container_image: quay.io/biocontainers/biobb_flexserv:5.3.0--py312pl5321hc5e4ab4_1
+    container_image: quay.io/biocontainers/biobb_flexserv:5.4.0--py312pl5321hc5e4ab4_0
     container_path: docker

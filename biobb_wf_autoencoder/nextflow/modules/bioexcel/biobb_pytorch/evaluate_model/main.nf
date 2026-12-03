@@ -9,10 +9,10 @@ process BIOBB_PYTORCH_EVALUATE_MODEL {
     tag "${meta.id}"
     label 'process_single'
 
-    conda 'bioconda::biobb_pytorch=5.3.0'
+    conda 'bioconda::biobb_pytorch=5.4.0'
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/biobb_pytorch:5.3.0--pyha658751_0'
-        : 'quay.io/biocontainers/biobb_pytorch:5.3.0--pyha658751_0'}"
+        ? 'https://depot.galaxyproject.org/singularity/biobb_pytorch:5.4.0--pyha658751_0'
+        : 'quay.io/biocontainers/biobb_pytorch:5.4.0--pyha658751_0'}"
 
     input:
     tuple val(meta),

@@ -8,7 +8,7 @@ on:
 name: CWL README
 jobs:
   cwl_readme:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: peter-murray/workflow-application-token-action@v3
         id: generate_token
@@ -37,6 +37,9 @@ jobs:
           cp common/cwl/README.md biobb_wf_ligand_parameterization/cwl/README.md
           cp common/cwl/README.md biobb_wf_md_setup/cwl/README.md
           cp common/cwl/README.md biobb_wf_md_setup_mutations/cwl/README.md
+          sed -i '/^\* \*\*workflow\.cwl:\*\*/s/all the steps/all the common steps/' biobb_wf_md_setup_mutations/cwl/README.md
+          sed -i '/^\* \*\*workflow\.cwl:\*\*/a\* \*\*workflow_gather.cwl:\*\* the CWL file with code needed to wrap up the outcome of this workflow.' biobb_wf_md_setup_mutations/cwl/README.md
+          sed -i '/^\* \*\*workflow\.cwl:\*\*/a\* \*\*workflow_list.cwl:\*\* the CWL file with all the steps to execute each mutation for this workflow.' biobb_wf_md_setup_mutations/cwl/README.md
           cp common/cwl/README.md biobb_wf_mem/cwl/README.md
           cp common/cwl/README.md biobb_wf_protein-complex_md_setup/cwl/README.md
           cp common/cwl/README.md biobb_wf_structure_checking/cwl/README.md
@@ -47,4 +50,10 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add */cwl/README.md && git commit -m "Updated CWL README" && git push
+          git add */cwl/README.md
+          # nothing to commit (the READMEs were already up to date) is not an error
+          if git diff --cached --quiet; then
+            echo "No CWL README changes to commit"
+          else
+            git commit -m "Updated CWL README" && git push
+          fi

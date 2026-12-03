@@ -44,6 +44,7 @@ on:
       - 'biobb_wf_*/python/**'
       - 'biobb_wf_*/jupyter'
       - 'biobb_wf_*/jupyter/**'
+      - '!**/README*.md'   # README edits never start a test (detect.yaml drops them too)
   workflow_dispatch:
 
 concurrency:
@@ -282,8 +283,9 @@ jobs:
               && git push
           fi
 
-  # the bot push of the pointer bump is ignored by every test workflow
-  # (github-actions[bot] guard), so these calls are the only e2e runs
+  # the bot push of the pointer bump (made with the GitHub App token, as ghapush[bot])
+  # is ignored by every test workflow (github-actions[bot] / ghapush[bot] guard),
+  # so these calls are the only e2e runs
   jupyter-e2e:
     name: jupyter e2e (${{ needs.probe.outputs.e2e_wfs }})
     needs: probe

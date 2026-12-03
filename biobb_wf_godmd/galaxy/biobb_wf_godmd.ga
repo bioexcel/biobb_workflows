@@ -26,7 +26,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_io_pdb_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"outname_output_pdb_path\": \"origin.pdb\", \"properties\": {\"pdb_code\": \"1ake\", \"filter\": \"\", \"api_id\": \"pdbe\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "8aafa46f-d09b-4bf7-a644-c8757305d976",
             "workflow_outputs": [
@@ -59,7 +59,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_io_pdb_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"outname_output_pdb_path\": \"target.pdb\", \"properties\": {\"pdb_code\": \"4ake\", \"filter\": \"\", \"api_id\": \"pdbe\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.2",
             "type": "tool",
             "uuid": "a3e13054-67cc-4dde-aac1-7f92878ea326",
             "workflow_outputs": [
@@ -97,7 +97,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_extract_chain_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"origin.chains.pdb\", \"properties\": {\"chains\": \"[\\\"A\\\"]\", \"permissive\": \"false\", \"binary_path\": \"check_structure\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "bdfa84ce-916b-4395-8743-92f73d8de0d6",
             "workflow_outputs": [
@@ -135,7 +135,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_extract_chain_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_structure_path\": \"target.chains.pdb\", \"properties\": {\"chains\": \"[\\\"A\\\"]\", \"permissive\": \"false\", \"binary_path\": \"check_structure\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "816131d4-736b-4a91-a969-d91368836eb8",
             "workflow_outputs": [
@@ -173,7 +173,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_structure_utils_remove_molecules_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_structure_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_molecules_path\": \"origin.chains.nolig.pdb\", \"properties\": {\"molecules\": \"[{\\\"name\\\": \\\"AP5\\\"}]\", \"output_format\": \"pdb\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.0",
+            "tool_version": "5.3.0",
             "type": "tool",
             "uuid": "fb5e6ea9-01d0-49ce-b07b-b71ac22ff3b8",
             "workflow_outputs": [
@@ -219,7 +219,7 @@
             "post_job_actions": {},
             "tool_id": "biobb_godmd_godmd_prep_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_pdb_orig_path\": {\"__class__\": \"ConnectedValue\"}, \"input_pdb_target_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_aln_orig_path\": \"mygodmd_prep.aln\", \"outname_output_aln_target_path\": \"mygodmd_prep.aln\", \"properties\": {\"gapopen\": \"12.0\", \"gapextend\": \"2.0\", \"datafile\": \"EPAM250\", \"binary_path\": \"water\", \"output_aln_orig_path_format\": \"aln\", \"output_aln_target_path_format\": \"aln\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "5bf30d32-5099-45ab-b5ef-1184624b25d9",
             "workflow_outputs": [
@@ -306,7 +306,7 @@
             },
             "tool_id": "biobb_godmd_godmd_run_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_aln_orig_path\": {\"__class__\": \"ConnectedValue\"}, \"input_aln_target_path\": {\"__class__\": \"ConnectedValue\"}, \"input_config_path\": {\"__class__\": \"RuntimeValue\"}, \"input_pdb_orig_path\": {\"__class__\": \"ConnectedValue\"}, \"input_pdb_target_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_ene_path\": \"origin-target.godmd.ene.out\", \"outname_output_log_path\": \"origin-target.godmd.log\", \"outname_output_pdb_path\": \"origin-target.godmd.pdb\", \"outname_output_trj_path\": \"origin-target.godmd.mdcrd\", \"properties\": {\"godmdin\": \"{\\\"temp\\\": 400}\", \"binary_path\": \"discrete\", \"output_log_path_format\": \"log\", \"output_ene_path_format\": \"log\", \"output_trj_path_format\": \"trj\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "54c3def3-3c1e-4c13-bb3f-9dc30614d744",
             "workflow_outputs": [
@@ -371,7 +371,7 @@
             },
             "tool_id": "biobb_analysis_cpptraj_convert_ext",
             "tool_state": "{\"config\": {\"sele\": \"option3\", \"__current_case__\": 2}, \"input_top_path\": {\"__class__\": \"ConnectedValue\"}, \"input_traj_path\": {\"__class__\": \"ConnectedValue\"}, \"outname_output_cpptraj_path\": \"mycpptraj_convert.mdcrd\", \"properties\": {\"start\": \"1\", \"end\": \"-1\", \"steps\": \"1\", \"mask\": \"all-atoms\", \"format\": \"dcd\", \"binary_path\": \"cpptraj\", \"output_format\": \"mdcrd\"}, \"__page__\": null, \"__rerun_remap_job_id__\": null}",
-            "tool_version": "4.0.2",
+            "tool_version": "5.3.1",
             "type": "tool",
             "uuid": "f8ee2baf-6eb1-482d-b43f-02020b603261",
             "workflow_outputs": [

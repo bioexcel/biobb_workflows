@@ -14,7 +14,7 @@ The workflow is mixed, and the config mirrors the split:
     pcasuite binaries: bd, dmdgoopt, diaghess, pcazip, pcaunzip, pczdump).
   * ``cpptraj_rms`` / ``cpptraj_convert`` (``biobb_analysis``) carry
     quay.io/biocontainers ``biobb_analysis`` - the conda env pins
-    ``biobb_analysis==5.3.0=pyhdfd78af_1`` because only that build ships
+    ``biobb_analysis==5.4.0=pyhdfd78af_0`` because only that build ships
     ambertools/cpptraj, so the matching image tag is used.
   * ``extract_atoms`` (``biobb_structure_utils``) is pure Python: it runs
     natively in the venv, with NO container properties (with
@@ -22,7 +22,7 @@ The workflow is mixed, and the config mirrors the split:
     volume ``/data``, which does not exist on the host).
 
 Note: ``run_container_test.sh`` strips the conda build pin from
-``biobb_analysis==5.3.0=pyhdfd78af_1`` when building the pip requirements
+``biobb_analysis==5.4.0=pyhdfd78af_0`` when building the pip requirements
 (pip cannot parse conda build strings) and adds ``numpy`` (imported by
 ``pcz_similarity`` but not declared by biobb_flexserv's pip metadata).
 

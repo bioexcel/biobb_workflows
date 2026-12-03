@@ -7,7 +7,7 @@ on:
 name: Galaxy README
 jobs:
   galaxy_readme:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: peter-murray/workflow-application-token-action@v3
         id: generate_token
@@ -36,4 +36,10 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add */galaxy/README.md && git commit -m "Updated galaxy README" && git push
+          git add */galaxy/README.md
+          # nothing to commit (the READMEs were already up to date) is not an error
+          if git diff --cached --quiet; then
+            echo "No galaxy README changes to commit"
+          else
+            git commit -m "Updated galaxy README" && git push
+          fi

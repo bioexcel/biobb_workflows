@@ -48,7 +48,7 @@ step4_godmd_prep:
   properties:
     gapopen: '12.0'
     gapextend: '2'
-    container_image: quay.io/biocontainers/biobb_godmd:5.3.1--pyhdfd78af_0
+    container_image: quay.io/biocontainers/biobb_godmd:5.4.0--pyhdfd78af_0
     container_path: docker
 
 step5_godmd_run:
@@ -65,7 +65,7 @@ step5_godmd_run:
   properties:
     godmdin:
       temp: 400
-    container_image: quay.io/biocontainers/biobb_godmd:5.3.1--pyhdfd78af_0
+    container_image: quay.io/biocontainers/biobb_godmd:5.4.0--pyhdfd78af_0
     container_path: docker
 
 step6_cpptraj_convert:
@@ -76,5 +76,5 @@ step6_cpptraj_convert:
     output_cpptraj_path: origin-target.godmd.dcd
   properties:
     format: dcd
-    container_image: quay.io/biocontainers/biobb_analysis:5.3.0--pyhdfd78af_1
+    container_image: quay.io/biocontainers/biobb_analysis:5.4.0--pyhdfd78af_0
     container_path: docker

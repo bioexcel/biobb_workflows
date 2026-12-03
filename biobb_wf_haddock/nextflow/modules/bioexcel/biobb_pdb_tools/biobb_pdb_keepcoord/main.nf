@@ -9,10 +9,10 @@ process BIOBB_PDB_TOOLS_BIOBB_PDB_KEEPCOORD {
     tag "${meta.id}"
     label 'process_single'
 
-    conda 'bioconda::biobb_pdb_tools=5.3.2'
+    conda 'bioconda::biobb_pdb_tools=5.4.0'
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://depot.galaxyproject.org/singularity/biobb_pdb_tools:5.3.2--pyhdfd78af_0'
-        : 'quay.io/biocontainers/biobb_pdb_tools:5.3.2--pyhdfd78af_0'}"
+        ? 'https://depot.galaxyproject.org/singularity/biobb_pdb_tools:5.4.0--pyhdfd78af_0'
+        : 'quay.io/biocontainers/biobb_pdb_tools:5.4.0--pyhdfd78af_0'}"
 
     input:
     tuple val(meta),
