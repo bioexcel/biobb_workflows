@@ -1,5 +1,7 @@
 ### <a name="container-notes"></a>Notes for this workflow (container mode)
 
+* **Python 3.12.** biobb_flexdyn 5.4.0 needs Python 3.11 or 3.12 (its dependency ProDy has no packages for newer Pythons yet): create the virtual environment with Python 3.12 (`python3.12 -m venv .venv`), the version the tests use.
+
 * **CONCOORD data files on your computer.** The `concoord_dist` / `concoord_disco` steps copy the CONCOORD data files from `$CONCOORDLIB` on your computer into the container. Download the same CONCOORD build used by the image and point `CONCOORDLIB` to it (Linux):
 
     ```shell
