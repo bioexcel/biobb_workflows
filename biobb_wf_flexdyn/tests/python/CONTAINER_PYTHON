@@ -1,0 +1,6 @@
+3.12
+Python for the container-mode tests (python-container-tests.yaml reads the first line;
+without this file the runner's own python3 is used). biobb_flexdyn 5.4.0 on PyPI requires
+Python >=3.11,<3.13 (prody has no Python 3.13 build yet, and it needs scipy <1.14). Remove
+this file once a biobb_flexdyn release supports Python 3.13+ (after
+conda-forge/prody-feedstock#55).

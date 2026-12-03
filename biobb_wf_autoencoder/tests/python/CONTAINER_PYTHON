@@ -1,0 +1,5 @@
+3.12
+Python for the container-mode tests (python-container-tests.yaml reads the first line;
+without this file the runner's own python3 is used). biobb_pytorch 5.4.0 on PyPI pins
+torch==2.5.0, which has no wheels for Python 3.14 (the conda flavour gets a current pytorch
+from conda-forge instead). Remove this file once biobb_pytorch relaxes that pin.

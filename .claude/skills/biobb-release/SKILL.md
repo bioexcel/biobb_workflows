@@ -131,8 +131,8 @@ only expected when the wf has `tests/python/MACOS_SKIP` (arm64 falls back to osx
 3. Release-only reminders (check the user's memory notes too):
    - the container tests (`python-container-tests.yaml`) use the runner's `python3`, unless
      a workflow names another Python in the first line of `tests/python/CONTAINER_PYTHON`
-     (pmx_tutorial: 3.12 since 2026.2, until pmx_biobb is built for every Python). Remove
-     a file when the release fixes its reason (ask);
+     (since 2026.2: pmx_tutorial, flexdyn and autoencoder at 3.12; each file says why).
+     Remove a file when the release fixes its reason (ask);
    - Colab (docs/testing.md §2.4): the notebooks' Colab cell (in the jupyter repos)
      hard-codes `lib/python3.12/site-packages` and creates the env without a Python pin,
      while Colab runs Python 3.13 (check `latest/meta/colab.txt` on `drift-snapshots`). First
