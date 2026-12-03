@@ -22,6 +22,7 @@
     "biobb_vs": "5.4.0"
   },
   "overrides": {
-    "biobb_pmx:5.4.0--pyhdfd78af_0": "5.4.0--pyhdfd78af_1"
+    "biobb_pmx:5.4.0--pyhdfd78af_0": "5.4.0--pyhdfd78af_2",
+    "biobb_pmx:5.4.0--pyhdfd78af_1": "5.4.0--pyhdfd78af_2"
   }
 }
