@@ -7,7 +7,7 @@
 # (checked by common/python/check_versions.py).
 
 biobb_structure_utils==5.4.0
-biobb_chemistry==5.4.0
+biobb_chemistry==5.4.1
 biobb_analysis==5.4.0
 biobb_model==5.4.0
 biobb_gromacs==5.4.0

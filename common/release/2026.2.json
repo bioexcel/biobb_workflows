@@ -1,7 +1,7 @@
 {
   "versions": {
     "biobb_analysis": "5.4.0",
-    "biobb_chemistry": "5.4.0",
+    "biobb_chemistry": "5.4.1",
     "biobb_common": "5.4.0",
     "biobb_dna": "5.4.0",
     "biobb_flexdyn": "5.4.0",

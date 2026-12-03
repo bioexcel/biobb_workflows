@@ -65,9 +65,9 @@ ions) run **once per mutation** — the `mutations` list
   `step3_mutate.yml` replaced with the real mutation; cross-step references
   point at the suffixed `outputs/<step>_<mutation_tag>/` folders) and write
   to `airflow/outputs/<step>_<mutation_tag>/`.
-- **Quay image note**: `biobb_analysis:5.3.0--gmx2026_2` is used here because
-  every analysis step in this workflow is a GROMACS tool (gmx_energy,
-  gmx_rgyr, gmx_trjconv_str, gmx_image, gmx_rms) that needs the gromacs
-  binaries baked into that build. (If a cpptraj step is ever added, it must
-  use `biobb_analysis:5.3.0--pyhdfd78af_1` instead — the gmx build has no
-  cpptraj.)
+- **Quay image note**: every analysis step in this workflow is a GROMACS tool
+  (gmx_energy, gmx_rgyr, gmx_trjconv_str, gmx_image, gmx_rms). They use
+  `biobb_analysis:5.4.0--pyhdfd78af_0`, the only 5.4.0 image, which has both
+  GROMACS and cpptraj (biobb_analysis 5.4.0 depends on `gromacs` and
+  `ambertools`). Up to release 2026.1 they used the GROMACS-only build
+  `biobb_analysis:5.3.0--gmx2026_2`, which has no cpptraj.
