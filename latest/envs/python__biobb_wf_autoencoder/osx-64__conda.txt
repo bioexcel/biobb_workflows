@@ -22,14 +22,14 @@ certifi 2026.11.20 pyhd8ed1ab_0 conda-forge
 charset-normalizer 3.5.3 h86c1381_0 conda-forge
 click 8.5.1 pyh5ded981_0 conda-forge
 cloudpickle 3.1.3 pyh5ded981_0 conda-forge
-contourpy 1.4.0 py314h83cadc3_2 conda-forge
+contourpy 1.4.0 py314h5ca72fe_3 conda-forge
 cpython 3.14.10 py314hd8ed1ab_101 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 exceptiongroup 1.3.2 pyh5ded981_0 conda-forge
 fftw 3.3.11 nompi_h54214ab_100 conda-forge
 filelock 4.3.2 pyh5ded981_0 conda-forge
 fmt 12.1.0 he6aba6a_1 conda-forge
-fonttools 4.69.1 py314h0a65435_0 conda-forge
+fonttools 4.69.1 py314h0a65435_1 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py314h03d016b_1 conda-forge
 freetype 2.15.0 h694c41f_0 conda-forge
@@ -46,8 +46,8 @@ joblib 1.6.0 pyhcf101f3_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
 khronos-opencl-icd-loader 2024.10.24 hd115831_2 conda-forge
-kiwisolver 1.5.1 py314h83cadc3_4 conda-forge
-krb5 1.22.2 h69064fd_2 conda-forge
+kiwisolver 1.5.1 py314h5ca72fe_5 conda-forge
+krb5 1.22.3 h572baa9_1 conda-forge
 lcms2 2.20 h4e6bd4b_0 conda-forge
 lerc 4.3.0 h64318d8_0 conda-forge
 libabseil 20260817.0 cxx17_h76dead1_2 conda-forge
@@ -90,7 +90,7 @@ libxcb 1.17.0 h2478c6c_3 conda-forge
 libxml2 2.15.4 h3e44c86_2 conda-forge
 libxml2-16 2.15.4 h44be935_2 conda-forge
 libzip 1.12.1 h99362d9_0 conda-forge
-libzlib 1.3.2 hbb4bfdb_3 conda-forge
+libzlib 1.3.2 ha1762fc_4 conda-forge
 lightning 2.6.6 pyh5ded981_0 conda-forge
 lightning-utilities 0.15.3 pyhd8ed1ab_0 conda-forge
 llvm-openmp 23.1.7 h6158462_0 conda-forge
@@ -152,7 +152,7 @@ readline 8.3 h000c2f7_1 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rocrate 0.16.0 pyhd8ed1ab_0 conda-forge
+rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py314hd249b70_1 conda-forge
 scikit-build-core 1.1.2 pyhcb39dcd_0 conda-forge
 scikit-learn 1.9.1 np2py314hc4f9847_1 conda-forge
@@ -181,6 +181,6 @@ xorg-libxext 1.3.7 hd115831_1 conda-forge
 xorg-libxt 1.3.1 hd115831_1 conda-forge
 xxhash 0.8.3 hd5b56d2_1 conda-forge
 yaml 0.2.7 h5a9b756_0 conda-forge
-zlib 1.3.2 hbb4bfdb_3 conda-forge
+zlib 1.3.2 ha1762fc_4 conda-forge
 zlib-ng 2.3.3 h646e873_1 conda-forge
 zstd 1.5.7 hbc1a06c_7 conda-forge

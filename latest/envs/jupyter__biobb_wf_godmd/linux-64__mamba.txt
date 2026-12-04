@@ -17,7 +17,7 @@ aws-c-cal 1.0.0 hcf7459e_1 conda-forge
 aws-c-common 1.0.7 hebe6cf0_0 conda-forge
 aws-c-compression 1.0.0 ha404f16_1 conda-forge
 aws-c-http 1.2.0 hb7dfbc4_0 conda-forge
-aws-c-io 1.1.3 hb517676_0 conda-forge
+aws-c-io 1.1.4 hb517676_0 conda-forge
 aws-c-s3 1.5.2 hc414f84_1 conda-forge
 aws-c-sdkutils 1.0.1 ha404f16_0 conda-forge
 aws-checksums 1.0.1 ha404f16_1 conda-forge
@@ -45,7 +45,7 @@ charset-normalizer 3.5.3 h1114479_0 conda-forge
 click 8.5.1 pyh5ded981_0 conda-forge
 cloudpickle 3.1.3 pyh5ded981_0 conda-forge
 comm 0.2.3 pyhe01879c_0 conda-forge
-contourpy 1.4.0 py314h5383ef5_2 conda-forge
+contourpy 1.4.0 py314h5383ef5_3 conda-forge
 cpython 3.14.10 py314hd8ed1ab_101 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 debugpy 1.8.22 py314hf3b331d_1 conda-forge
@@ -60,7 +60,7 @@ font-ttf-ubuntu 0.83 h77eed37_4 conda-forge
 fontconfig 2.18.4 h4db4eae_0 conda-forge
 fonts-conda-ecosystem 1 0 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
-fonttools 4.69.1 py314h93e9acf_0 conda-forge
+fonttools 4.69.1 py314h93e9acf_1 conda-forge
 fqdn 1.6.0 pyh5ded981_0 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py314h5bd0f2a_1 conda-forge
@@ -105,13 +105,13 @@ jupyter_core 5.9.1 pyhc90fa1f_0 conda-forge
 jupyter_events 0.12.1 pyhcf101f3_0 conda-forge
 jupyter_server 2.21.1 pyh5ded981_0 conda-forge
 jupyter_server_terminals 0.5.4 pyhcf101f3_0 conda-forge
-jupyterlab 4.6.6 pyhd8ed1ab_0 conda-forge
+jupyterlab 4.6.7 pyhd8ed1ab_0 conda-forge
 jupyterlab_pygments 0.3.0 pyhd8ed1ab_2 conda-forge
 jupyterlab_server 2.28.1 pyh5ded981_0 conda-forge
 jupyterlab_widgets 3.0.17 pyhcf101f3_0 conda-forge
 keyutils 1.6.3 h7cc23a3_1 conda-forge
-kiwisolver 1.5.1 py314h5383ef5_4 conda-forge
-krb5 1.22.2 hbc21106_2 conda-forge
+kiwisolver 1.5.1 py314h5383ef5_5 conda-forge
+krb5 1.22.3 hcdfc7bb_1 conda-forge
 lark 1.3.1 pyhd8ed1ab_0 conda-forge
 lcms2 2.20 h9073bf1_0 conda-forge
 ld_impl_linux-64 2.46.1 bootstrap_ha15bf96_3 conda-forge
@@ -163,7 +163,7 @@ libxcrypt 4.4.38 h280c20c_0 conda-forge
 libxml2 2.15.4 h7df9aa5_1 conda-forge
 libxml2-16 2.15.4 hf3af7cc_1 conda-forge
 libzip 1.12.1 h6008cf6_0 conda-forge
-libzlib 1.3.2 h25fd6f3_3 conda-forge
+libzlib 1.3.2 hc0fcb76_4 conda-forge
 llvm-openmp 23.1.7 h7148c6a_0 conda-forge
 llvmlite 0.50.0 py314ha205197_2 conda-forge
 lz4-c 1.11.1 hee9eb32_0 conda-forge
@@ -240,7 +240,7 @@ rfc3339-validator 0.1.4 pyhd8ed1ab_1 conda-forge
 rfc3986-validator 0.1.1 pyh9f0ad1d_0 conda-forge
 rfc3987-syntax 1.1.0 pyhe01879c_1 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rocrate 0.16.0 pyhd8ed1ab_0 conda-forge
+rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py314h7e8cd81_1 conda-forge
 s2n 1.7.14 h9f1c1ea_1 conda-forge
 scikit-learn 1.9.1 np2py314h9e1d7c2_1 conda-forge
@@ -258,7 +258,7 @@ terminado 0.18.1 pyhc90fa1f_1 conda-forge
 threadpoolctl 3.8.0 pyhc455866_0 conda-forge
 tinycss2 1.4.0 pyhd8ed1ab_0 conda-forge
 tk 8.6.13 noxft_h1df4ec4_4 conda-forge
-tornado 6.6.1 py314hfe1a184_1 conda-forge
+tornado 6.6.2 py314hfe1a184_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge

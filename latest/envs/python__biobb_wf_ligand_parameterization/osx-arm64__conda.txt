@@ -12,7 +12,7 @@ aws-c-cal 1.0.0 h50d513f_1 conda-forge
 aws-c-common 1.0.7 h4c53d1a_0 conda-forge
 aws-c-compression 1.0.0 h50d513f_1 conda-forge
 aws-c-http 1.2.0 h66a2f59_0 conda-forge
-aws-c-io 1.1.3 h93f52e9_0 conda-forge
+aws-c-io 1.1.4 h93f52e9_0 conda-forge
 aws-c-s3 1.5.2 h34bae17_1 conda-forge
 aws-c-sdkutils 1.0.1 h8339b81_0 conda-forge
 aws-checksums 1.0.1 h8339b81_1 conda-forge
@@ -31,7 +31,7 @@ charset-normalizer 3.5.1 pyhd8ed1ab_0 conda-forge
 click 8.5.1 pyh5ded981_0 conda-forge
 cloudpickle 3.1.3 pyh5ded981_0 conda-forge
 colorama 0.4.6 pyhd8ed1ab_1 conda-forge
-contourpy 1.4.0 py314h1433326_2 conda-forge
+contourpy 1.4.0 py314h813a09b_3 conda-forge
 cpython 3.14.10 py314hd8ed1ab_101 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fftw 3.3.11 nompi_haf1500d_100 conda-forge
@@ -42,7 +42,7 @@ font-ttf-ubuntu 0.83 h77eed37_4 conda-forge
 fontconfig 2.18.4 he47a414_0 conda-forge
 fonts-conda-ecosystem 1 0 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
-fonttools 4.69.1 py314h0e0a800_0 conda-forge
+fonttools 4.69.1 py314h0e0a800_1 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py314hb84d1df_1 conda-forge
 freetype 2.15.0 hce30654_0 conda-forge
@@ -59,8 +59,8 @@ jinja2 3.1.6 pyhcf101f3_1 conda-forge
 joblib 1.6.0 pyhcf101f3_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
-kiwisolver 1.5.1 py314h1433326_4 conda-forge
-krb5 1.22.2 h34f8a20_2 conda-forge
+kiwisolver 1.5.1 py314h813a09b_5 conda-forge
+krb5 1.22.3 hb6bde72_1 conda-forge
 lcms2 2.20 hce41798_0 conda-forge
 lerc 4.3.0 h0699d0c_0 conda-forge
 libaec 1.1.8 he95cea4_1 conda-forge
@@ -104,7 +104,7 @@ libxcb 1.17.0 hbffa61f_3 conda-forge
 libxml2 2.15.4 h70d4af1_2 conda-forge
 libxml2-16 2.15.4 ha49afa4_2 conda-forge
 libzip 1.12.1 hcd2b5ac_0 conda-forge
-libzlib 1.3.2 h8088a28_3 conda-forge
+libzlib 1.3.2 hd9a3630_4 conda-forge
 llvm-openmp 23.1.7 ha11b98b_0 conda-forge
 llvmlite 0.50.0 py314h26dbf2b_2 conda-forge
 lz4-c 1.11.1 ha89b795_0 conda-forge
@@ -152,7 +152,7 @@ reduce 4.15 hbdacb55_1 bioconda
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rocrate 0.16.0 pyhd8ed1ab_0 conda-forge
+rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py314h16a00f7_1 conda-forge
 s2n 1.7.14 he0ce667_1 conda-forge
 scikit-learn 1.9.1 np2py314hf2dd71b_1 conda-forge

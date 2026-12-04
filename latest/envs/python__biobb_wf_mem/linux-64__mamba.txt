@@ -11,7 +11,7 @@ aws-c-cal 1.0.0 hcf7459e_1 conda-forge
 aws-c-common 1.0.7 hebe6cf0_0 conda-forge
 aws-c-compression 1.0.0 ha404f16_1 conda-forge
 aws-c-http 1.2.0 hb7dfbc4_0 conda-forge
-aws-c-io 1.1.3 hb517676_0 conda-forge
+aws-c-io 1.1.4 hb517676_0 conda-forge
 aws-c-s3 1.5.2 hc414f84_1 conda-forge
 aws-c-sdkutils 1.0.1 ha404f16_0 conda-forge
 aws-checksums 1.0.1 ha404f16_1 conda-forge
@@ -33,7 +33,7 @@ cftime 1.6.6 py311hd139983_1 conda-forge
 charset-normalizer 3.5.3 h1114479_0 conda-forge
 click 8.5.1 pyh5ded981_0 conda-forge
 cloudpickle 3.1.3 pyh5ded981_0 conda-forge
-contourpy 1.4.0 py313h2551ef2_2 conda-forge
+contourpy 1.4.0 py313h2551ef2_3 conda-forge
 cpython 3.13.18 py313hd8ed1ab_101 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fatslim_biobb 0.2.2 py313hd978853_2 bioconda
@@ -46,7 +46,7 @@ font-ttf-ubuntu 0.83 h77eed37_4 conda-forge
 fontconfig 2.18.4 h4db4eae_0 conda-forge
 fonts-conda-ecosystem 1 0 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
-fonttools 4.69.1 py313h2af15c8_0 conda-forge
+fonttools 4.69.1 py313h2af15c8_1 conda-forge
 formulaic 1.2.2 pyhd8ed1ab_0 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py313h07c4f96_1 conda-forge
@@ -72,8 +72,8 @@ joblib 1.6.0 pyhcf101f3_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
 keyutils 1.6.3 h7cc23a3_1 conda-forge
-kiwisolver 1.5.1 py313h2551ef2_4 conda-forge
-krb5 1.22.2 hbc21106_2 conda-forge
+kiwisolver 1.5.1 py313h2551ef2_5 conda-forge
+krb5 1.22.3 hcdfc7bb_1 conda-forge
 lcms2 2.20 h9073bf1_0 conda-forge
 ld_impl_linux-64 2.46.1 default_hbd61a6d_103 conda-forge
 lerc 4.3.0 he78707d_0 conda-forge
@@ -121,7 +121,7 @@ libxcrypt 4.4.38 h280c20c_0 conda-forge
 libxml2 2.15.4 he62e462_2 conda-forge
 libxml2-16 2.15.4 h8e18bcb_2 conda-forge
 libzip 1.12.1 h6008cf6_0 conda-forge
-libzlib 1.3.2 h25fd6f3_3 conda-forge
+libzlib 1.3.2 hc0fcb76_4 conda-forge
 lipyphilic 0.12.1 py313hbc4cf6d_2 conda-forge
 llvm-openmp 23.1.7 h7148c6a_0 conda-forge
 llvmlite 0.50.0 py313hd9b1b65_1 conda-forge
@@ -188,7 +188,7 @@ readline 8.3 hd6e31c0_1 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
-rocrate 0.16.0 pyhd8ed1ab_0 conda-forge
+rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rowan 1.3.2 pyhd8ed1ab_1 conda-forge
 rpds-py 2026.9.1 py313ha296275_1 conda-forge
 s2n 1.7.14 h9f1c1ea_1 conda-forge
