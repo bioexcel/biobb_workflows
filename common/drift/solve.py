@@ -8,7 +8,7 @@ For each WORK/specs/<env_id>.txt it runs
     OUT/envs/<env_id>/<platform>__<solver>.txt
 whose first line is "# OK" or "# FAILED: <reason>", followed by the sorted package list
 ("name version build channel"), plus OUT/meta/tools__<solver>__<platform>.txt with the
-tool's version.
+tool's version. A failed solve is tried once more, alone, before it counts.
 
 Other platforms are solved from Linux by setting CONDA_SUBDIR / --platform and the
 virtual-package overrides, so no Mac runner is needed.
@@ -20,6 +20,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -27,6 +28,7 @@ import sys
 # builds we care about); Linux uses the runner's real glibc, like CI.
 OSX_OVERRIDE = {"osx-64": "13.0", "osx-arm64": "14.0"}
 TIMEOUT = 1500  # seconds per solve
+MAMBA_LOG_LINE = re.compile(r"^(trace|debug|info)\s+libmamba\b")  # "trace    libmamba ..."
 
 
 def channel_name(pkg):
@@ -46,7 +48,18 @@ def short_error(text):
     except Exception:
         msg = text
     lines = [l.strip() for l in str(msg).splitlines() if l.strip()]
-    return " | ".join(lines)[:1500] or "unknown error"
+    # mamba 2.x can replay its debug log next to the error, between "Backtrace Start"
+    # and "Backtrace End" (on 2026-12-04, 1500 characters of it hid the error): keep
+    # the other lines, without mamba's trace/debug/info ones
+    kept, replay = [], False
+    for line in lines:
+        if "Backtrace Start" in line:
+            replay = True
+        elif "Backtrace End" in line:
+            replay = False
+        elif not replay and not MAMBA_LOG_LINE.match(line):
+            kept.append(line)
+    return " | ".join(kept or lines[-10:])[:1500] or "unknown error"
 
 
 def solve(args, env_id):
@@ -118,6 +131,14 @@ def main():
     results = [solve(args, env_ids[0])]
     with cf.ThreadPoolExecutor(max_workers=args.jobs) as ex:
         results += list(ex.map(lambda e: solve(args, e), env_ids[1:]))
+
+    # a failure can be the tool's, not the environment's (on 2026-12-04 mamba stopped
+    # once on the cmip tutorial env, which solved when re-run): solve each failed
+    # environment once more, alone, and keep that result (not after a timeout)
+    for i, (e, r) in enumerate(results):
+        if r and not r.startswith("timeout"):
+            results[i] = solve(args, e)
+            print(f"retried {e}: " + ("failed again" if results[i][1] else "ok this time"))
 
     failed = [(e, r) for e, r in results if r]
     for e, r in results:
