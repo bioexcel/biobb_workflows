@@ -141,12 +141,6 @@ jobs:
           docker image prune -af >/dev/null || true
           df -h / | tail -1
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install repo2docker
-        run: pip install jupyter-repo2docker
-
       - name: Build the Binder image and run the notebook
         env:
           NB_ARTIFACT_DIR: ${{ runner.temp }}/executed

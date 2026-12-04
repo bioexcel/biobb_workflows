@@ -7,7 +7,7 @@
 # image with 2 GB of memory. This script does the same on a runner:
 #   1. clone the jupyter repo (a fresh clone of GitHub's main, as Binder builds from GitHub;
 #      --ref for another branch/tag/commit),
-#   2. jupyter-repo2docker --no-run  (the same builder; a failed conda solve fails here,
+#   2. jupyter-repo2docker --no-run in mybinder.org's own builder image (the same builder; a failed conda solve fails here,
 #      e.g. on 2026-12-04 repo2docker's default python=3.10 against biobb 5.4: python>=3.11),
 #   3. docker run --memory 2g: execute the notebook in the image as the user jovyan.
 #
@@ -30,7 +30,8 @@
 #   env BINDER_MEMORY   memory limit of the run (default 2g, as on mybinder.org)
 #   env NB_REPO_URL     a fork of the jupyter repo
 #   env NB_ARTIFACT_DIR where a failed run leaves the executed notebook and the build log
-# Needs docker and `pip install jupyter-repo2docker`; ~10 GB of free disk.
+# Needs docker (the builder runs as a container) and ~10 GB of free disk.
+#   env BINDER_BUILDER  repo2docker image (default: the one mybinder.org runs now)
 set -euo pipefail
 
 WF="${1:?usage: $0 <biobb_wf_folder> [--ref REF] [--keep] [--build-only]}"; shift
@@ -90,12 +91,27 @@ else
 fi
 
 echo ">>> [2/4] repo2docker build (as mybinder.org)"
-jupyter-repo2docker --version
+# The SAME builder image mybinder.org runs (https://mybinder.org/versions), not the PyPI
+# release: on 2026-12-04 the release (2026.4.0, micromamba 2.3.3) built dna_helparms,
+# pmx_tutorial and structure_checking, while mybinder.org's dev build (sharded repodata)
+# failed all three. Fallback: the builder's `main` tag. BINDER_BUILDER overrides.
+if [[ -z "${BINDER_BUILDER:-}" ]]; then
+  BINDER_BUILDER="$(curl -fsS -m 30 https://mybinder.org/versions 2>/dev/null \
+    | python3 -c 'import json,sys; print(json.load(sys.stdin)["builder"])' 2>/dev/null || true)"
+  if [[ -z "$BINDER_BUILDER" ]]; then
+    BINDER_BUILDER="quay.io/jupyterhub/repo2docker:main"
+    echo "::warning::cannot read mybinder.org/versions: using $BINDER_BUILDER"
+  fi
+fi
+echo "  builder: $BINDER_BUILDER"
+for attempt in 1 2 3; do docker pull -q "$BINDER_BUILDER" >/dev/null && break; sleep 20; done
 set +e
 # mybinder.org's user; without these repo2docker builds for the caller (on CI: runner,
-# uid 1001, repo in /home/runner), which is not the image users get (first run, 2026-12-04)
-jupyter-repo2docker --no-run --user-name jovyan --user-id 1000 --image-name "$IMAGE" \
-  "$WORK/repo" 2>&1 | tee "$WORK/build.log"
+# uid 1001, repo in /home/runner), which is not the image users get (first run, 2026-12-04).
+# The builder runs in a container and builds through the host's docker daemon.
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$WORK/repo:/src:ro" \
+  "$BINDER_BUILDER" jupyter-repo2docker --no-run --user-name jovyan --user-id 1000 \
+  --image-name "$IMAGE" /src 2>&1 | tee "$WORK/build.log"
 BUILD_RC=${PIPESTATUS[0]}
 set -e
 if [[ "$BUILD_RC" -ne 0 ]]; then

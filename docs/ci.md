@@ -335,12 +335,14 @@ Three layers, from cheapest to most real:
    file names none) and `solve.py` dry-run solves them with micromamba on linux-64 only
    (repo2docker's tool). Red in the daily report, labelled "(Binder)".
 2. **Local build** (job `<wf> (Binder)`): `common/binder/run_binder_test.sh <wf>` clones the
-   jupyter repo (main, or `ref`), runs `jupyter-repo2docker --no-run`, then executes the
+   jupyter repo (main, or `ref`), runs `jupyter-repo2docker --no-run` in the builder image
+   mybinder.org reports at `https://mybinder.org/versions` (fallback: its `main` tag), then executes the
    notebook (short-run settings, `EXPECTED_OUTPUTS`, first failing cell: shared code in
    `common/notebooks/lib.sh`) in the image as `jovyan` with `--memory 2g` (exit 137 is
    reported as out of memory). A failed run keeps the executed notebook and the build log
-   (artifact `<wf>-binder`). It also runs on any machine with docker and
-   `pip install jupyter-repo2docker`.
+   (artifact `<wf>-binder`). It also runs on any machine with docker. The builder must be
+   mybinder.org's own: the PyPI release (micromamba 2.3.3) built three repos that the
+   service (sharded repodata) could not (2026-12-04).
 3. **The service** (job `<repo> (Binder probe)`, one per jupyter repo; weekly, by hand, and
    from the release): `common/binder/probe_mybinder.py` streams
    `https://mybinder.org/build/gh/<owner>/<repo>/<main sha>` (needs `Accept: text/event-stream`)
