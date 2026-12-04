@@ -24,6 +24,10 @@ import urllib.request
 BASE = "https://mybinder.org/build/gh/{repo}/{ref}"
 
 
+class Refused(Exception):
+    """mybinder.org refused the caller (its address), not the repo."""
+
+
 def head_of_main(repo):
     out = subprocess.run(["git", "ls-remote", f"https://github.com/{repo}.git", "refs/heads/main"],
                          capture_output=True, text=True, check=True).stdout.split()
@@ -59,6 +63,11 @@ def attempt(repo, ref, deadline):
                     return phase == "ready", (["conda solver messages:"] + solver if solver and phase == "failed" else []) + tail
     except urllib.error.HTTPError as e:  # the body is an event with the reason
         body = e.read().decode("utf-8", "replace").strip()
+        if e.code == 403 and "not allowed" in body:
+            # mybinder.org refuses some cloud address ranges ("Requests from AWS are not
+            # allowed", 2026-12-04), and some GitHub runners have them: not a verdict on
+            # the repo
+            raise Refused(body) from None
         return False, tail + [f"HTTP {e.code}: {body[:300]}"]
     except Exception as e:  # connection reset, idle timeout ...
         return False, tail + [f"connection problem: {e}"]
@@ -74,7 +83,12 @@ def main():
     ref = a.ref or head_of_main(a.repo)
     print(f"{a.repo} @ {ref[:8]}: asking mybinder.org to build it")
     for n in (1, 2):
-        ok, tail = attempt(a.repo, ref, time.time() + a.timeout * 60)
+        try:
+            ok, tail = attempt(a.repo, ref, time.time() + a.timeout * 60)
+        except Refused as e:
+            print(f"::warning::mybinder.org refused this runner, {a.repo} NOT checked: {str(e)[:200]}")
+            print("INCONCLUSIVE: not a failure of the repo; re-run the job (another runner may be allowed)")
+            return 0
         if ok:
             print(f"PASS: {a.repo} is ready on mybinder.org" + (" (second attempt)" if n == 2 else ""))
             return 0
