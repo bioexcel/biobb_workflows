@@ -122,7 +122,7 @@ Then run the workflow:
 
 ### <a name="container-notes"></a>Notes for this workflow (container mode)
 
-* **Python 3.12.** **requirements.txt** pins `scipy==1.13` and `numpy<2`, which have no wheels for newer Pythons: create the virtual environment with Python 3.12 (`python3.12 -m venv .venv`). **workflow.py** builds the path of the pmx force fields from the running Python (`$CONDA_PREFIX/lib/python<version>/site-packages/pmx/data/mutff/`), so point `CONDA_PREFIX` to the virtual environment after activating it:
+* **pmx force fields.** **workflow.py** builds the path of the pmx force fields from the running Python (`$CONDA_PREFIX/lib/python<version>/site-packages/pmx/data/mutff/`), so point `CONDA_PREFIX` to the virtual environment after activating it:
 
     ```shell
     export CONDA_PREFIX=$VIRTUAL_ENV
