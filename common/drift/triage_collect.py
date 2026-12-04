@@ -205,7 +205,7 @@ def main():
         for k, reason in sorted(yfail.items()):
             md += [f"- yellow {k[0]} {k[1]} {k[2]}: {reason[:300]}"]
         md += ["", "Key package changes since the last all-green day (solves that still work):", "",
-               report.changes_table(since, 60)]
+               report.changes_table(since, limit=60)]
         words |= {n for (n, _, _) in since}
 
     md += ["## 4. Past cases that mention the same packages/tools (docs/testing.md)", ""]
