@@ -108,9 +108,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# the PMX step tests hardcode $CONDA_PREFIX/lib/python3.12/... (CONDA_PREFIX will
-# point at this venv) -> build the venv from python 3.12
-PYBIN="$(command -v python3.12 || command -v python3)"
+# the venv's Python is the one on PATH (in CI: tests/python/CONTAINER_PYTHON when that
+# file exists, else the runner's python3); the step tests build the pmx data path
+# from the running Python's version
+PYBIN="$(command -v python3)"
 echo "==> venv at $VENV ($("$PYBIN" -V 2>&1))"
 "$PYBIN" -m venv "$VENV"
 "$VENV/bin/pip" install --quiet --upgrade pip
@@ -195,15 +196,17 @@ fi
 
 # --- pmx force-field data (host side) -------------------------------------------
 # The step tests build gmx_lib (the gmx steps' GMXLIB) from
-# $CONDA_PREFIX/lib/python3.12/site-packages/pmx/data/mutff/ and read it on the
-# HOST: the native pmx_mutate / pmx_gentop use it directly, and conftest.py
-# copies the FF dir it contains into the sandbox (the container CWD) for the
-# containerised gromacs steps. Point CONDA_PREFIX at the venv itself — the
-# biobb_pmx -> pmx-biobb dependency installs the pmx package (and its data) into
-# the venv site-packages. biobb itself never reads CONDA_PREFIX, so this is safe.
-PMX_DATA="$VENV/lib/python3.12/site-packages/pmx/data/mutff"
+# $CONDA_PREFIX/lib/python<version>/site-packages/pmx/data/mutff/ (the running
+# Python's version) and read it on the HOST: the native pmx_mutate / pmx_gentop use
+# it directly, and conftest.py copies the FF dir it contains into the sandbox (the
+# container CWD) for the containerised gromacs steps. Point CONDA_PREFIX at the venv
+# itself — the biobb_pmx -> pmx-biobb dependency installs the pmx package (and its
+# data) into the venv site-packages. biobb itself never reads CONDA_PREFIX, so this
+# is safe.
+PYVER="$("$VENV/bin/python" -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+PMX_DATA="$VENV/lib/python$PYVER/site-packages/pmx/data/mutff"
 if [ ! -d "$PMX_DATA" ]; then
-  echo "ERROR: $PMX_DATA not found — the venv python must be 3.12 (the step tests hardcode the lib/python3.12 path) and biobb_pmx -> pmx-biobb must be installed." >&2
+  echo "ERROR: $PMX_DATA not found — biobb_pmx -> pmx-biobb must be installed in the venv." >&2
   exit 1
 fi
 export CONDA_PREFIX="$VENV"

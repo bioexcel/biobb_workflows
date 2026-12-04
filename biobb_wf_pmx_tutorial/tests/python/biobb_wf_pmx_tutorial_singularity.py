@@ -27,11 +27,11 @@ host path that does not exist inside the container. GROMACS also detects
 only) copies the FF dir the topology references into the sandbox (the
 container CWD) right after ``pdb2gmx`` / ``grompp`` staging.
 
-``run_container_test.sh`` points ``CONDA_PREFIX`` at the venv (python 3.12,
-required — the step tests hardcode
-``$CONDA_PREFIX/lib/python3.12/site-packages/pmx/data/mutff/``): the venv
-carries that tree via the ``pmx-biobb`` dependency of ``biobb_pmx``, which the
-native ``pmx_mutate`` / ``pmx_gentop`` steps read as their ``gmx_lib``.
+``run_container_test.sh`` points ``CONDA_PREFIX`` at the venv (the step tests
+build ``$CONDA_PREFIX/lib/python<version>/site-packages/pmx/data/mutff/`` from
+the running Python): the venv carries that tree via the ``pmx-biobb``
+dependency of ``biobb_pmx``, which the native ``pmx_mutate`` / ``pmx_gentop``
+steps read as their ``gmx_lib``.
 
 Run it with the dedicated script (pip-installs the biobb packages from
 ``workflow.env.yml`` and starts the test):

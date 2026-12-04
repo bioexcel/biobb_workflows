@@ -10,9 +10,6 @@ biobb_pmx==5.4.0
 biobb_gromacs==5.4.0
 biobb_analysis==5.4.0
 
-# non-biobb python dependencies
-scipy==1.13
-# pmx's BAR estimator does float(scipy.optimize.fmin(...)), which returns a (1,)
-# array: numpy >= 2 removed that ndim>0 -> scalar conversion, so keep numpy < 2
-numpy<2
+# non-biobb python dependencies (scipy and numpy come with biobb_pmx, which caps
+# numpy < 2.4 for pmx's BAR estimator)
 matplotlib  # biobb plotting tools; conda pulls it in, pip does not
