@@ -21,6 +21,7 @@ on:
       - Galaxy e2e Tests (auto)
       - Colab check
       - macOS notebooks
+      - Binder check
     types: [completed]
   workflow_dispatch:
 

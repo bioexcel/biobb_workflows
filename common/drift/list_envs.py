@@ -10,6 +10,10 @@ Environments:
   python__<wf>     <wf>/python/workflow.env.yml (this repo, 19 files)
   jupyter__<repo>  conda_env/environment.yml on the main branch of each jupyter repo
                    listed in .gitmodules (the three amber sub-workflows share one repo)
+  binder__<repo>   binder/environment.yml of the same repos (what mybinder.org installs).
+                   repo2docker pins python=3.10 when the file names no python, so that
+                   pin is added to the specs here too (on 2026-12-04 every 2026.2 Binder
+                   build failed because biobb 5.4 needs python>=3.11)
 
 The jupyter env files are fetched from GitHub main (not from the submodule pointer),
 because that is what users, the Colab cell and the Docker image builds get today.
@@ -27,7 +31,8 @@ import re
 import sys
 import urllib.request
 
-RAW = "https://raw.githubusercontent.com/{owner_repo}/main/conda_env/environment.yml"
+RAW = "https://raw.githubusercontent.com/{owner_repo}/main/{path}"
+REPO2DOCKER_PYTHON = "python=3.10"  # repo2docker's default when the env file has no python
 
 
 def parse_env(text, where):
@@ -38,12 +43,19 @@ def parse_env(text, where):
     returned in `ignored`, so the report can flag it.
     """
     channels, deps, ignored, section = [], [], [], None
+    pip_indent, pip_items = None, []  # a `- pip:` block: installed by pip, not solved here
     for raw in text.splitlines():
         if raw.lstrip().startswith("#"):
             continue
         line = raw.split(" #", 1)[0].rstrip()
         if not line.strip():
             continue
+        indent = len(line) - len(line.lstrip())
+        if pip_indent is not None:
+            if indent > pip_indent:
+                pip_items.append(line.strip().lstrip("-").strip())
+                continue
+            pip_indent = None
         if not line.startswith((" ", "\t", "-")):
             section = line.split(":", 1)[0].strip()
             continue
@@ -51,8 +63,11 @@ def parse_env(text, where):
         if not item.startswith("-"):
             continue
         item = item[1:].strip().strip("'\"")
+        if section == "dependencies" and item == "pip:":
+            pip_indent = indent
+            continue
         if item.endswith(":"):
-            sys.exit(f"{where}: nested section '{item}' (pip?) is not supported by the drift check")
+            sys.exit(f"{where}: nested section '{item}' is not supported by the drift check")
         if section == "dependencies" and re.match(r"^[A-Za-z0-9_.\-]+:\s", item):
             ignored.append(line.strip()[1:].strip())
             continue
@@ -62,6 +77,8 @@ def parse_env(text, where):
             channels.append(item)
     if not deps:
         sys.exit(f"{where}: no dependencies found")
+    if pip_items:  # e.g. the autoencoder binder env's mlcolvar (PyPI only)
+        print(f"::notice::{where}: pip installs {', '.join(pip_items)} (not checked by the dry-run solve)")
     return channels, deps, ignored
 
 
@@ -106,24 +123,28 @@ def main():
         index.append((env_id, f, wf))
 
     for owner_repo, wfs in sorted(jupyter_repos().items()):
-        url = RAW.format(owner_repo=owner_repo)
-        try:
-            if local:
-                tutorials = os.environ.get("BIOBB_TUTORIALS") or os.path.join(
-                    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
-                        os.path.abspath(__file__))))), "tutorials")
-                url = os.path.join(tutorials, owner_repo.split("/", 1)[1],
-                                   "conda_env", "environment.yml")
-                text = open(url).read()
-            else:
-                with urllib.request.urlopen(url, timeout=60) as r:
-                    text = r.read().decode()
-        except Exception as e:  # a missing env file is itself worth reporting
-            print(f"::warning::cannot read {url}: {e}")
-            continue
-        env_id = "jupyter__" + owner_repo.split("/", 1)[1]
-        write_env(out, env_id, parse_env(text, url), warnings)
-        index.append((env_id, url, ",".join(sorted(wfs))))
+        repo = owner_repo.split("/", 1)[1]
+        for kind, path in (("jupyter", "conda_env/environment.yml"), ("binder", "binder/environment.yml")):
+            url = RAW.format(owner_repo=owner_repo, path=path)
+            try:
+                if local:
+                    tutorials = os.environ.get("BIOBB_TUTORIALS") or os.path.join(
+                        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+                            os.path.abspath(__file__))))), "tutorials")
+                    url = os.path.join(tutorials, repo, *path.split("/"))
+                    text = open(url).read()
+                else:
+                    with urllib.request.urlopen(url, timeout=60) as r:
+                        text = r.read().decode()
+            except Exception as e:  # a missing env file is itself worth reporting
+                print(f"::warning::cannot read {url}: {e}")
+                continue
+            env_id = f"{kind}__{repo}"
+            channels, deps, ignored = parse_env(text, url)
+            if kind == "binder" and not any(re.match(r"^python([=<>! ]|$)", d) for d in deps):
+                deps.append(REPO2DOCKER_PYTHON)
+            write_env(out, env_id, (channels, deps, ignored), warnings)
+            index.append((env_id, url, ",".join(sorted(wfs))))
 
     with open(os.path.join(out, "_index.tsv"), "w") as fh:
         for row in index:

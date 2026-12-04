@@ -1,0 +1,2 @@
+The notebook needs more than mybinder.org's 2 GB: in the Binder check the kernel was killed at the 2048 MiB limit (run 47361907850, 2026-12-04). Not fixable in the env.
+The image is still built (the env is still tested); the notebook is not run. Re-check with workflow_dispatch run_anyway.

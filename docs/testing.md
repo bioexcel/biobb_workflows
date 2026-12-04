@@ -729,6 +729,49 @@ expected); dna_helparms, haddock and virtual-screening get past the imports and 
   (`gh api --allow-escape-sequences repos/bioexcel/biobb_workflows/actions/jobs/<id>/logs`);
   the executed notebook of a failed job is the artifact `<wf>-macos-executed`.
 
+### 2.6 Binder check (2026-12-04)
+
+Design and files: docs/ci.md §1.1i. Record:
+
+- **Trigger**: the Binder launch of biobb_wf_md_setup failed for 2026.2 (build log from
+  mybinder.org). CI had no Binder test: the env was only bumped by `bump_versions.py`.
+- **Cause**: `binder/environment.yml` named no Python; repo2docker pins `python=3.10` in
+  `mamba env update` (log: "Pinned packages: python=3.10"); `biobb_analysis==5.4.0` needs
+  `python>=3.11`. All 16 binder envs of the workflows were affected.
+- **Fix** (tutorial repos, 2026-12-04): `python=3.13` in 15 binder envs, `python=3.12` in
+  flexdyn (biobb_flexserv 5.4.0 limits it; 3.13 does not solve); virtual-screening without
+  `jupyterlab=3.6`/`nodejs=16`/`ipywidgets=7`. All 16 solve on linux-64 (conda, dry run).
+  Then (after the full run below): `ambertools<26` for dna_helparms and pmx_tutorial,
+  `mlcolvar` by `binder/postBuild` (`pip --no-deps`) for autoencoder, `modeller` by
+  `binder/postBuild` for structure_checking, `BINDER_BUILD_ONLY` for dna_helparms.
+- **Checks**: the probe passes on the fixed md_setup (748f568c) and fails, with the
+  solver's messages, on the broken commit 7e6d683. The repo2docker script could not be run
+  where this was written (no Docker daemon): the first CI run is its first test.
+- **First CI run** (canary on the PR push, run 47349390037): the Binder images of md_setup
+  and amber_md_setup built (1.3 and 1.4 GB, Python 3.13), but both jobs failed at
+  `cd /home/jovyan/...: No such file or directory`. Run by hand, repo2docker builds for
+  the calling user (`runner`, uid 1001, repo in `/home/runner`); mybinder.org passes
+  `jovyan`/1000. Fix: `--user-name jovyan --user-id 1000` in `run_binder_test.sh`.
+- **Memory**: some notebooks never finish on mybinder.org (MD steps over 2 GB). They get
+  `tests/jupyter/BINDER_BUILD_ONLY` (env still tested, notebook not run) once a run shows
+  which ones: the check runs the short-run copy (`adjust_runtime`), so a notebook that a
+  user cannot finish may still pass here.
+- **Full run** (run 47352971634, all 16): every notebook that ran stayed under 2 GB (peaks:
+  mem 1686 MiB, haddock 1128, virtual-screening 848, the rest under 600); dna_helparms's
+  kernel died (cause not measured then: the OOM killer can kill only the kernel, so the
+  script now reads the cgroup's `oom_kill` count). Real failures: autoencoder
+  (`biobb_pytorch` 5.4.0 imports `mlcolvar`; its bioconda recipe does not depend on it and
+  `mlcolvar` is PyPI-only), dna_helparms and pmx_tutorial (their binder envs resolve
+  AmberTools 26: the `amber.conda` crash; no `ambertools<26`), structure_checking (on
+  mybinder.org `rocrate`/`acpype` "do not exist": its env adds the `salilab` channel, which
+  has no shard index, and the service's micromamba then misses conda-forge noarch
+  packages). The last three built fine locally: the PyPI repo2docker 2026.4.0 (micromamba
+  2.3.3) is not mybinder.org's dev build (2026.4.1.dev71, sharded repodata). The script now
+  runs the builder image mybinder.org reports at `/versions`.
+- **mybinder.org refuses some runners**: "Requests from AWS are not allowed" (HTTP 403) to
+  a GitHub runner with an AWS address; the probe reports that as a warning, not a failure.
+- **Not covered**: mybinder.org's own build cache, queue, CPU/network limits and timeouts.
+
 ## 3. Phase 2 plan: scale to all workflows + wire into CI
 
 ### 3.1 Port the phase-1 scripts to the other 18 workflows

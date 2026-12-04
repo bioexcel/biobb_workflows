@@ -29,6 +29,7 @@ ROUND = [  # (workflow file, day, what)
     ("galaxy-tests.yaml", "Sat", "Galaxy (tools installed on the BioBB Galaxy server)"),
     ("colab-check.yaml", "Sat", "Notebooks in Google Colab"),
     ("macos-notebooks.yaml", "Sun", "Notebooks on a real Mac"),
+    ("binder-check.yaml", "Sun", "Notebooks built and run as on mybinder.org (and the real service probed)"),
 ]
 
 
