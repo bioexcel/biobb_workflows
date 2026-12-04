@@ -244,7 +244,9 @@ GATE 3: all green (or every red explained and accepted by the user). Then:
    `gh workflow run workflowhub-publish.yml -f version=$LABEL -f target=production
    -f tutorials=<one wf>/` first, check it on workflowhub.eu with the user, then the
    rest (no filter). Write the ids of NEW entries into `workflowhub.manifest.yml`
-   (release-follow-up commit).
+   (release-follow-up commit). Then the DOIs of the new versions with
+   `workflowhub-doi.yml` (the workflowhub-submission skill's "DOIs": check, one entry,
+   then the rest with `expect_name=$LABEL`); ask the user before minting, DOIs are permanent.
 4. bio.tools: `gh workflow run biotools-update.yml -f version=$LABEL` (dry run: read the
    summary, every entry must say `valid`, or `not checked` for the DNA helical parameters
    entry), then the same with `-f apply=true`. It adds the

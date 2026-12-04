@@ -1,0 +1,77 @@
+name: WorkflowHub DOIs
+
+# Freezes WorkflowHub workflow versions and mints their DOIs (DataCite). Manual only.
+# After a release, every new version is open (wfh_submit.py leaves it so) and WorkflowHub
+# mints DOIs only for frozen versions: run `check` first (read-only), then `mint` with
+# limit 1 on one entry, check it on workflowhub.eu, then the rest (limit 0).
+# A DOI is PERMANENT: WorkflowHub can retract one only by deleting the entry.
+# Script and details: .github/workflowhub/wfh_doi.py; docs:
+# .claude/skills/workflowhub-submission/SKILL.md ("DOIs").
+#
+# Secrets (set by the user, never in files): WORKFLOWHUB_API_TOKEN (production),
+# DEV_WORKFLOWHUB_API_TOKEN (sandbox). The token's account must manage the entries.
+#
+# No workflow-level `concurrency:` (AGENTS.md); one run at a time per target (job level).
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Where'
+        type: choice
+        options: [sandbox, production]
+        default: sandbox
+      mode:
+        description: 'check = read-only report; freeze; mint = freeze if needed, then mint (permanent)'
+        type: choice
+        options: [check, freeze, mint]
+        default: check
+      entries:
+        description: '"manifest" (latest version of every manifest entry) and/or comma-separated id or id:version'
+        required: true
+        type: string
+      expect_name:
+        description: 'Freeze a version only if it has this name (e.g. 2026.2). Empty = any name'
+        required: false
+        type: string
+      limit:
+        description: 'At most this many versions changed in this run (0 = no limit)'
+        required: false
+        default: '1'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  doi:
+    name: DOIs (${{ inputs.target }}, ${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    concurrency:
+      group: workflowhub-doi-${{ inputs.target }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Freeze / mint
+        env:
+          WORKFLOWHUB_API_TOKEN: ${{ inputs.target == 'production' && secrets.WORKFLOWHUB_API_TOKEN || secrets.DEV_WORKFLOWHUB_API_TOKEN }}
+          INSTANCE: ${{ inputs.target == 'production' && 'https://workflowhub.eu' || 'https://dev.workflowhub.eu' }}
+          MODE: ${{ inputs.mode }}
+          ENTRIES: ${{ inputs.entries }}
+          EXPECT_NAME: ${{ inputs.expect_name }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          pip install -q pyyaml
+          [[ "$LIMIT" =~ ^[0-9]+$ ]] || { echo "::error::limit must be a number"; exit 1; }
+          python3 .github/workflowhub/wfh_doi.py --instance "$INSTANCE" --mode "$MODE" \
+            --entries "$ENTRIES" --expect-name "$EXPECT_NAME" --limit "$LIMIT"
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflowhub-doi-${{ inputs.target }}-${{ inputs.mode }}-${{ github.run_id }}
+          path: wfh_doi_results.json
+          if-no-files-found: ignore
+          retention-days: 90

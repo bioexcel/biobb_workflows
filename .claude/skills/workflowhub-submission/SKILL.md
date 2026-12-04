@@ -66,7 +66,31 @@ version 2 to the same entries. Never switch back to the plain action for this re
    - **landed on entry X, manifest says Y**: a source link mismatch. Check both entries.
    - FAILED lines: fix, then re-run with `ids:` set to the failed ones and the SAME version.
 5. In a release this runs after the merge published the images (`/biobb-release` step 6),
-   then bio.tools.
+   then DOIs (below), then bio.tools.
+
+## DOIs
+
+WorkflowHub mints a DOI (`10.48546/workflowhub.workflow.<id>.<version>`, DataCite) only
+for a version that is **frozen** and public, and only for an account that can **manage**
+the entry. `/workflows/submit` freezes the previous version and leaves the new one open,
+so after a release no new version can get a DOI until it is frozen. The documented API has
+no freeze or mint call; `workflowhub-doi.yml` (`.github/workflowhub/wfh_doi.py`) calls the
+two actions behind the website's "Freeze version" and "Generate a DOI" buttons with the API
+token, and checks every step by reading the entry back (details in the script's docstring).
+
+1. `gh workflow run workflowhub-doi.yml -f target=production -f mode=check -f entries=manifest`:
+   read-only; each version is `has DOI`, `ready to mint`, `open (needs freezing)` (with a
+   note when the token's account cannot manage it) or `blocked`.
+2. One entry first: `-f mode=mint -f entries=<id> -f expect_name=$LABEL -f limit=1`; check
+   the DOI on the version page and that `https://doi.org/<doi>` resolves.
+3. The rest: `-f mode=mint -f entries=manifest -f expect_name=$LABEL -f limit=0`. Versions
+   with a DOI are skipped, so a re-run only does what is left.
+
+A DOI is **permanent**: WorkflowHub retracts one only by deleting the whole entry. Freezing
+is final too (later uploads make new versions, as they do anyway). `expect_name` makes the
+script leave alone a version whose name is not the release's. The sandbox
+(`-f target=sandbox`, its own entry ids) exercises the freeze step; whether it mints
+depends on that instance's DataCite setup.
 
 ## Fixes
 
@@ -108,7 +132,8 @@ every `CHECK` and `TODO`).
 - A version name works once per entry; reusing one is a silent no-op.
 - Exact strings: `/tree/main` vs `/tree/master`, trailing slash, `.git` all matter.
 - `tests/`, hidden files and `__pycache__` are never staged; `exclude:` adds globs.
-- WorkflowHub versions get a DOI only when someone mints it on the website.
+- WorkflowHub versions get a DOI only when minted, and only once frozen; our submissions
+  leave each new version open. Use `workflowhub-doi.yml` (see DOIs).
 - On the sandbox, old unrelated entries can share our source links: "2 workflows found"
   (54) and HTTP 500 for 120, 55, 56 happened there only. If production shows them, the
   link is shared with another entry on the instance (find it and give one a new link).
