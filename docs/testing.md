@@ -152,6 +152,17 @@ works, and the Nextflow test had already run `pmx analyse` with numpy 2.3.5. Con
 mode now uses the runner's Python (3.14: `rdkit`, a `pmx-biobb` dependency, has cp314
 wheels; `pmx-biobb` is an sdist built with `CFLAGS=-std=gnu17`).
 
+Follow-up, 2026-12-04: biobb pulls the Singularity images itself. biobb_common 5.4.0
+(990d1c5c; every 2026.2 biobb package pins it) names a pulled image after the full
+reference (`biobb_gromacs_5.4.0--pyhdfd78af_0.sif`), keeps it in `$BIOBB_SINGULARITY_DIR`
+(default `~/.biobb/singularity`) and reuses it for every later step and run. The python
+READMEs dropped their "Download the images first" step (a pull loop and a
+`workflow.singularity.local.yml`), and `run_container_test.sh` no longer pulls the images
+and rewrites the config (§1.6); its `SINGULARITY_CACHE` was never read by singularity, it
+now sets `SINGULARITY_CACHEDIR`. On the branch every singularity job passed (SingularityCE
+4.1.5; 17 workflows use images, haddock's config has none and cmip skips the flavour), and
+each pulled exactly one `.sif` per image of its config (md_setup: 3 for its 24 steps).
+
 ### 1.6 Container flavours (docker / singularity) — pip-installed biobb, no conda
 
 Some workflows ship extra python configs — `workflow.docker.yml` and
