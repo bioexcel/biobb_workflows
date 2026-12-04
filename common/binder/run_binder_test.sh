@@ -84,7 +84,7 @@ echo "  commit $(git -C "$WORK/repo" rev-parse --short HEAD)"
 [[ -f "$WORK/repo/binder/environment.yml" ]] || { echo "FAIL: the repo has no binder/environment.yml"; exit 1; }
 [[ -f "$WORK/repo/$NOTEBOOK" ]] || { echo "ERROR: notebook not found: $NOTEBOOK" >&2; exit 1; }
 if grep -qE '^ *- *python([=<>! ]|$)' "$WORK/repo/binder/environment.yml"; then
-  echo "  python: $(grep -E '^ *- *python' "$WORK/repo/binder/environment.yml" | head -1 | tr -d ' ')"
+  echo "  python: $(grep -E '^ *- *python' "$WORK/repo/binder/environment.yml" | head -1 | sed -E 's/^ *- *//')"
 else
   echo "  python: none named in binder/environment.yml (repo2docker will pin its default)"
 fi
