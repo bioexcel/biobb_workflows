@@ -120,20 +120,27 @@ NB_DIR="$(dirname "$NOTEBOOK")"
 set +e
 docker run --name "$CONTAINER" --memory "$MEMORY" --memory-swap "$MEMORY" \
   -v "$WORK/in:/in:ro" "$IMAGE" bash -c '
-    set -e
-    cd "/home/jovyan/'"$NB_DIR"'"
-    cp /in/notebook.ipynb ./_binder_check.ipynb
+    cd "/home/jovyan/'"$NB_DIR"'" || exit 1
+    cp /in/notebook.ipynb ./_binder_check.ipynb || exit 1
     jupyter nbconvert --to notebook --execute --allow-errors \
       --ExecutePreprocessor.timeout=10800 --output _binder_check_executed.ipynb _binder_check.ipynb
-    # how close to the limit it came (cgroup v2): decides BINDER_BUILD_ONLY on numbers
-    p=$(cat /sys/fs/cgroup/memory.peak 2>/dev/null || true)
-    [ -n "$p" ] && echo "  peak memory of the run: $((p / 1048576)) MiB of '"$MEMORY"'" || true'
-RC=$?
+    rc=$?
+    # how close to the limit it came, and whether the limit killed anything (cgroup v2),
+    # printed even when the run failed: the OOM killer often kills only the kernel, and
+    # nbconvert then reports "Kernel died" with an ordinary exit code
+    p=$(cat /sys/fs/cgroup/memory.peak 2>/dev/null)
+    k=$(grep "^oom_kill " /sys/fs/cgroup/memory.events 2>/dev/null | cut -d" " -f2)
+    [ -n "$p" ] && echo "  peak memory of the run: $((p / 1048576)) MiB of '"$MEMORY"'"
+    [ "${k:-0}" -gt 0 ] && echo "  OUT OF MEMORY: $k process(es) killed at the limit"
+    exit $rc' 2>&1 | tee "$WORK/run.log"
+RC=${PIPESTATUS[0]}
 set -e
 
 echo ">>> [4/4] check the result"
-if [[ "$RC" -eq 137 ]]; then
-  echo "FAIL: the run was killed (exit code 137): out of memory at the $MEMORY limit of mybinder.org"
+if [[ "$RC" -eq 137 ]] || grep -q "OUT OF MEMORY:" "$WORK/run.log"; then
+  echo "FAIL: out of memory at the $MEMORY limit of mybinder.org (exit code $RC)."
+  echo "      Not fixable in the env: if the notebook cannot use less, add"
+  echo "      $WF/tests/jupyter/BINDER_BUILD_ONLY (first line = reason)."
   exit 1
 elif [[ "$RC" -ne 0 ]]; then
   echo "FAIL: the notebook run did not finish (exit code $RC)"
