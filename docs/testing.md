@@ -563,12 +563,26 @@ release 2026.2 batch 2). The tool check then fails at its first request, with no
 the `.ga` files, and its red run blocks the WorkflowHub production gate. Until this is
 revisited, a release goes on without Galaxy: the check is not re-run, and WorkflowHub is
 published with `skip_test_check` after checking the other gates by hand. Left for later:
-(1) make the check outage-tolerant (retry, then pass with a "server down, not checked"
-warning; a missing tool or an older version still fails), so outages no longer block the
-WorkflowHub gate or turn the weekly report red; (2) maybe our own Galaxy in CI: `planemo test`
-starts a temporary Galaxy on the runner and really runs each `.ga` with test data (as the
-Galaxy community does for its shared workflows). That first needs Galaxy wrappers for the biobb
-tools in the ToolShed, because INB's `_ext` tools are installed locally on its server.
+(1) make the check outage-tolerant (done on 2026-12-04, below); (2) maybe our own Galaxy in
+CI: `planemo test` starts a temporary Galaxy on the runner and really runs each `.ga` with test
+data (as the Galaxy community does for its shared workflows). That first needs Galaxy wrappers
+for the biobb tools in the ToolShed, because INB's `_ext` tools are installed locally on its
+server.
+
+Outage-tolerant since 2026-12-04: `galaxy_wf.py` first asks the server for its Galaxy version,
+and tries again any request that gets a 5xx or 429, times out, cannot connect or gets no JSON
+back (after 15, 30, 60 and 120 s; env `GALAXY_RETRY_DELAYS`). If the server still does not
+answer, `check` and `run` print a warning annotation titled `Not checked` and exit 0, so the
+job is green. A missing tool found before the outage, or with `--strict` a server that is
+behind, still fails; `update` stops with exit 1 (a `.ga` is written only after all its steps
+were looked up). The weekly report reads the annotation and shows those jobs as "⚪ not
+checked" instead of passed (§1.1c of `docs/ci.md`). So an outage no longer turns the Saturday
+run red or blocks the WorkflowHub production gate (no `skip_test_check` needed for it), and a
+release batch whose Galaxy tests say "not checked" goes on without Galaxy and says so in its
+row. Tested locally against a fake server (502 everywhere, 503 after the version request,
+connection refused, HTML instead of JSON, a missing tool before an outage, `update` and `run`
+during an outage) and against the real server (the same result as before the change: 0 missing
+tools, 0 steps where the server is behind in the 11 workflows).
 
 ### 2.4 Colab check (2026-11-24)
 

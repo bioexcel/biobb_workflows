@@ -59,6 +59,10 @@ BOT_STARTED = {"colab-check.yaml"}  # also counts its runs started by drift-dail
 # Colab and Mac checks): a failure is reported, a success is not a passed test
 HELPER_JOBS = ("Detect workflows", "Select notebooks")
 KNOWN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_failures.tsv")
+# tests that can pass without testing anything: when the BioBB Galaxy server does not
+# answer, common/galaxy/galaxy_wf.py passes with a warning annotation of this title
+MAY_NOT_CHECK = {"galaxy-tests.yaml"}
+NOT_CHECKED_TITLE = "Not checked"
 
 
 def load_known(path=KNOWN_FILE):
@@ -99,9 +103,20 @@ def runs(repo, wf, event, n=2):
     return [r for r in rs if r["status"] == "completed"][:n]
 
 
-def jobs(repo, run_id):
+def not_checked(repo, job_id):
+    """True if the job left a "Not checked" warning: it passed without testing anything."""
+    try:
+        anns = gh("api", f"repos/{repo}/check-runs/{job_id}/annotations?per_page=100")
+    except subprocess.CalledProcessError:
+        return False  # annotations not readable: counted as passed, as before
+    return any(a.get("title") == NOT_CHECKED_TITLE for a in anns or [])
+
+
+def jobs(repo, run_id, wf=""):
+    """Failed and cancelled jobs ({name: url}), the number passed, and the passed jobs
+    that tested nothing ({name: url}; only looked for in MAY_NOT_CHECK workflows)."""
     js = gh("run", "view", str(run_id), "--repo", repo, "--json", "jobs")["jobs"]
-    failed, cancelled, ok = {}, {}, 0
+    failed, cancelled, unchecked, ok = {}, {}, {}, 0
     for j in js:
         name = j["name"].split(" / ")[0]
         if name.startswith(HELPER_JOBS):
@@ -113,8 +128,11 @@ def jobs(repo, run_id):
         elif j["conclusion"] == "cancelled":
             cancelled[name] = j["url"]
         elif j["conclusion"] == "success":
-            ok += 1
-    return failed, cancelled, ok
+            if wf in MAY_NOT_CHECK and not_checked(repo, j["databaseId"]):
+                unchecked[name] = j["url"]
+            else:
+                ok += 1
+    return failed, cancelled, ok, unchecked
 
 
 def main():
@@ -130,13 +148,13 @@ def main():
     for wf, day, what in ROUND:
         rs = runs(args.repo, wf, args.event)
         if not rs:
-            rows.append((day, what, wf, None, {}, {}, 0, {}))
+            rows.append((day, what, wf, None, {}, {}, 0, {}, {}))
             continue
-        failed, cancelled, ok = jobs(args.repo, rs[0]["databaseId"])
+        failed, cancelled, ok, unchecked = jobs(args.repo, rs[0]["databaseId"], wf)
         knownf = {n: u for n, u in failed.items() if known_reason(known, wf, n)}
         failed = {n: u for n, u in failed.items() if n not in knownf}
         total_failed += len(failed)
-        rows.append((day, what, wf, rs[0], failed, cancelled, ok, knownf))
+        rows.append((day, what, wf, rs[0], failed, cancelled, ok, knownf, unchecked))
         if wf == args.trigger:
             prev_failed = jobs(args.repo, rs[1]["databaseId"])[0] if len(rs) > 1 else {}
             prev_failed = {n: u for n, u in prev_failed.items() if not known_reason(known, wf, n)}
@@ -159,26 +177,31 @@ def main():
 
     n_fail_flavours = sum(1 for r in rows if r[4])
     n_known = sum(len(r[7]) for r in rows)
+    n_unchecked = sum(len(r[8]) for r in rows)
+    extras = ([f"{n_known} known failure{'s' if n_known != 1 else ''}"] if n_known else []) + \
+             ([f"{n_unchecked} not checked"] if n_unchecked else [])
     head = (f"## 🔴 Last weekly round: {total_failed} test{'s' if total_failed != 1 else ''} failing"
             f" in {n_fail_flavours} flavour{'s' if n_fail_flavours != 1 else ''}"
             if total_failed else
-            (f"## 🟢 Last weekly round: nothing new failing ({n_known} known failures, see the table)"
-             if n_known else "## 🟢 Last weekly round: all tests pass"))
+            (f"## 🟢 Last weekly round: nothing new failing ({', '.join(extras)}, see the table)"
+             if extras else "## 🟢 Last weekly round: all tests pass"))
     b = [head, "",
          "Every day one flavour of the tests runs on a timetable; this table shows the latest "
          "result of each. A red result usually means something outside our code changed (conda "
          "packages, GitHub's machines, Colab): the \"Drift: daily check\" issue often shows what.", "",
          "| Day | Tests | Last run | Result |", "| --- | --- | --- | --- |"]
     stale = []
-    for day, what, wf, run, failed, cancelled, ok, knownf in rows:
+    for day, what, wf, run, failed, cancelled, ok, knownf, unchecked in rows:
         if not run:
             b.append(f"| {day} | {what} | not run yet | |")
             continue
-        total = ok + len(failed) + len(knownf)
+        total = ok + len(failed) + len(knownf) + len(unchecked)
         if failed:
             res = f"🔴 {len(failed)} of {total} failed: {links(failed)}"
         elif knownf:
             res = f"🟢 {ok} passed" if ok else "🟢"
+        elif unchecked and not ok:
+            res = ""
         else:
             res = f"🟢 {ok} passed" if ok else "🟢 nothing to test"
         if knownf:
@@ -187,12 +210,19 @@ def main():
                    "; ".join(reasons)
         elif any(k[0] == wf for k in known) and ok:
             stale.append(what)
+        if unchecked:
+            who = f"all {total}" if len(unchecked) == total else links(unchecked)
+            note = f"⚪ not checked, the server did not answer: {who}"
+            res = f"{res}; {note}" if res else note
         if cancelled:
             res += f" ({len(cancelled)} cancelled)"
         b.append(f"| {day} | {what} | [{nice_date(run['createdAt'])}]({run['url']}) | {res} |")
     if stale:
         b += ["", "ℹ️ Listed as known failures but passing now: " + ", ".join(stale) +
               ". Remove their line from `common/drift/known_failures.tsv`."]
+    if n_unchecked:
+        b += ["", "⚪ Not checked: the test could not reach the server it checks (the BioBB Galaxy "
+              "server was down) and passed without checking anything. The next run checks again."]
     b += ["", "<sub>Cancelled is not failed: a push cancels the scheduled run of the same tests (the "
           "push run tests the newer code), and Mac jobs are cancelled when GitHub has no Mac free. "
           "Updated after every scheduled run by `drift-weekly-report.yaml`; how it works: "

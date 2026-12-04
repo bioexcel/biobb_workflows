@@ -33,13 +33,23 @@ Subcommands (no account needed; anonymous read-only API calls):
 
   --server URL     default https://biobb.usegalaxy.es   (env GALAXY_URL overrides)
 
+Server outages (INB's server often answers 502 for hours): a request that gets a 5xx or
+429, times out, cannot connect or gets no JSON back is tried again after 15, 30, 60 and
+120 s (env GALAXY_RETRY_DELAYS="15,30,60,120"). If the server still does not answer,
+`check` and `run` print a warning titled "Not checked" and exit 0: an outage says
+nothing about the .ga files, so it must not turn CI red (the weekly report,
+common/drift/weekly_report.py, shows those jobs as "not checked"). A missing tool, or
+with --strict a server that is behind, still exits 1. `update` exits 1.
+
 Stdlib only.
 """
 import argparse
 import glob
+import http.client
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -47,6 +57,64 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UA = {"User-Agent": "biobb-workflows-galaxy-check"}
 _cache = {}
+# seconds to wait before each new try of a request that failed because of the server
+RETRY_DELAYS = [int(x) for x in os.environ.get("GALAXY_RETRY_DELAYS", "15,30,60,120").split(",")
+                if x.strip()]
+# title of the outage warning; common/drift/weekly_report.py looks for it
+NOT_CHECKED = "Not checked"
+
+
+class ServerUnavailable(Exception):
+    """The server kept failing (5xx, timeout, no connection, no JSON) after every retry."""
+
+
+def transient(exc):
+    """True when the server failed to answer; False for an answer such as 404 (no such tool)."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code >= 500 or exc.code == 429
+    # URLError, timeouts and connection resets are OSErrors; ValueError: not JSON
+    return isinstance(exc, (OSError, http.client.HTTPException, ValueError))
+
+
+def describe(exc):
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTP {exc.code} {exc.reason}"
+    if isinstance(exc, urllib.error.URLError):
+        return f"no connection: {exc.reason}"
+    return f"{type(exc).__name__}: {exc}"
+
+
+def get_json(url, timeout=60):
+    """GET url as JSON, retrying failures of the server (RETRY_DELAYS); ServerUnavailable
+    if they go on. Other HTTP errors (404...) are raised as they are."""
+    delays = [0] + RETRY_DELAYS
+    for i, delay in enumerate(delays):
+        time.sleep(delay)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return json.loads(r.read().decode())
+        except Exception as e:
+            if not transient(e):
+                raise
+            err = describe(e)
+            more = f"; trying again in {delays[i + 1]} s" if i + 1 < len(delays) else ""
+            print(f"  {url}: {err}{more}", flush=True)
+    raise ServerUnavailable(f"{err}, {len(delays)} tr{'y' if len(delays) == 1 else 'ies'}")
+
+
+def server_version(server):
+    """The server's Galaxy version: one cheap request, ServerUnavailable when it is down."""
+    d = get_json(f"{server}/api/version", timeout=30)
+    if not isinstance(d, dict):
+        return "?"
+    return str(d.get("version_major", "?")) + (f".{d['version_minor']}" if d.get("version_minor") else "")
+
+
+def not_checked(server, err, what):
+    """Warning annotation for a check or run that an outage of the server prevented."""
+    msg = (f"{server} did not answer ({err}): {what}. An outage of the server says nothing "
+           f"about the .ga files, so this passes; the next run checks again.")
+    print(f"::warning title={NOT_CHECKED}::" + msg.replace("%", "%25").replace("\r", " ").replace("\n", " "))
 
 
 def tool_info(server, tool_id):
@@ -55,9 +123,8 @@ def tool_info(server, tool_id):
         return _cache[tool_id]
     url = f"{server}/api/tools/{urllib.parse.quote(tool_id, safe='')}"
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-            d = json.loads(r.read().decode())
-            info = {"version": d.get("version"), "versions": d.get("versions") or [d.get("version")]}
+        d = get_json(url)
+        info = {"version": d.get("version"), "versions": d.get("versions") or [d.get("version")]}
     except urllib.error.HTTPError as e:
         if e.code in (400, 404):
             info = None
@@ -100,19 +167,29 @@ def lookup(server, step):
 
 
 def cmd_check(args):
-    missing_total, drift_total = 0, 0
-    for f in ga_files(args.wf):
+    try:
+        print(f"{args.server}: Galaxy {server_version(args.server)}")
+    except ServerUnavailable as e:
+        not_checked(args.server, e, "the tools were not checked")
+        return 0
+    missing_total, drift_total, outage = 0, 0, None
+    files = ga_files(args.wf)
+    for n, f in enumerate(files):
         ga = json.load(open(f))
         missing, newer, behind = [], {}, {}
-        for s in tool_steps(ga):
-            info = lookup(args.server, s)
-            if info is None:
-                missing.append(s["tool_id"])
-            elif s.get("tool_version") not in info["versions"]:
-                pair = (s.get("tool_version"), info["version"])
-                (newer if vtuple(pair[1]) > vtuple(pair[0]) else behind)[s["tool_id"]] = pair
+        try:
+            for s in tool_steps(ga):
+                info = lookup(args.server, s)
+                if info is None:
+                    missing.append(s["tool_id"])
+                elif s.get("tool_version") not in info["versions"]:
+                    pair = (s.get("tool_version"), info["version"])
+                    (newer if vtuple(pair[1]) > vtuple(pair[0]) else behind)[s["tool_id"]] = pair
+        except ServerUnavailable as e:
+            outage = e  # the server went down during the check: what was found so far counts
         rel = os.path.relpath(f, ROOT)
-        status = "MISSING TOOLS" if missing else ("server behind" if behind else ("can update" if newer else "ok"))
+        status = ("MISSING TOOLS" if missing else "NOT CHECKED" if outage else
+                  "server behind" if behind else "can update" if newer else "ok")
         print(f"{status:14} {rel}: {len(tool_steps(ga))} tool steps, {len(set(missing))} missing, "
               f"{len(newer)} server newer, {len(behind)} server behind")
         for t in sorted(set(missing)):
@@ -123,11 +200,26 @@ def cmd_check(args):
             print(f"    server behind  {t}: workflow {a}, server only has {b}")
         missing_total += len(set(missing))
         drift_total += len(behind)
-    print(f"\n{missing_total} missing tool(s), {drift_total} step(s) where the server is behind")
+        if outage:
+            not_checked(args.server, outage, "only partly checked: " +
+                        ", ".join(os.path.relpath(x, ROOT) for x in files[n:]))
+            break
+    print(f"\n{missing_total} missing tool(s), {drift_total} step(s) where the server is behind"
+          + ("; stopped by the outage" if outage else ""))
     return 1 if missing_total or (args.strict and drift_total) else 0
 
 
 def cmd_update(args):
+    try:
+        return update_files(args)
+    except ServerUnavailable as e:
+        # a .ga is written only after all its steps were looked up: none is half-updated
+        print(f"::error::{args.server} did not answer ({e}): update stopped; the files listed above "
+              f"are done, run it again when the server is back")
+        return 1
+
+
+def update_files(args):
     changed_files = 0
     for f in ga_files(args.wf):
         text = open(f).read()
@@ -200,7 +292,6 @@ def report_failed_jobs(server, invocation_id):
 
 
 def cmd_run(args):
-    import time
     if not os.environ.get("GALAXY_API_KEY"):
         print("GALAXY_API_KEY is not set (in CI: secret missing or repository variable GALAXY_RUN not 'true'): run test skipped")
         return 0
@@ -208,6 +299,11 @@ def cmd_run(args):
     if not files:
         print(f"no .ga in {args.wf}/galaxy")
         return 1
+    try:
+        print(f"{args.server}: Galaxy {server_version(args.server)}")
+    except ServerUnavailable as e:
+        not_checked(args.server, e, "the workflow was not run")
+        return 0
     failed = 0
     for f in files:
         ga = json.load(open(f))
