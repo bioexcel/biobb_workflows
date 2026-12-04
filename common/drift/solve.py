@@ -10,11 +10,15 @@ whose first line is "# OK" or "# FAILED: <reason>", followed by the sorted packa
 ("name version build channel"), plus OUT/meta/tools__<solver>__<platform>.txt with the
 tool's version. A failed solve is tried once more, alone, before it counts.
 
+binder__<repo> environments are solved only by micromamba on linux-64 (what repo2docker
+runs on mybinder.org), not by every tool and platform; --binder-only solves just those
+environments with the given tool (the release skill uses it with conda).
+
 Other platforms are solved from Linux by setting CONDA_SUBDIR / --platform and the
 virtual-package overrides, so no Mac runner is needed.
 
 Usage: python3 solve.py --solver conda|mamba|micromamba --exe PATH --platform SUBDIR
-                        --work DIR --out DIR [--jobs N]
+                        --work DIR --out DIR [--jobs N] [--binder-only]
 """
 import argparse
 import concurrent.futures as cf
@@ -119,9 +123,16 @@ def main():
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--binder-only", action="store_true",
+                    help="solve only the binder__ environments (with any tool)")
     args = ap.parse_args()
 
-    env_ids = sorted(f[:-4] for f in os.listdir(os.path.join(args.work, "specs")) if f.endswith(".txt"))
+    binder_here = args.solver == "micromamba" and args.platform == "linux-64"
+    env_ids = sorted(f[:-4] for f in os.listdir(os.path.join(args.work, "specs"))
+                     if f.endswith(".txt") and (f.startswith("binder__") if args.binder_only
+                                                else binder_here or not f.startswith("binder__")))
+    if not env_ids:
+        sys.exit("no environments to solve")
     os.makedirs(os.path.join(args.out, "meta"), exist_ok=True)
     version = subprocess.run([args.exe, "--version"], capture_output=True, text=True).stdout.strip()
     with open(os.path.join(args.out, "meta", f"tools__{args.solver}__{args.platform}.txt"), "w") as fh:

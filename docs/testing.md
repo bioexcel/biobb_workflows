@@ -703,6 +703,25 @@ expected); dna_helparms, haddock and virtual-screening get past the imports and 
   (`gh api --allow-escape-sequences repos/bioexcel/biobb_workflows/actions/jobs/<id>/logs`);
   the executed notebook of a failed job is the artifact `<wf>-macos-executed`.
 
+### 2.6 Binder check (2026-12-04)
+
+Design and files: docs/ci.md §1.1i. Record:
+
+- **Trigger**: the Binder launch of biobb_wf_md_setup failed for 2026.2 (build log from
+  mybinder.org). CI had no Binder test: the env was only bumped by `bump_versions.py`.
+- **Cause**: `binder/environment.yml` named no Python; repo2docker pins `python=3.10` in
+  `mamba env update` (log: "Pinned packages: python=3.10"); `biobb_analysis==5.4.0` needs
+  `python>=3.11`. All 16 binder envs of the workflows were affected.
+- **Fix** (tutorial repos, 2026-12-04): `python=3.13` in 15 binder envs, `python=3.12` in
+  flexdyn (biobb_flexserv 5.4.0 limits it; 3.13 does not solve); virtual-screening without
+  `jupyterlab=3.6`/`nodejs=16`/`ipywidgets=7`. All 16 solve on linux-64 (conda, dry run).
+  cp2k's tutorial repo (internal IRB git host, not a submodule here) got the same commit
+  locally; its push needs a machine that reaches that host.
+- **Checks**: the probe passes on the fixed md_setup (748f568c) and fails, with the
+  solver's messages, on the broken commit 7e6d683. The repo2docker script could not be run
+  where this was written (no Docker daemon): the first CI run is its first test.
+- **Not covered**: mybinder.org's own build cache, queue, CPU/network limits and timeouts.
+
 ## 3. Phase 2 plan: scale to all workflows + wire into CI
 
 ### 3.1 Port the phase-1 scripts to the other 18 workflows

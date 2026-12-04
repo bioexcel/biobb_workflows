@@ -24,6 +24,7 @@
 | `galaxy-tests.yaml` | `push` (`biobb_wf_*/galaxy/**`, `biobb_wf_*/tests/galaxy/**`) + weekly `schedule` (Sat, §1.1c) + `workflow_dispatch` (`wf_names`) | `ubuntu-latest` (per job) | Galaxy flavour e2e (`tests/galaxy/run_test.sh`, `tests/galaxy/SKIP` opt-out): every tool of the `.ga` must be installed on https://biobb.usegalaxy.es (`common/galaxy/galaxy_wf.py check`); with the optional secret `GALAXY_API_KEY` and the repository variable `GALAXY_RUN=true` it also imports and runs the workflow on that server (`run`; off since 2026-11-26, testing.md §2.3). See testing.md §2.3 |
 | `colab-check.yaml` | weekly `schedule` (Sat 12:17, §1.1c) + started by `drift-daily.yaml` when Colab changed + `workflow_dispatch` (`wf_names`, `image`, `try_python_fix`) + `push` (`common/colab/**`, itself: 2 canary wfs) | `ubuntu-latest` (per job, disk freed first) | **Colab check** (§1.1f): each notebook runs in Google's public Colab CPU image through its own Colab cell (`common/colab/run_colab_test.sh`, settings from `tests/jupyter/run_test.sh`; `tests/jupyter/COLAB_SKIP` opt-out). Test only |
 | `macos-notebooks.yaml` | weekly `schedule` (Sun 02:17, §1.1c) + `workflow_dispatch` (`wf_names`) + `push` (`common/macos/**`, `common/notebooks/**`, itself: 2 canary wfs) | `macos-latest` (Apple Silicon, per job, max 5 at a time) | **macOS notebooks** (§1.1g): each notebook installed and run as its README says (`common/macos/run_macos_test.sh`, settings from `tests/jupyter/run_test.sh`; `tests/jupyter/MACOS_SKIP` opt-out, `tests/jupyter/MACOS_BREW` Homebrew formulae). Test only |
+| `binder-check.yaml` | weekly `schedule` (Sun 12:17, §1.1c) + `workflow_dispatch` (`wf_names`, `ref`, `probe`) + `workflow_call` (the release) + `push` (`common/binder/**`, `common/notebooks/**`, itself: 2 canary wfs, no probe) | `ubuntu-latest` (per job, disk freed first) | **Binder check** (§1.1i): each tutorial repo built with repo2docker and its notebook run under Binder's 2 GB limit (`common/binder/run_binder_test.sh`, settings from `tests/jupyter/run_test.sh`; `tests/jupyter/BINDER_SKIP` opt-out), plus a probe of the real mybinder.org per repo (`common/binder/probe_mybinder.py`). Test only |
 | `flavour-tests.yaml` | `workflow_dispatch` (inputs: `flavour` = docker/cwl/airflow/jupyter/nextflow/python, `wf_names`) + weekly `schedule` (Thu, **docker** flavour: images built from today's `main` and tested, never published; §1.1c) | `ubuntu-latest` (per job) | Manual e2e runner for any flavour: `detect` (only workflows that have `tests/<flavour>/run_test.sh`; for python, the `tests/python/` dir = every wf) → one call of `flavour-test-reusable.yaml` each. The per-flavour **automatic** counterparts (`cwl-tests.yaml`, `airflow-tests.yaml`, `jupyter-tests.yaml`, `nextflow-tests.yaml`, and the test-gated publish chain for docker) run on path changes; this workflow is for ad-hoc subsets. Concurrency is per workflow folder and flavour at job level (§1.1b): flavours and workflows run in parallel |
 | `flavour-test-reusable.yaml` | `workflow_call` (`wf_name`, `flavour`, optional `runs_on`) | input-driven | Runs `<wf>/tests/<flavour>/run_test.sh` (installs `cwltool` via micromamba for the cwl flavour, Java 21 + Nextflow 26.10.3 via `nf-core/setup-nextflow` for the nextflow flavour). `timeout-minutes: 720`. The **python** flavour has no script: the job delegates to `python-reusable.yaml` (the CI python pipeline, so manual and automatic runs can never drift) |
 
@@ -124,6 +125,7 @@ avoid GitHub's top-of-hour scheduler congestion):
 | Sat | 02:17 | `galaxy-tests.yaml` | Galaxy: tools installed on the BioBB Galaxy server (+ a run on it when `GALAXY_API_KEY` is set) |
 | Sat | 12:17 | `colab-check.yaml` | Colab: notebooks in Google's Colab image through their Colab cell (§1.1f) |
 | Sun | 02:17 | `macos-notebooks.yaml` | notebooks on a real Mac (Apple Silicon; Intel conda under Rosetta when needed) (§1.1g) |
+| Sun | 12:17 | `binder-check.yaml` | Binder: repo2docker build + notebook under 2 GB, and the real mybinder.org probed (§1.1i) |
 
 - Selection: `detect.yaml` already treats `schedule` as "all eligible", so `SKIP` files
   (cmip) and `MACOS_SKIP` apply exactly as for manual runs.
@@ -315,6 +317,40 @@ Never: merge, push to `main`, publish, touch secrets/settings, edit `.github/`, 
   the drift issues still work.
 - The Claude GitHub app is installed on the org but not used here (comments come from
   `github-actions[bot]`): with the app's token Claude could write, which this design avoids.
+
+### 1.1i Binder check (`binder-check.yaml`, since 2026-12-04)
+
+Why: the "launch binder" badge of every tutorial installs `binder/environment.yml` of the
+jupyter repo through repo2docker on mybinder.org, an env nothing else tested. On
+2026-12-04 every 2026.2 build failed: the env files name no Python, repo2docker then pins
+`python=3.10`, and every biobb 5.4.x package needs Python >= 3.11 (`pin on python =3.10 ...
+not installable`, Dockerfile step 16/19). Fixed by a `python=` line in each binder env
+(3.13; flexdyn 3.12), and `virtual-screening` lost its `jupyterlab=3.6`, `nodejs=16` and
+`ipywidgets=7` pins (they do not solve with Python 3.13, and the tutorial's `conda_env`
+never had them).
+
+Three layers, from cheapest to most real:
+1. **Daily drift** (§1.1d): `common/drift/list_envs.py` also writes a `binder__<repo>` env per
+   jupyter repo from `binder/environment.yml` (adding repo2docker's `python=3.10` when the
+   file names none) and `solve.py` dry-run solves them with micromamba on linux-64 only
+   (repo2docker's tool). Red in the daily report, labelled "(Binder)".
+2. **Local build** (job `<wf> (Binder)`): `common/binder/run_binder_test.sh <wf>` clones the
+   jupyter repo (main, or `ref`), runs `jupyter-repo2docker --no-run`, then executes the
+   notebook (short-run settings, `EXPECTED_OUTPUTS`, first failing cell: shared code in
+   `common/notebooks/lib.sh`) in the image as `jovyan` with `--memory 2g` (exit 137 is
+   reported as out of memory). A failed run keeps the executed notebook and the build log
+   (artifact `<wf>-binder`). It also runs on any machine with docker and
+   `pip install jupyter-repo2docker`.
+3. **The service** (job `<repo> (Binder probe)`, one per jupyter repo; weekly, by hand, and
+   from the release): `common/binder/probe_mybinder.py` streams
+   `https://mybinder.org/build/gh/<owner>/<repo>/<main sha>` (needs `Accept: text/event-stream`)
+   and passes on phase `ready`; retried once after 2 minutes. Nothing runs in the server.
+
+Binder builds from GitHub, so layers 2 and 3 test what is on `main` of the jupyter repos,
+not a release branch: the release skill runs the check after the merge (step 5.5). A wf opts
+out with `tests/jupyter/BINDER_SKIP`; known unfixable failures go in
+`common/drift/known_failures.tsv` (workflow `binder-check.yaml`, job glob `md_setup*`).
+The weekly report lists the workflow as "Binder check" (Sunday, after macOS).
 
 ### 1.2 The per-workflow update flow (version bump → tests → image)
 

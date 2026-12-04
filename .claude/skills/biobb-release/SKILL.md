@@ -110,6 +110,10 @@ python3 common/release/bump_versions.py apply $REL/release.json --jupyter --dock
 python3 common/drift/list_envs.py $REL/solve --local-jupyter
 python3 common/drift/solve.py --solver conda --exe "$(command -v conda)" --platform linux-64 \
   --work $REL/solve --out $REL/solve --jobs 3
+# the Binder envs (binder/environment.yml; repo2docker adds python=3.10 when the file names
+# no python, which biobb 5.4 cannot use: all 2026.2 Binder builds failed on 2026-12-04)
+python3 common/drift/solve.py --solver conda --exe "$(command -v conda)" --platform linux-64 \
+  --work $REL/solve --out $REL/solve --jobs 3 --binder-only
 ```
 
 The script rewrites pins written `pkg==X` (and `bioconda::pkg=X`). A pin written with
@@ -230,6 +234,11 @@ Order matters (docs/ci.md §1.2): images and the jupyter e2e read the jupyter re
    `gh run view --log-failed`, compare with docs/testing.md §1.5b, explain the cause in
    plain words, propose a fix, push it to the branch after the user agrees. macOS
    "job not acquired" cancellations are GitHub capacity, not failures: re-run them.
+5. Binder (docs/ci.md §1.1i): mybinder.org builds from GitHub `main` of the jupyter repos,
+   so it can only be tested once they are merged (step 6), not on the branch. Then run
+   `gh workflow run binder-check.yaml -f wf_names=<the batch's wfs>` (local repo2docker build
+   under 2 GB + the real service) and watch it like step 4. Each binder env must keep a
+   `python=3.1x` line (the same Python as the batch's tutorial env solves with; flexdyn 3.12).
 
 ## 6. Merge and publish (GATE 3)
 

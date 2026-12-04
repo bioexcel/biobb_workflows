@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+#
+# Binder check: build a tutorial repo the way mybinder.org does and run its notebook in it.
+#
+# mybinder.org runs repo2docker on the jupyter repo of the tutorial (binder/environment.yml
+# is the env people get from the "launch binder" badge) and starts a JupyterLab in the
+# image with 2 GB of memory. This script does the same on a runner:
+#   1. clone the jupyter repo (a fresh clone of GitHub's main, as Binder builds from GitHub;
+#      --ref for another branch/tag/commit),
+#   2. jupyter-repo2docker --no-run  (the same builder; a failed conda solve fails here,
+#      e.g. on 2026-12-04 repo2docker's default python=3.10 against biobb 5.4: python>=3.11),
+#   3. docker run --memory 2g: execute the notebook in the image as the user jovyan.
+#
+# Settings come from the workflow's jupyter test (tests/jupyter/run_test.sh, one source of
+# truth): the notebook path (NOTEBOOK), the files that must exist at the end
+# (EXPECTED_OUTPUTS) and the short-run edits of the notebook copy (adjust_runtime).
+# The notebook in the jupyter repo is never changed.
+#
+# Differences from mybinder.org (cannot be reproduced here): the service's own build cache,
+# queue and timeouts, its CPU and network limits, no browser (widgets are not displayed).
+# The real service is probed separately by common/binder/probe_mybinder.py.
+#
+# Usage: common/binder/run_binder_test.sh <biobb_wf_folder> [--ref REF] [--keep] [--build-only]
+#   --build-only  stop after the image is built (no notebook run)
+#   env BINDER_MEMORY   memory limit of the run (default 2g, as on mybinder.org)
+#   env NB_REPO_URL     a fork of the jupyter repo
+#   env NB_ARTIFACT_DIR where a failed run leaves the executed notebook and the build log
+# Needs docker and `pip install jupyter-repo2docker`; ~10 GB of free disk.
+set -euo pipefail
+
+WF="${1:?usage: $0 <biobb_wf_folder> [--ref REF] [--keep] [--build-only]}"; shift
+REF=""; KEEP=0; BUILD_ONLY=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --ref) REF="$2"; shift 2 ;;
+    --keep) KEEP=1; shift ;;
+    --build-only) BUILD_ONLY=1; shift ;;
+    *) echo "Unknown option: $1" >&2; exit 2 ;;
+  esac
+done
+MEMORY="${BINDER_MEMORY:-2g}"
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+WF_DIR="$REPO_ROOT/$WF"
+# shellcheck source=../notebooks/lib.sh
+. "$REPO_ROOT/common/notebooks/lib.sh"
+load_jupyter_settings "$WF_DIR"
+[[ -n "${NB_REPO_URL:-}" ]] || { echo "ERROR: no NB_REPO_URL for $WF" >&2; exit 1; }
+
+WORK="$REPO_ROOT/_binder_work/$WF"
+IMAGE="biobb-binder-$(echo "$WF" | tr '[:upper:]_' '[:lower:]-'):check"
+CONTAINER="biobb-binder-${WF}-$$"
+
+cleanup() {
+  local rc=$?
+  if [[ "$rc" -ne 0 && -n "${NB_ARTIFACT_DIR:-}" ]]; then
+    mkdir -p "$NB_ARTIFACT_DIR"
+    [[ -s "$WORK/executed.ipynb" ]] && cp "$WORK/executed.ipynb" "$NB_ARTIFACT_DIR/${WF}_binder_executed.ipynb"
+    [[ -s "$WORK/build.log" ]] && cp "$WORK/build.log" "$NB_ARTIFACT_DIR/${WF}_binder_build.log"
+  fi
+  docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+  docker rmi -f "$IMAGE" >/dev/null 2>&1 || true
+  if [[ "$KEEP" -ne 1 ]]; then rm -rf "$WORK" 2>/dev/null || true; else echo "Kept: $WORK"; fi
+  exit "$rc"
+}
+trap cleanup EXIT
+
+echo ">>> [1/4] clone $NB_REPO_URL ${REF:+(ref $REF)}"
+rm -rf "$WORK"; mkdir -p "$WORK"
+if [[ -n "$REF" ]]; then
+  git clone --quiet "$NB_REPO_URL" "$WORK/repo"
+  git -C "$WORK/repo" checkout --quiet "$REF"
+else
+  git clone --quiet --depth 1 "$NB_REPO_URL" "$WORK/repo"
+fi
+echo "  commit $(git -C "$WORK/repo" rev-parse --short HEAD)"
+[[ -f "$WORK/repo/binder/environment.yml" ]] || { echo "FAIL: the repo has no binder/environment.yml"; exit 1; }
+[[ -f "$WORK/repo/$NOTEBOOK" ]] || { echo "ERROR: notebook not found: $NOTEBOOK" >&2; exit 1; }
+if grep -qE '^ *- *python([=<>! ]|$)' "$WORK/repo/binder/environment.yml"; then
+  echo "  python: $(grep -E '^ *- *python' "$WORK/repo/binder/environment.yml" | head -1 | tr -d ' ')"
+else
+  echo "  python: none named in binder/environment.yml (repo2docker will pin its default)"
+fi
+
+echo ">>> [2/4] repo2docker build (as mybinder.org)"
+jupyter-repo2docker --version
+set +e
+jupyter-repo2docker --no-run --image-name "$IMAGE" "$WORK/repo" 2>&1 | tee "$WORK/build.log"
+BUILD_RC=${PIPESTATUS[0]}
+set -e
+if [[ "$BUILD_RC" -ne 0 ]]; then
+  echo "FAIL: the Binder image does not build (repo2docker exit code $BUILD_RC)"
+  echo "--- the solver's message ---"
+  grep -E "error +libmamba|are incompatible|is not installable|nothing provides|Could not solve|critical" "$WORK/build.log" | head -20 || true
+  exit 1
+fi
+echo "  image built: $(docker image inspect "$IMAGE" --format '{{.Size}}' | awk '{printf "%.1f GB", $1/1e9}')"
+if [[ "$BUILD_ONLY" -eq 1 ]]; then echo "PASS: $WF builds on Binder"; exit 0; fi
+
+echo ">>> [3/4] run the notebook in the image (memory limit $MEMORY, user jovyan)"
+mkdir -p "$WORK/in"
+cp "$WORK/repo/$NOTEBOOK" "$WORK/in/notebook.ipynb"
+adjust_runtime "$WORK/in/notebook.ipynb"
+NB_DIR="$(dirname "$NOTEBOOK")"
+set +e
+docker run --name "$CONTAINER" --memory "$MEMORY" --memory-swap "$MEMORY" \
+  -v "$WORK/in:/in:ro" "$IMAGE" bash -c '
+    set -e
+    cd "/home/jovyan/'"$NB_DIR"'"
+    cp /in/notebook.ipynb ./_binder_check.ipynb
+    jupyter nbconvert --to notebook --execute --allow-errors \
+      --ExecutePreprocessor.timeout=10800 --output _binder_check_executed.ipynb _binder_check.ipynb'
+RC=$?
+set -e
+
+echo ">>> [4/4] check the result"
+if [[ "$RC" -eq 137 ]]; then
+  echo "FAIL: the run was killed (exit code 137): out of memory at the $MEMORY limit of mybinder.org"
+  exit 1
+elif [[ "$RC" -ne 0 ]]; then
+  echo "FAIL: the notebook run did not finish (exit code $RC)"
+  exit 1
+fi
+mkdir -p "$WORK/files"
+docker cp "$CONTAINER:/home/jovyan/$NB_DIR/_binder_check_executed.ipynb" "$WORK/executed.ipynb"
+docker cp "$CONTAINER:/home/jovyan/." "$WORK/files" >/dev/null 2>&1 || true
+FAIL=0
+report_executed "$WORK/executed.ipynb" || FAIL=1
+check_outputs "$WORK/files" || FAIL=1
+if [[ "$FAIL" -eq 0 ]]; then
+  echo "PASS: $WF works on Binder"
+else
+  echo "FAIL: $WF does not work on Binder"
+  exit 1
+fi

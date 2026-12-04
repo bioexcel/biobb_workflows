@@ -12,6 +12,7 @@ Severity rules (documented in docs/ci.md §1.1d):
   RED     an unexpected failure that breaks something we ship:
             - conda (CI, Docker images, most users) on any platform
             - mamba on a jupyter env (the Colab cell installs with mamba)
+            - micromamba on a binder env (mybinder.org: repo2docker, python=3.10 if unpinned)
   YELLOW  everything else worth knowing: key package version changes, the three tools
           disagreeing on linux-64, mamba on a python env, micromamba failures, a Colab
           or GitHub-runner change
@@ -118,6 +119,8 @@ def severity(key):
     if solver == "conda":
         return "red"
     if solver == "mamba" and env.startswith("jupyter__"):
+        return "red"
+    if env.startswith("binder__"):
         return "red"
     return "yellow"
 
@@ -249,7 +252,7 @@ def label(env):
     """python__biobb_wf_pmx_tutorial -> 'pmx_tutorial (python)'; jupyter__biobb_wf_cmip -> 'cmip (tutorial)'."""
     flavour, _, wf = env.partition("__")
     name = wf[len("biobb_wf_"):] if wf.startswith("biobb_wf_") else wf
-    return f"{name} ({'tutorial' if flavour == 'jupyter' else flavour})"
+    return f"{name} ({'tutorial' if flavour == 'jupyter' else 'Binder' if flavour == 'binder' else flavour})"
 
 
 def fmt_key(key):
@@ -262,6 +265,8 @@ def impact(key):
     """What a failing solve breaks, in plain words."""
     env, platform, solver = key
     tut = env.startswith("jupyter__")
+    if env.startswith("binder__"):
+        return "the tutorial's Launch Binder button (mybinder.org build)"
     if solver == "mamba":
         return "the tutorial's Colab cell (it installs with mamba)"
     if platform == "linux-64":
@@ -325,10 +330,14 @@ def changes_table(ch, edited=(), limit=40):
 def group_envs(envs):
     """'tutorials: a, b; python: c, d' from env ids."""
     tut = sorted(label(e).rsplit(" (", 1)[0] for e in envs if e.startswith("jupyter__"))
-    py = sorted(label(e).rsplit(" (", 1)[0] for e in envs if not e.startswith("jupyter__"))
+    bnd = sorted(label(e).rsplit(" (", 1)[0] for e in envs if e.startswith("binder__"))
+    py = sorted(label(e).rsplit(" (", 1)[0] for e in envs
+                if not e.startswith(("jupyter__", "binder__")))
     out = []
     if tut:
         out.append("tutorials: " + ", ".join(tut))
+    if bnd:
+        out.append("Binder: " + ", ".join(bnd))
     if py:
         out.append("python: " + ", ".join(py))
     return "; ".join(out)
