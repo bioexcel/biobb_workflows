@@ -39,8 +39,6 @@ Notes specific to this workflow:
   `biobb_analysis` 5.3.0's gromacs 2026 dep), so the CI python flavour strips
   the MPI lines and runs the sander steps serial (`python-reusable.yaml`);
   `python/workflow.yml` itself stays MPI.
-- The docker image env pins `mkl <2026` (mkl 2026.x dropped
-  `libmkl_core.so.2`, which cpptraj needs — see `python/workflow.env.yml`).
 
 Runtime on a native amd64 machine, with reduced sander steps and
 pre-pulled images: docker ~15–30 min, jupyter similar, cwl/airflow similar

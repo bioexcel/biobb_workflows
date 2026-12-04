@@ -133,6 +133,15 @@ Seen in the solves: ambertools has no osx-64 build for Python 3.13 (3.12 and 3.1
 so an env forced to 3.13 does not install on an Intel Mac. Only Colab (Linux) builds the
 env with 3.13, so this does not matter today.
 
+Follow-up, 2026-12-04: the python envs of amber_abc_setup, amber_md_setup and
+amber_md_setup_lig no longer pin `mkl <2026`. The pin was written for ambertools 26.0
+build 100, which could not load mkl 2026's libraries (cpptraj). Both 26.0 builds depend on
+plain `mkl`; without the pin the solvers take build 101 with mkl 2026.1.0 on Linux, and the
+osx-64 build has no mkl. On the branch the Linux python tests installed mkl 2026.1.0 and
+every cpptraj step passed (rgyr, image, and abc_setup's randomize_ions), as did abc_setup's
+Mac job. Merged with `[skip ci]`: the images build from the tutorial envs, which never had
+the pin, so there was nothing to republish.
+
 ### 1.6 Container flavours (docker / singularity) — pip-installed biobb, no conda
 
 Some workflows ship extra python configs — `workflow.docker.yml` and
