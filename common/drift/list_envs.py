@@ -43,12 +43,19 @@ def parse_env(text, where):
     returned in `ignored`, so the report can flag it.
     """
     channels, deps, ignored, section = [], [], [], None
+    pip_indent, pip_items = None, []  # a `- pip:` block: installed by pip, not solved here
     for raw in text.splitlines():
         if raw.lstrip().startswith("#"):
             continue
         line = raw.split(" #", 1)[0].rstrip()
         if not line.strip():
             continue
+        indent = len(line) - len(line.lstrip())
+        if pip_indent is not None:
+            if indent > pip_indent:
+                pip_items.append(line.strip().lstrip("-").strip())
+                continue
+            pip_indent = None
         if not line.startswith((" ", "\t", "-")):
             section = line.split(":", 1)[0].strip()
             continue
@@ -56,8 +63,11 @@ def parse_env(text, where):
         if not item.startswith("-"):
             continue
         item = item[1:].strip().strip("'\"")
+        if section == "dependencies" and item == "pip:":
+            pip_indent = indent
+            continue
         if item.endswith(":"):
-            sys.exit(f"{where}: nested section '{item}' (pip?) is not supported by the drift check")
+            sys.exit(f"{where}: nested section '{item}' is not supported by the drift check")
         if section == "dependencies" and re.match(r"^[A-Za-z0-9_.\-]+:\s", item):
             ignored.append(line.strip()[1:].strip())
             continue
@@ -67,6 +77,8 @@ def parse_env(text, where):
             channels.append(item)
     if not deps:
         sys.exit(f"{where}: no dependencies found")
+    if pip_items:  # e.g. the autoencoder binder env's mlcolvar (PyPI only)
+        print(f"::notice::{where}: pip installs {', '.join(pip_items)} (not checked by the dry-run solve)")
     return channels, deps, ignored
 
 
