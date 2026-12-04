@@ -19,6 +19,8 @@
 #   VENV_DIR      reuse an existing venv instead of a throwaway one
 #   FULL_STEPS=1  do NOT shorten nsteps (run the full-length MD steps)
 #   KEEP=1        keep the venv / scratch config / working dirs after the run
+#   BIOBB_SINGULARITY_DIR  keep the singularity images biobb pulls in this folder,
+#                 to reuse them in later runs (default: the throwaway scratch dir)
 #
 set -euo pipefail
 
@@ -106,10 +108,14 @@ fi
 
 cleanup() {
   rc=$?
+  # what biobb pulled: one .sif per unique container_image
+  if [ "$VARIANT" = "singularity" ] && [ -d "${BIOBB_SINGULARITY_DIR:-}" ]; then
+    echo "==> singularity images in $BIOBB_SINGULARITY_DIR:"
+    ls -1sh "$BIOBB_SINGULARITY_DIR" | sed 's/^/    /'
+  fi
   # best-effort removal of the workflow work dir (a failed step skips --remove)
   if [ -z "${KEEP:-}" ] && [ -n "${WORKDIR:-}" ]; then
     rm -rf "$SCRIPT_DIR/$WORKDIR"
-    rm -f "$SCRIPT_DIR"/*.sif
   fi
   if [ "$VENV_OWNED" = "1" ] && [ -z "${KEEP:-}" ]; then
     rm -rf "$VENV"
@@ -135,9 +141,6 @@ echo "==> pip installing:"; sed 's/^/    /' "$REQS"
 "$VENV/bin/python" -c "import importlib; [importlib.import_module(l.split('==')[0].strip()) for l in open('$REQS') if l.startswith('biobb_')]; print('==> biobb import OK')"
 
 # --- container runtime --------------------------------------------------------
-export SINGULARITY_CACHE="${SINGULARITY_CACHE:-$SCRATCH/singularity_cache}"
-mkdir -p "$SINGULARITY_CACHE"
-
 if [ "$VARIANT" = "docker" ]; then
   command -v docker >/dev/null 2>&1 || { echo "ERROR: 'docker' not on PATH." >&2; exit 1; }
   if ! docker info >/dev/null 2>&1; then
@@ -156,33 +159,14 @@ else
   fi
   command -v singularity >/dev/null 2>&1 || { echo "ERROR: 'singularity' not available." >&2; exit 1; }
   echo "==> singularity: $(singularity --version 2>&1 | head -n1)"
-  # Pre-pull each UNIQUE image to a local .sif (absolute path under $SCRATCH) and
-  # rewrite the scratch config's container_image to that local path. biobb's
-  # create_cmd_line re-issues 'singularity pull' for any container_image that is a
-  # URL (a URL never Path().exists()), naming the target with a ':' taken from the
-  # tag (e.g. biobb_amber:5.3.sif) which the registry rejects -> FileNotFoundError.
-  # Pointing container_image at a pre-fetched local .sif makes Path(...).exists()
-  # True, so biobb skips its own (failing) re-pull and execs the .sif directly.
-  echo "==> pre-pulling unique singularity images to local .sif + rewriting config"
-  "$VENV/bin/python" - "$CONFIG" "$SCRATCH" <<'PY'
-import os, re, subprocess, sys
-config, scratch = sys.argv[1], sys.argv[2]
-text = open(config).read()
-urls = sorted(set(re.findall(r'container_image:\s*(\S+)', text)))
-if not urls:
-    print("==> no container_image found; nothing to pre-pull")
-    raise SystemExit(0)
-for url in urls:
-    name = os.path.basename(url).replace(':', '_').replace('/', '_') + '.sif'
-    sif = os.path.join(scratch, name)
-    if not os.path.exists(sif):
-        print(f"   pull: {url} -> {sif}")
-        subprocess.run(['singularity', 'pull', '--name', name, url],
-                       cwd=scratch, check=True)
-    text = text.replace(f'container_image: {url}', f'container_image: {sif}')
-open(config, 'w').write(text)
-print(f"==> {len(urls)} unique image(s) -> local .sif; config rewritten")
-PY
+  # biobb (biobb_common >= 5.4.0) pulls each image the first time a step uses it,
+  # into $BIOBB_SINGULARITY_DIR (default ~/.biobb/singularity), and reuses it for
+  # the later steps. Keep the images and singularity's own download cache in the
+  # scratch dir (removed at the end), unless the caller set these to folders to reuse.
+  export BIOBB_SINGULARITY_DIR="${BIOBB_SINGULARITY_DIR:-$SCRATCH/sif}"
+  export SINGULARITY_CACHEDIR="${SINGULARITY_CACHEDIR:-$SCRATCH/singularity_cache}"
+  mkdir -p "$SINGULARITY_CACHEDIR"
+  echo "==> singularity images: pulled by biobb into $BIOBB_SINGULARITY_DIR"
 fi
 
 # --- ensure a host /data exists ------------------------------------------------

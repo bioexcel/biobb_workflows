@@ -8,15 +8,13 @@ step carries a ``container_image`` (a depot.galaxyproject.org singularity URL)
 ...) inside a singularity container while the python biobb code runs natively
 (pip-installed).
 
-Note: biobb issues a ``singularity pull`` on every step (the image reference is
-a URL, which never "exists" as a path), naming the pulled file after the URL.
-All 22 ``biobb_gromacs`` steps therefore resolve to the SAME image. They only
-download once because they share a ``SINGULARITY_CACHE`` — the dedicated script
-exports a persistent ``SINGULARITY_CACHE`` and pre-pulls the unique images so
-each package is fetched a single time, not once per step.
+Note: biobb (biobb_common >= 5.4.0) pulls each image the first time a step uses
+it, into ``$BIOBB_SINGULARITY_DIR`` (default ``~/.biobb/singularity``), and
+reuses it for the later steps: the 22 ``biobb_gromacs`` steps share one
+download.
 
 Run it with the dedicated script (pip-installs the biobb packages from
-``workflow.env.yml`` and warms the singularity cache):
+``python/requirements.txt``):
 
     biobb_wf_md_setup/tests/python/run_container_test.sh singularity
 

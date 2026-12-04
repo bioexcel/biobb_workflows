@@ -68,8 +68,8 @@ pytest wrappers are `python/biobb_wf_md_setup_{docker,singularity}.py`; they reu
 standard step functions verbatim and differ only in the `--config`.
 
 Run them with the dedicated script (pip-installs the biobb packages from
-`python/workflow.env.yml`, shortens `nsteps → 10`, and — for singularity — pre-pulls the
-unique images so the ~22 gromacs steps download one image, not 22):
+`python/requirements.txt` and shortens `nsteps → 10`; with singularity, biobb pulls each
+image once and reuses it, so the ~22 gromacs steps download one image, not 22):
 
 ```console
 cd biobb_workflows/biobb_wf_md_setup/tests/python

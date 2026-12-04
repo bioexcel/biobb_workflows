@@ -15,13 +15,12 @@ The workflow is mixed, and that config mirrors the split:
     mdtraj / numpy) and run natively on the host, so they carry NO container
     properties (the venv already has torch / lightning / mlcolvar / mdtraj).
 
-Note: biobb issues a ``singularity pull`` on every container step (an image URL never
-"exists" as a path) with a mangled target name the registry rejects. The dedicated
-script pre-pulls each unique image to a local ``.sif`` and rewrites the scratch
-config's ``container_image`` to that local path, so biobb skips its own failing pull.
+Note: biobb (biobb_common >= 5.4.0) pulls each image the first time a container step
+uses it, into ``$BIOBB_SINGULARITY_DIR`` (default ``~/.biobb/singularity``), and
+reuses it for the later steps.
 
 Run it with the dedicated script (pip-installs the biobb packages from
-``workflow.env.yml`` and warms the singularity cache):
+``python/requirements.txt``):
 
     biobb_wf_autoencoder/tests/python/run_container_test.sh singularity
 

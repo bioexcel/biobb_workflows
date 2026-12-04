@@ -103,24 +103,15 @@ This is not needed with Docker Desktop on macOS or Windows.
 
 ### <a name="container-run-singularity"></a>Run workflow with Singularity
 
+    python workflow.py --config workflow.singularity.yml
+
+The first time, every Singularity image used by the workflow is downloaded to **~/.biobb/singularity**, which can add several GB and some minutes to the first execution. The next executions reuse them. To keep the images in another folder (e.g. on a cluster with a small home quota), set `BIOBB_SINGULARITY_DIR` before running the workflow:
+
+    export BIOBB_SINGULARITY_DIR=/path/to/a/folder
+
+Singularity also keeps a copy of each download in its own cache (**~/.singularity/cache**, or **~/.apptainer/cache** with Apptainer); `singularity cache clean` frees that space.
+
 The containers run as your own user, so no extra setting is needed.
-
-**Download the images first.** The current biobb releases cannot download a Singularity image from a URL by themselves (the name given to the downloaded file is wrong; the fix comes with the next biobb release). Until then, download the images once to a local folder and run the workflow with a copy of **workflow.singularity.yml** that points to them:
-
-```shell
-mkdir -p sif
-# download every image used by the workflow (only once)
-for url in $(grep -oE 'https://depot.galaxyproject.org/singularity/[^ ]+' workflow.singularity.yml | sort -u); do
-    singularity pull --dir sif --name "$(basename "$url" | tr ':' '_').sif" "$url"
-done
-# copy of the configuration pointing to the local images
-sed -E "s|container_image: https://depot.galaxyproject.org/singularity/([^: ]+):([^ ]+)|container_image: $PWD/sif/\1_\2.sif|" \
-    workflow.singularity.yml > workflow.singularity.local.yml
-```
-
-Then run the workflow:
-
-    python workflow.py --config workflow.singularity.local.yml
 
 <!-- container-notes -->
 

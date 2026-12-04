@@ -10,12 +10,12 @@ python biobb code runs natively (pip-installed).
 
 Note: this workflow does a lot of host-side post-processing between containerized
 steps (extracting the canal/timeseries zips, ``Path.glob`` over the extracted series
-CSVs, re-compressing outputs). All 22 steps map to the same biobb_dna image, so they
-only download once because they share a ``SINGULARITY_CACHE`` — the dedicated script
-exports a persistent ``SINGULARITY_CACHE`` and pre-pulls the unique images.
+CSVs, re-compressing outputs). All 22 steps map to the same biobb_dna image, which
+biobb (biobb_common >= 5.4.0) pulls once into ``$BIOBB_SINGULARITY_DIR`` (default
+``~/.biobb/singularity``) and reuses for the later steps.
 
 Run it with the dedicated script (pip-installs the biobb packages from
-``workflow.env.yml`` and warms the singularity cache):
+``python/requirements.txt``):
 
     biobb_wf_dna_helparms/tests/python/run_container_test.sh singularity
 
