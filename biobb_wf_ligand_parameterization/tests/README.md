@@ -54,8 +54,8 @@ docker / singularity container. The step-by-step pytest wrappers are
 standard step functions verbatim and differ only in the `--config`.
 
 Run them with the dedicated script (pip-installs the biobb packages from
-`python/workflow.env.yml`, and — for singularity — pre-pulls the unique image so the 2
-steps download it once, not per step):
+`python/requirements.txt`; with singularity, biobb pulls the image once and reuses it,
+so the 2 steps download it once, not per step):
 
 ```console
 cd biobb_workflows/biobb_wf_ligand_parameterization/tests/python

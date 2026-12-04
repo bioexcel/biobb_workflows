@@ -19,15 +19,15 @@ packages, each pointed at the Galaxy singularity depot:
     committed config, but ``run_container_test.sh`` strips those from the scratch
     config before running (the test venv resolves ``ambertools`` to a nompi
     build), so they run serially in the container.
-  * The runner pre-pulls each unique depot image to a local ``.sif`` and rewrites
-    the scratch config to that path, so biobb execs the ``.sif`` directly (it
-    cannot re-pull a URL itself).
+  * biobb (biobb_common >= 5.4.0) pulls each depot image the first time a step
+    uses it, into ``$BIOBB_SINGULARITY_DIR`` (default ``~/.biobb/singularity``),
+    and reuses it for the later steps.
 
 Note: unlike the docker flavour, ``container_user_id`` is not set (biobb ignores
 it for singularity, which already runs as the host user by default).
 
 Run it with the dedicated script (pip-installs the biobb packages from
-``workflow.env.yml``, pre-pulls the images, and starts the test):
+``python/requirements.txt`` and starts the test):
 
     biobb_wf_amber_md_setup/tests/python/run_container_test.sh singularity
 """

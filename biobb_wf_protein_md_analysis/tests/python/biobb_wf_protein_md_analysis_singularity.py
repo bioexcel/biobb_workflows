@@ -8,14 +8,12 @@ carries a ``container_image`` (a depot.galaxyproject.org singularity URL) +
 cluster) inside a singularity container while the python biobb code runs natively
 (pip-installed).
 
-Note: biobb issues a ``singularity pull`` on every step (the image reference is a
-URL, which never "exists" as a path). All 7 steps map to the same biobb_analysis
-image, so they only download once because they share a ``SINGULARITY_CACHE`` — the
-dedicated script exports a persistent ``SINGULARITY_CACHE`` and pre-pulls the
-unique images.
+Note: all 7 steps map to the same biobb_analysis image, which biobb
+(biobb_common >= 5.4.0) pulls once into ``$BIOBB_SINGULARITY_DIR`` (default
+``~/.biobb/singularity``) and reuses for the later steps.
 
 Run it with the dedicated script (pip-installs the biobb packages from
-``workflow.env.yml`` and warms the singularity cache):
+``python/requirements.txt``):
 
     biobb_wf_protein_md_analysis/tests/python/run_container_test.sh singularity
 

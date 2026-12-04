@@ -180,8 +180,8 @@ and `biobb_wf_structure_checking` have these.
 - `run_container_test.sh <flavour> [wf_name]` — the local + CI entry point. It:
   1. creates a venv and `pip install`s `python/requirements.txt` — the committed pip
       list users install for the container mode (`biobb_*` pins = `workflow.env.yml`,
-      plus python-level extras such as `matplotlib`, flexserv `numpy`, pmx
-      `scipy==1.13`/`numpy<2`) — + pytest, imagehash;
+      plus python-level extras such as `matplotlib` and flexserv `numpy`) — + pytest,
+      imagehash;
    2. copies `workflow.<flavour>.yml` to a scratch file and seds `nsteps → 10`
       where present (MD workflows; a no-op otherwise; `FULL_STEPS=1` skips it);
     3. **docker**: checks the daemon, and injects `container_user_id: <uid>:<gid>` into
@@ -190,20 +190,21 @@ and `biobb_wf_structure_checking` have these.
        the output files it writes into the sandbox, and biobb's host-side post-processing
        (e.g. acpype's gro/itp/top via fileinput) hits a `PermissionError`. Images are
         pulled lazily per step and cached by docker. **singularity**: installs it if
-        missing (exporting a `SINGULARITY_CACHE` for download dedup), then for each
-        **unique** image pulls it to a local `.sif` under the scratch dir and rewrites the
-        scratch config's `container_image` from the registry URL to that **absolute local
-        path**. This is required because biobb's `create_cmd_line` re-issues its own
-        `singularity pull` for any `container_image` that is a URL (a URL never
-        `Path().exists()`), naming the target with a `:` taken from the tag (e.g.
-        `biobb_dna:5.3.sif`) which the registry rejects → `FileNotFoundError`; pointing
-        `container_image` at a pre-fetched local `.sif` makes `Path(...).exists()` True, so
-        biobb skips that failing re-pull and execs the `.sif` directly. It already runs as
-        the host user, so no `container_user_id` is needed there;
+        missing and points `BIOBB_SINGULARITY_DIR` and singularity's own
+        `SINGULARITY_CACHEDIR` at the scratch dir (unless they are set). biobb
+        (biobb_common ≥ 5.4.0) pulls each image the first time a step uses it, to
+        `$BIOBB_SINGULARITY_DIR/<name>_<tag>.sif` (default `~/.biobb/singularity`), and
+        reuses it for every later step and run. Before 5.4.0 biobb named the pulled file
+        with `Path(url).with_suffix(".sif")` (e.g. `biobb_dna:5.3.sif`: `:` kept, part of
+        the version dropped) and the pull failed with `FileNotFoundError`, so the script
+        pulled every unique image itself and pointed `container_image` at the local
+        `.sif` (removed 2026-12-04, as was the README's "Download the images first"
+        step). It already runs as the host user, so no `container_user_id` is needed
+        there;
    4. puts `$VENV/bin` on `PATH`, then runs `pytest biobb_wf_<name>_<flavour>.py
       --config <scratch> --remove` from `tests/python/` (CWD — `file:` inputs + the work
-      dir + `*.sif` land here), then removes the venv / scratch / work dir / `*.sif`
-      (`KEEP=1` to keep them).
+      dir land here), then removes the venv, the work dir (`KEEP=1` keeps both) and the
+      scratch dir with the pulled images.
 
 `matplotlib` is in `requirements.txt` because the biobb plotting tools (e.g. `biobb_dna`'s
 `dna_averages`/correlation steps) render their `.jpg` plots from the **native** python:

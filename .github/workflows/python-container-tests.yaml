@@ -115,8 +115,8 @@ jobs:
           python-version: ${{ steps.py.outputs.version }}
 
       # Same as docker, but workflow.singularity.yml + a depot.galaxyproject.org
-      # image. The script warms SINGULARITY_CACHE with the unique images first so a
-      # package with many steps downloads one image, not one per step.
+      # image. biobb pulls each image once (into the script's BIOBB_SINGULARITY_DIR)
+      # and reuses it, so a package with many steps downloads one image, not one per step.
       #
       # NOTE: biobb runs 'singularity exec' as the non-root CI user, so the runner must
       # allow unprivileged user namespaces (GH ubuntu-latest does by default).
