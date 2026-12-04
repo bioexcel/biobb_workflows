@@ -124,7 +124,10 @@ docker run --name "$CONTAINER" --memory "$MEMORY" --memory-swap "$MEMORY" \
     cd "/home/jovyan/'"$NB_DIR"'"
     cp /in/notebook.ipynb ./_binder_check.ipynb
     jupyter nbconvert --to notebook --execute --allow-errors \
-      --ExecutePreprocessor.timeout=10800 --output _binder_check_executed.ipynb _binder_check.ipynb'
+      --ExecutePreprocessor.timeout=10800 --output _binder_check_executed.ipynb _binder_check.ipynb
+    # how close to the limit it came (cgroup v2): decides BINDER_BUILD_ONLY on numbers
+    p=$(cat /sys/fs/cgroup/memory.peak 2>/dev/null || true)
+    [ -n "$p" ] && echo "  peak memory of the run: $((p / 1048576)) MiB of '"$MEMORY"'" || true'
 RC=$?
 set -e
 

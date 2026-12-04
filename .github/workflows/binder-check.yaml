@@ -80,7 +80,7 @@ jobs:
           PROBE: ${{ (github.event_name == 'push' || format('{0}', inputs.probe) == 'false') && 'false' || 'true' }}
         run: |
           python3 - <<'PY'
-          import json, os, re, sys
+          import json, os, re, subprocess, sys
           event, wanted = os.environ["EVENT"], os.environ.get("WANTED", "")
           if event == "push":
               wanted = os.environ["CANARY"]
@@ -100,9 +100,15 @@ jobs:
               bo = f"{w}/tests/jupyter/BINDER_BUILD_ONLY"
               if os.path.exists(bo):
                   print(f"::notice::{w}: Binder build only (notebook not run): {open(bo).readline().strip()}")
-              m = re.search(r'^NB_REPO_URL="?([^"\n]+)', open(f"{w}/tests/jupyter/run_test.sh").read(), re.M)
-              if m and "github.com/" in m.group(1):  # the three amber wfs share one repo
-                  repos[m.group(1).split("github.com/", 1)[1].removesuffix(".git").strip("/")] = 1
+              # NB_REPO_URL is built from shell variables ($ENV_NAME/$WF_NAME): resolve it the
+              # way the test scripts do (common/notebooks/lib.sh)
+              url = subprocess.run(["bash", "-c", '. common/notebooks/lib.sh && unset NB_REPO_URL '
+                                    '&& load_jupyter_settings "$1" && echo "$NB_REPO_URL"', "_", w],
+                                   capture_output=True, text=True).stdout.strip()
+              if "github.com/" in url:  # the three amber wfs share one repo
+                  repos[url.split("github.com/", 1)[1].removesuffix(".git").strip("/")] = 1
+              else:
+                  print(f"::warning::{w}: no GitHub jupyter repo found ({url!r}), not probed")
           probe = sorted(repos) if os.environ["PROBE"] == "true" else []
           print("selected:", ", ".join(out) or "(none)")
           print("probe:", ", ".join(probe) or "(none)")
