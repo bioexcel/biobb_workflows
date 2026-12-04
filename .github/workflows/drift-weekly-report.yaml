@@ -48,6 +48,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      checks: read   # the Galaxy jobs' "Not checked" warnings (weekly_report.py)
       issues: write
     env:
       GH_TOKEN: ${{ github.token }}

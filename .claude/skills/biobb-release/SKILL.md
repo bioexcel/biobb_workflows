@@ -126,6 +126,9 @@ only expected when the wf has `tests/python/MACOS_SKIP` (arm64 falls back to osx
 1. Galaxy: `python3 common/galaxy/galaxy_wf.py update` then `check`. "server behind"
    means the BioBB Galaxy server lacks the newer tool: list those for the user (the
    server admins at INB must update it); never downgrade the `.ga`. Missing tools: same.
+   The server is often down: then `update` stops (exit 1) and `check` warns "Not checked"
+   and passes, as do the CI Galaxy tests. Do not wait for it: the batch goes on without
+   Galaxy, and its `docs/testing.md` row says Galaxy was not checked (§2.3).
 2. Consistency: `python3 common/python/check_versions.py --strict-flavours` must pass
    (python-lint runs it in strict mode since 2026.2).
 3. Release-only reminders (check the user's memory notes too):
