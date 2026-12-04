@@ -21,7 +21,12 @@
 # The real service is probed separately by common/binder/probe_mybinder.py.
 #
 # Usage: common/binder/run_binder_test.sh <biobb_wf_folder> [--ref REF] [--keep] [--build-only]
+#          [--run-anyway]
 #   --build-only  stop after the image is built (no notebook run)
+#   --run-anyway  run the notebook even if the wf has tests/jupyter/BINDER_BUILD_ONLY
+# A wf whose notebook cannot finish on Binder (e.g. MD steps need more than 2 GB: out of
+# our hands) has tests/jupyter/BINDER_BUILD_ONLY (first line = reason): its image is still
+# built, so a broken env is still caught, but the notebook is not run.
 #   env BINDER_MEMORY   memory limit of the run (default 2g, as on mybinder.org)
 #   env NB_REPO_URL     a fork of the jupyter repo
 #   env NB_ARTIFACT_DIR where a failed run leaves the executed notebook and the build log
@@ -29,12 +34,13 @@
 set -euo pipefail
 
 WF="${1:?usage: $0 <biobb_wf_folder> [--ref REF] [--keep] [--build-only]}"; shift
-REF=""; KEEP=0; BUILD_ONLY=0
+REF=""; KEEP=0; BUILD_ONLY=0; RUN_ANYWAY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --ref) REF="$2"; shift 2 ;;
     --keep) KEEP=1; shift ;;
     --build-only) BUILD_ONLY=1; shift ;;
+    --run-anyway) RUN_ANYWAY=1; shift ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -42,6 +48,7 @@ MEMORY="${BINDER_MEMORY:-2g}"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 WF_DIR="$REPO_ROOT/$WF"
+BUILD_ONLY_FILE="$WF_DIR/tests/jupyter/BINDER_BUILD_ONLY"
 # shellcheck source=../notebooks/lib.sh
 . "$REPO_ROOT/common/notebooks/lib.sh"
 load_jupyter_settings "$WF_DIR"
@@ -85,7 +92,10 @@ fi
 echo ">>> [2/4] repo2docker build (as mybinder.org)"
 jupyter-repo2docker --version
 set +e
-jupyter-repo2docker --no-run --image-name "$IMAGE" "$WORK/repo" 2>&1 | tee "$WORK/build.log"
+# mybinder.org's user; without these repo2docker builds for the caller (on CI: runner,
+# uid 1001, repo in /home/runner), which is not the image users get (first run, 2026-12-04)
+jupyter-repo2docker --no-run --user-name jovyan --user-id 1000 --image-name "$IMAGE" \
+  "$WORK/repo" 2>&1 | tee "$WORK/build.log"
 BUILD_RC=${PIPESTATUS[0]}
 set -e
 if [[ "$BUILD_RC" -ne 0 ]]; then
@@ -96,6 +106,11 @@ if [[ "$BUILD_RC" -ne 0 ]]; then
 fi
 echo "  image built: $(docker image inspect "$IMAGE" --format '{{.Size}}' | awk '{printf "%.1f GB", $1/1e9}')"
 if [[ "$BUILD_ONLY" -eq 1 ]]; then echo "PASS: $WF builds on Binder"; exit 0; fi
+if [[ -f "$BUILD_ONLY_FILE" && "$RUN_ANYWAY" -eq 0 ]]; then
+  echo "::notice::$WF: Binder build only, the notebook is not run: $(head -1 "$BUILD_ONLY_FILE")"
+  echo "PASS: $WF builds on Binder (notebook not run: tests/jupyter/BINDER_BUILD_ONLY)"
+  exit 0
+fi
 
 echo ">>> [3/4] run the notebook in the image (memory limit $MEMORY, user jovyan)"
 mkdir -p "$WORK/in"

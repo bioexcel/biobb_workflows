@@ -12,7 +12,10 @@ name: Binder check
 #   - from the release (workflow_call) after the jupyter repos are pushed: Binder builds
 #     from GitHub, so it can only test what is already there;
 #   - on a push touching the check itself: two workflows only (canary), no probe.
-# A wf opts out with tests/jupyter/BINDER_SKIP (first line = reason).
+# A wf opts out with tests/jupyter/BINDER_SKIP (first line = reason). A wf whose notebook
+# cannot finish on Binder (MD steps over the 2 GB limit: not ours to fix) has
+# tests/jupyter/BINDER_BUILD_ONLY instead: its image is built (the env is still tested),
+# its notebook is not run.
 # The daily drift check also dry-run solves every binder/environment.yml (binder__<repo>
 # envs in common/drift/list_envs.py), which catches an env that cannot be solved.
 # No workflow-level `concurrency:` (AGENTS.md): it is per workflow folder, at job level.
@@ -34,6 +37,10 @@ on:
         description: 'Also ask mybinder.org to build and start the repos'
         type: boolean
         default: true
+      run_anyway:
+        description: 'Run the notebook even for wfs with tests/jupyter/BINDER_BUILD_ONLY (does it fit in 2 GB now?)'
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       wf_names:
@@ -90,6 +97,9 @@ jobs:
                   print(f"::warning::{w} opted out of the Binder check: {open(skip).readline().strip()}")
                   continue
               out.append(w)
+              bo = f"{w}/tests/jupyter/BINDER_BUILD_ONLY"
+              if os.path.exists(bo):
+                  print(f"::notice::{w}: Binder build only (notebook not run): {open(bo).readline().strip()}")
               m = re.search(r'^NB_REPO_URL="?([^"\n]+)', open(f"{w}/tests/jupyter/run_test.sh").read(), re.M)
               if m and "github.com/" in m.group(1):  # the three amber wfs share one repo
                   repos[m.group(1).split("github.com/", 1)[1].removesuffix(".git").strip("/")] = 1
@@ -135,7 +145,8 @@ jobs:
         env:
           NB_ARTIFACT_DIR: ${{ runner.temp }}/executed
           REF: ${{ inputs.ref }}
-        run: bash common/binder/run_binder_test.sh "${{ matrix.wf }}" ${REF:+--ref "$REF"}
+          RUN_ANYWAY: ${{ inputs.run_anyway && '--run-anyway' || '' }}
+        run: bash common/binder/run_binder_test.sh "${{ matrix.wf }}" ${REF:+--ref "$REF"} $RUN_ANYWAY
       - name: Keep the executed notebook and the build log (failed runs)
         if: failure()
         uses: actions/upload-artifact@v4

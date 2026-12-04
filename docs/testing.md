@@ -720,6 +720,15 @@ Design and files: docs/ci.md §1.1i. Record:
 - **Checks**: the probe passes on the fixed md_setup (748f568c) and fails, with the
   solver's messages, on the broken commit 7e6d683. The repo2docker script could not be run
   where this was written (no Docker daemon): the first CI run is its first test.
+- **First CI run** (canary on the PR push, run 47349390037): the Binder images of md_setup
+  and amber_md_setup built (1.3 and 1.4 GB, Python 3.13), but both jobs failed at
+  `cd /home/jovyan/...: No such file or directory`. Run by hand, repo2docker builds for
+  the calling user (`runner`, uid 1001, repo in `/home/runner`); mybinder.org passes
+  `jovyan`/1000. Fix: `--user-name jovyan --user-id 1000` in `run_binder_test.sh`.
+- **Memory**: some notebooks never finish on mybinder.org (MD steps over 2 GB). They get
+  `tests/jupyter/BINDER_BUILD_ONLY` (env still tested, notebook not run) once a run shows
+  which ones: the check runs the short-run copy (`adjust_runtime`), so a notebook that a
+  user cannot finish may still pass here.
 - **Not covered**: mybinder.org's own build cache, queue, CPU/network limits and timeouts.
 
 ## 3. Phase 2 plan: scale to all workflows + wire into CI
