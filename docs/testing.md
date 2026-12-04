@@ -715,8 +715,9 @@ Design and files: docs/ci.md §1.1i. Record:
 - **Fix** (tutorial repos, 2026-12-04): `python=3.13` in 15 binder envs, `python=3.12` in
   flexdyn (biobb_flexserv 5.4.0 limits it; 3.13 does not solve); virtual-screening without
   `jupyterlab=3.6`/`nodejs=16`/`ipywidgets=7`. All 16 solve on linux-64 (conda, dry run).
-  cp2k's tutorial repo (internal IRB git host, not a submodule here) got the same commit
-  locally; its push needs a machine that reaches that host.
+  Then (after the full run below): `ambertools<26` for dna_helparms and pmx_tutorial,
+  `mlcolvar` by `binder/postBuild` (`pip --no-deps`) for autoencoder, `modeller` by
+  `binder/postBuild` for structure_checking, `BINDER_BUILD_ONLY` for dna_helparms.
 - **Checks**: the probe passes on the fixed md_setup (748f568c) and fails, with the
   solver's messages, on the broken commit 7e6d683. The repo2docker script could not be run
   where this was written (no Docker daemon): the first CI run is its first test.
