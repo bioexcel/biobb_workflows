@@ -3,4 +3,3 @@ biobb_structure_checking==3.16.5
 biobb_chemistry==5.4.1
 biobb_amber==5.4.0
 biobb_analysis==5.4.0
-mkl <2026

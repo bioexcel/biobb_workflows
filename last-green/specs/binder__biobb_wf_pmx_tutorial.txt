@@ -1,0 +1,6 @@
+python=3.13
+biobb_pmx==5.4.0
+biobb_gromacs==5.4.0
+biobb_analysis==5.4.0
+plotly
+ambertools<26

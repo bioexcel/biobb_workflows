@@ -1,3 +1,2 @@
 biobb_amber==5.4.0
 biobb_analysis==5.4.0
-mkl <2026

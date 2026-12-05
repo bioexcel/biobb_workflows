@@ -1,6 +1,5 @@
 biobb_pmx==5.4.0
 biobb_gromacs==5.4.0
 biobb_analysis==5.4.0
-python<3.14
 jupyter
 plotly

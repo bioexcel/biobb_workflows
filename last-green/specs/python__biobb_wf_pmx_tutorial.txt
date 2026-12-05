@@ -1,5 +1,3 @@
 biobb_pmx==5.4.0
 biobb_gromacs==5.4.0
 biobb_analysis==5.4.0
-scipy==1.13
-numpy<2

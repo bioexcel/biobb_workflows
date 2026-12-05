@@ -1,0 +1,4 @@
+python=3.13
+biobb_dna==5.4.0
+matplotlib
+ambertools<26

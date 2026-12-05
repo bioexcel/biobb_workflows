@@ -1,0 +1,11 @@
+python=3.12
+biobb_flexdyn==5.4.0
+biobb_flexserv==5.4.0
+biobb_io==5.4.0
+biobb_structure_utils==5.4.0
+biobb_gromacs==5.4.0
+biobb_analysis==5.4.0
+plotly
+molviewspec>=1.8
+ambertools<26
+pandas

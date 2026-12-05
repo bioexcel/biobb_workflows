@@ -62,7 +62,7 @@ gromacs 2026.3 nompi_h77463b1_100 conda-forge
 hdf4 4.2.15 hbb1a10c_9 conda-forge
 hdf5 2.2.0 nompi_h6160fcd_100 conda-forge
 icu 78.3 py313hbf1d544_2 conda-forge
-idna 3.20 pyh5ded981_0 conda-forge
+idna 3.21 pyh5ded981_0 conda-forge
 imods 1.0.4 h105b150_4 bioconda
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
 joblib 1.6.0 pyhcf101f3_0 conda-forge
@@ -99,7 +99,7 @@ libiconv 1.18 h4ae439b_3 conda-forge
 libintl 1.0 h98e67c8_1 conda-forge
 libjpeg-turbo 3.2.1 hd115831_0 conda-forge
 liblapack 3.11.0 12_h859234e_openblas conda-forge
-liblzma 5.8.3 hbb4bfdb_1 conda-forge
+liblzma 5.8.5 ha1762fc_0 conda-forge
 libnetcdf 4.10.1 nompi_h3bd0c3d_203 conda-forge
 libnghttp2 1.71.0 h180c657_0 conda-forge
 libopenblas 0.3.34 openmp_h9e49c7b_1 conda-forge
@@ -108,7 +108,7 @@ libpsl 0.23.1 h7ff43d8_1 conda-forge
 libpython 3.12.16 h1b2126f_0_cpython conda-forge
 libraqm 0.11.0 h1888d0e_0 conda-forge
 libsqlite 3.54.1 h59ff3a2_0 conda-forge
-libssh2 1.11.1 hd53bb72_2 conda-forge
+libssh2 1.11.1 h9ff038e_3 conda-forge
 libtiff 4.7.2 h293186d_2 conda-forge
 libwebp-base 1.6.0 hb276fe9_1 conda-forge
 libxcb 1.17.0 h2478c6c_3 conda-forge
