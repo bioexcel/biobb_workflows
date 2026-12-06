@@ -156,7 +156,7 @@ opencl-headers 2025.06.13 hecca717_0 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
-pandas 3.1.2 np2py313h4900a6c_0 conda-forge
+pandas 3.1.2 np2py313h4900a6c_1 conda-forge
 parmed 4.3.1 py313h2702c22_2 conda-forge
 parsnip-cif 1.0.0 pyhd8ed1ab_0 conda-forge
 patsy 1.0.3 pyhcf101f3_0 conda-forge

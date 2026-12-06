@@ -134,7 +134,7 @@ openssl 3.6.5 h332eb6d_0 conda-forge
 optree 0.20.0 py312hababfa3_3 conda-forge
 overrides 7.7.0 pyhd8ed1ab_1 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
-pandas 3.1.2 np2py312h95959d8_0 conda-forge
+pandas 3.1.2 np2py312h95959d8_1 conda-forge
 pandocfilters 1.5.1 pyh5ded981_0 conda-forge
 parso 0.8.7 pyhcf101f3_0 conda-forge
 pathspec 1.1.1 pyhd8ed1ab_0 conda-forge
@@ -200,7 +200,7 @@ toml 0.10.2 pyhcf101f3_3 conda-forge
 tomli 2.5.0 pyh5ded981_0 conda-forge
 tomli-w 1.2.0 pyhd8ed1ab_0 conda-forge
 tornado 6.6.2 py312ha4286a6_0 conda-forge
-tox 4.67.19 pyh5ded981_0 conda-forge
+tox 4.67.20 pyh5ded981_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge

@@ -138,7 +138,7 @@ opencl-headers 2025.06.13 hcc62823_0 conda-forge
 openjpeg 2.5.4 he4eae51_1 conda-forge
 openssl 3.6.5 h332eb6d_0 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
-pandas 3.1.2 np2py314h5b2d728_0 conda-forge
+pandas 3.1.2 np2py314h5b2d728_1 conda-forge
 parmed 4.3.1 py314h8db3ca1_2 conda-forge
 pcre2 10.49 h31793e3_0 conda-forge
 perl 5.44.0 1_hd115831_perl5 conda-forge
