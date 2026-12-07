@@ -13,7 +13,7 @@ aws-c-cal 1.0.0 hcf7459e_2 conda-forge
 aws-c-common 1.0.7 hebe6cf0_1 conda-forge
 aws-c-compression 1.0.0 ha404f16_2 conda-forge
 aws-c-http 1.2.0 hb7dfbc4_0 conda-forge
-aws-c-io 1.1.4 hb517676_1 conda-forge
+aws-c-io 1.1.4 h7c2bdf1_2 conda-forge
 aws-c-s3 1.5.3 hc414f84_0 conda-forge
 aws-c-sdkutils 1.0.1 ha404f16_1 conda-forge
 aws-checksums 1.0.1 ha404f16_2 conda-forge
@@ -90,7 +90,7 @@ liblapack 3.11.0 12_h47877c9_openblas conda-forge
 liblzma 5.8.5 h7cc23a3_0 conda-forge
 libmpdec 4.0.0 hb03c661_2 conda-forge
 libnetcdf 4.10.1 nompi_h2fe5489_203 conda-forge
-libnghttp2 1.71.0 hc5e5977_0 conda-forge
+libnghttp2 1.71.0 hc5e5977_1 conda-forge
 libopenblas 0.3.34 pthreads_hf13c14d_2 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
 libpsl 0.23.1 hd9e3e90_1 conda-forge
@@ -152,7 +152,7 @@ requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py313ha296275_1 conda-forge
-s2n 1.7.14 h9f1c1ea_2 conda-forge
+s2n 1.7.15 hd0c8d78_1 conda-forge
 scipy 1.18.1 py313hb5f73ae_5 conda-forge
 setuptools 84.2.1 pyhe730653_0 conda-forge
 shellingham 1.5.4 pyhd8ed1ab_2 conda-forge

@@ -159,7 +159,7 @@ pydantic-core 2.50.5 py312h18719b2_0 conda-forge
 pygments 2.21.0 pyhcf101f3_0 conda-forge
 pyobjc-core 13.1 py312h4494323_0 conda-forge
 pyobjc-framework-cocoa 13.1 py312h26a99e8_0 conda-forge
-pyproject-api 1.12.6 pyh5ded981_0 conda-forge
+pyproject-api 1.12.7 pyh5ded981_0 conda-forge
 python 3.12.16 h6907cb8_0_cpython conda-forge
 python-abi3 3.12 he1d15d4_3 conda-forge
 python-dateutil 4.0.0 pyh5ded981_0 conda-forge
@@ -200,7 +200,7 @@ toml 0.10.2 pyhcf101f3_3 conda-forge
 tomli 2.5.0 pyh5ded981_0 conda-forge
 tomli-w 1.2.0 pyhd8ed1ab_0 conda-forge
 tornado 6.6.2 py312ha4286a6_0 conda-forge
-tox 4.67.20 pyh5ded981_0 conda-forge
+tox 4.67.21 pyh5ded981_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
