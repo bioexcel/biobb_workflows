@@ -135,7 +135,7 @@ libopenblas 0.3.34 openmp_h5c7ac21_1 conda-forge
 libpng 1.6.59 h4382c61_0 conda-forge
 libpython 3.12.16 h1b2126f_0_cpython conda-forge
 libsodium 1.0.22 had63097_3 conda-forge
-libsqlite 3.54.1 ha5db789_101 conda-forge
+libsqlite 3.55.0 h1c5d342_100 conda-forge
 libssh2 1.11.1 h9ff038e_3 conda-forge
 libtiff 4.7.2 h293186d_2 conda-forge
 libwebp-base 1.6.0 hb276fe9_1 conda-forge
@@ -173,7 +173,7 @@ notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge
 numba 0.68.1 py312h9a5cd42_1 conda-forge
 numpy 2.5.5 py312h722b997_1 conda-forge
 ocl_icd_wrapper_apple 1.0.0 hbcb3906_0 conda-forge
-opencl-headers 2025.06.13 hcc62823_0 conda-forge
+opencl-headers 2025.06.13 h47175e9_1 conda-forge
 openjpeg 2.5.4 he4eae51_1 conda-forge
 openssl 3.6.5 h332eb6d_0 conda-forge
 overrides 7.7.0 pyhd8ed1ab_1 conda-forge

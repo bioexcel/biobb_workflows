@@ -103,7 +103,7 @@ libpng 1.6.59 h922cc85_0 conda-forge
 libpsl 0.23.1 h7fe8442_2 conda-forge
 libpython 3.13.18 hd51c5da_101_cp313 conda-forge
 libraqm 0.11.0 hdfa835b_1 conda-forge
-libsqlite 3.54.1 hf739112_1 conda-forge
+libsqlite 3.55.0 hf739112_0 conda-forge
 libssh2 1.11.1 h1814cea_3 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
 libtiff 4.7.2 h6d37cbf_2 conda-forge
@@ -183,7 +183,7 @@ typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
 urllib3 2.8.0 pyh5ded981_1 conda-forge
-xmltodict 1.0.6 pyh5ded981_0 conda-forge
+xmltodict 1.1.0 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 h280c20c_0 conda-forge
 xorg-libsm 1.2.6 h0d788c3_1 conda-forge
 xorg-libx11 1.8.14 hb83e432_0 conda-forge

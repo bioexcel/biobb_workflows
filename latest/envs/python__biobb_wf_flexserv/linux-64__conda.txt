@@ -89,7 +89,7 @@ libnghttp2 1.71.0 hc5e5977_1 conda-forge
 libopenblas 0.3.34 pthreads_hf13c14d_2 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
 libpython 3.13.18 hd51c5da_101_cp313 conda-forge
-libsqlite 3.54.1 h0737f62_101 conda-forge
+libsqlite 3.55.0 h0737f62_100 conda-forge
 libssh2 1.11.1 h1814cea_3 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
 libstdcxx-ng 16.2.0 hdf11a46_7 conda-forge
@@ -123,7 +123,7 @@ nlopt 2.11.0 np2py313h59406f5_3 conda-forge
 numba 0.68.1 py313h901f96d_1 conda-forge
 numpy 2.5.5 py313hb5f73ae_1 conda-forge
 ocl-icd 2.3.4 hb03c661_1 conda-forge
-opencl-headers 2025.06.13 hecca717_0 conda-forge
+opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge

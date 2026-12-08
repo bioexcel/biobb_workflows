@@ -193,7 +193,7 @@ notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge
 numba 0.68.1 py314hf3b331d_1 conda-forge
 numpy 2.5.5 py314hd3a7d6b_1 conda-forge
 ocl-icd 2.3.4 hb03c661_1 conda-forge
-opencl-headers 2025.06.13 hecca717_0 conda-forge
+opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 overrides 7.7.0 pyhd8ed1ab_1 conda-forge

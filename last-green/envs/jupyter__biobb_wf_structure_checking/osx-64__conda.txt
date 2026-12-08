@@ -151,7 +151,7 @@ libpsl 0.23.1 h99f47fa_2 conda-forge
 libpython 3.12.16 h1b2126f_0_cpython conda-forge
 libraqm 0.11.0 h1f9fd17_1 conda-forge
 libsodium 1.0.22 had63097_3 conda-forge
-libsqlite 3.54.1 h84a4c17_1 conda-forge
+libsqlite 3.55.0 h62d0e21_0 conda-forge
 libssh2 1.11.1 h9ff038e_3 conda-forge
 libtiff 4.7.2 h7b9c49f_4 conda-forge
 libwebp-base 1.6.0 hb276fe9_1 conda-forge
@@ -273,7 +273,7 @@ webencodings 0.6.1 pyh5ded981_0 conda-forge
 websocket-client 1.9.2 pyh5ded981_1 conda-forge
 wheel 0.48.0 pyhd8ed1ab_0 conda-forge
 widgetsnbextension 4.0.16 pyhd8ed1ab_0 conda-forge
-xmltodict 1.0.6 pyh5ded981_0 conda-forge
+xmltodict 1.1.0 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 ha3d0635_0 conda-forge
 xorg-libsm 1.2.6 ha3d0635_1 conda-forge
 xorg-libx11 1.8.14 h2478c6c_0 conda-forge

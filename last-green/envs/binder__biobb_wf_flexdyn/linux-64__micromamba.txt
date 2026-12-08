@@ -134,7 +134,7 @@ nlopt 2.11.0 np2py312h1193b9d_3 conda-forge
 nolb 1.9 h9ee0642_0 bioconda
 numpy 2.2.6 py312h72c5963_0 conda-forge
 ocl-icd 2.3.4 hb03c661_1 conda-forge
-opencl-headers 2025.06.13 hecca717_0 conda-forge
+opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge

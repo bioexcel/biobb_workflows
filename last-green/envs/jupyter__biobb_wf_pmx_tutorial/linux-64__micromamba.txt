@@ -155,14 +155,14 @@ libnghttp2 1.71.0 hc5e5977_1 conda-forge
 libntlm 1.8 hebe6cf0_3 conda-forge
 libopenblas 0.3.34 pthreads_hf13c14d_2 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
-libpq 18.7 h76eed5e_3 conda-forge
+libpq 18.7 h76eed5e_4 conda-forge
 libpsl 0.23.1 h7fe8442_2 conda-forge
 libpython 3.14.10 hd51c5da_101_cp314 conda-forge
 libraqm 0.11.0 hdfa835b_1 conda-forge
 librdkit 2026.09.3 h61648e3_0 conda-forge
 libsanitizer 15.3.0 h54950a5_7 conda-forge
 libsodium 1.0.22 hebe6cf0_3 conda-forge
-libsqlite 3.54.1 hf739112_1 conda-forge
+libsqlite 3.55.0 hf739112_0 conda-forge
 libssh2 1.11.1 h1814cea_3 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
 libstdcxx-devel_linux-64 15.3.0 hb2c5482_107 conda-forge
@@ -203,7 +203,7 @@ notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge
 numba 0.68.1 py314hf3b331d_1 conda-forge
 numpy 2.3.5 py314h2b28147_1 conda-forge
 ocl-icd 2.3.4 hb03c661_1 conda-forge
-opencl-headers 2025.06.13 hecca717_0 conda-forge
+opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openldap 2.7.2 hbc21106_1 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge

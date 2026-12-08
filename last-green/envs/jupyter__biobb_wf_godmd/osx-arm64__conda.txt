@@ -190,7 +190,7 @@ notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge
 numba 0.68.1 py314h4d2e3ef_1 conda-forge
 numpy 2.5.5 py314h041c38f_1 conda-forge
 ocl_icd_wrapper_apple 1.0.0 h27ca646_0 conda-forge
-opencl-headers 2025.06.13 hf6b4638_0 conda-forge
+opencl-headers 2025.06.13 h47175e9_1 conda-forge
 openjpeg 2.5.4 h4d1e80c_2 conda-forge
 openssl 3.6.5 h55eecbc_0 conda-forge
 overrides 7.7.0 pyhd8ed1ab_1 conda-forge

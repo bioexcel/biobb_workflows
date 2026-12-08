@@ -96,7 +96,7 @@ libpng 1.6.59 hf5e6511_0 conda-forge
 libpsl 0.23.1 h08d577c_2 conda-forge
 libpython 3.14.10 h0af5753_101_cp314 conda-forge
 libraqm 0.11.0 h650456f_1 conda-forge
-libsqlite 3.54.1 h9f98c0b_1 conda-forge
+libsqlite 3.55.0 he18a9e5_0 conda-forge
 libssh2 1.11.1 hbf2880b_3 conda-forge
 libtiff 4.7.2 h9c541d4_4 conda-forge
 libwebp-base 1.6.0 h202fb40_1 conda-forge
@@ -124,7 +124,7 @@ nlopt 2.11.0 np2py314h06afe9e_3 conda-forge
 numba 0.68.1 py314h4d2e3ef_1 conda-forge
 numpy 2.5.5 py314h041c38f_1 conda-forge
 ocl_icd_wrapper_apple 1.0.0 h27ca646_0 conda-forge
-opencl-headers 2025.06.13 hf6b4638_0 conda-forge
+opencl-headers 2025.06.13 h47175e9_1 conda-forge
 openjpeg 2.5.4 h4d1e80c_2 conda-forge
 openssl 3.6.5 h55eecbc_0 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge

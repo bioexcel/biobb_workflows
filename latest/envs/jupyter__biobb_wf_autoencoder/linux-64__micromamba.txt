@@ -174,7 +174,7 @@ libpsl 0.23.1 h7fe8442_2 conda-forge
 libpython 3.14.10 hd51c5da_101_cp314 conda-forge
 libraqm 0.11.0 hdfa835b_1 conda-forge
 libsodium 1.0.22 hebe6cf0_3 conda-forge
-libsqlite 3.54.1 hf739112_1 conda-forge
+libsqlite 3.55.0 hf739112_0 conda-forge
 libssh2 1.11.1 h1814cea_3 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
 libtiff 4.7.2 h57b6509_4 conda-forge
@@ -185,7 +185,7 @@ libvulkan-loader 1.4.363.0 h0e34353_0 conda-forge
 libwebp-base 1.6.0 hd42ef1d_1 conda-forge
 libxcb 1.17.0 hb83e432_3 conda-forge
 libxcrypt 4.4.38 h280c20c_0 conda-forge
-libxkbcommon 1.13.2 h59c2f34_2 conda-forge
+libxkbcommon 1.13.3 h59c2f34_0 conda-forge
 libxml2 2.15.4 he62e462_2 conda-forge
 libxml2-16 2.15.4 h8e18bcb_2 conda-forge
 libxslt 1.1.45 h8e12856_1 conda-forge
@@ -226,7 +226,7 @@ numexpr 2.14.2 mkl_py314h85e79cc_1 conda-forge
 numpy 2.5.5 py314hd3a7d6b_1 conda-forge
 ocl-icd 2.3.4 hb03c661_1 conda-forge
 onednn 3.14.2 omp_h64ed1e9_1 conda-forge
-opencl-headers 2025.06.13 hecca717_0 conda-forge
+opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openldap 2.7.2 hbc21106_1 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge

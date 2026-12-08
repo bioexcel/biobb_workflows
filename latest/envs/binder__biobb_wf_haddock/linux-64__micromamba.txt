@@ -57,7 +57,7 @@ liblzma 5.8.5 h7cc23a3_0 conda-forge
 libmpdec 4.0.0 hb03c661_2 conda-forge
 libprotobuf 7.35.1 h8a00109_4 conda-forge
 libpython 3.13.18 hd51c5da_101_cp313 conda-forge
-libsqlite 3.54.1 h0737f62_101 conda-forge
+libsqlite 3.55.0 h0737f62_100 conda-forge
 libstdcxx 16.2.0 h934c35e_7 conda-forge
 libtorch 2.15.0 cpu_mkl_hd931567_102 conda-forge
 libuuid 2.42.4 hcfc3c73_1 conda-forge

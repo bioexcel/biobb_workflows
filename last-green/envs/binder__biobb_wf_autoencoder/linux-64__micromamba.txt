@@ -137,7 +137,7 @@ libvulkan-loader 1.4.363.0 h0e34353_0 conda-forge
 libwebp-base 1.6.0 hd42ef1d_1 conda-forge
 libxcb 1.17.0 hb83e432_3 conda-forge
 libxcrypt 4.4.38 h280c20c_0 conda-forge
-libxkbcommon 1.13.2 h59c2f34_2 conda-forge
+libxkbcommon 1.13.3 h59c2f34_0 conda-forge
 libxml2 2.15.4 h7df9aa5_1 conda-forge
 libxml2-16 2.15.4 hf3af7cc_1 conda-forge
 libxslt 1.1.45 h8e12856_1 conda-forge
@@ -165,7 +165,7 @@ numexpr 2.14.2 mkl_py313h62fef23_1 conda-forge
 numpy 2.5.5 py313hb5f73ae_1 conda-forge
 ocl-icd 2.3.4 hb03c661_1 conda-forge
 onednn 3.14.2 omp_h64ed1e9_1 conda-forge
-opencl-headers 2025.06.13 hecca717_0 conda-forge
+opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openldap 2.7.2 hbc21106_1 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge

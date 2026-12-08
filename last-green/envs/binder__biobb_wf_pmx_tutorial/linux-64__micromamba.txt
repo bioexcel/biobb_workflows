@@ -134,7 +134,7 @@ netcdf-fortran 4.6.4 nompi_h52816da_102 conda-forge
 nlopt 2.11.0 np2py313h59406f5_3 conda-forge
 numpy 2.3.5 py313hf6604e3_1 conda-forge
 ocl-icd 2.3.4 hb03c661_1 conda-forge
-opencl-headers 2025.06.13 hecca717_0 conda-forge
+opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openldap 2.7.2 hbc21106_1 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge

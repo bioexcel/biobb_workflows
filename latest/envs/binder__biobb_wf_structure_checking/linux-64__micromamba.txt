@@ -190,7 +190,7 @@ tzdata 2026e h5d301ff_0 conda-forge
 urllib3 2.8.0 pyh5ded981_1 conda-forge
 wcwidth 0.9.6 py311hd139983_0 conda-forge
 widgetsnbextension 4.0.16 pyhd8ed1ab_0 conda-forge
-xmltodict 1.0.6 pyh5ded981_0 conda-forge
+xmltodict 1.1.0 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 h280c20c_0 conda-forge
 xorg-libsm 1.2.6 h0d788c3_1 conda-forge
 xorg-libx11 1.8.14 hb83e432_0 conda-forge

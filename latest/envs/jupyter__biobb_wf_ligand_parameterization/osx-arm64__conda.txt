@@ -146,7 +146,7 @@ libpsl 0.23.1 h08d577c_2 conda-forge
 libpython 3.14.10 h0af5753_101_cp314 conda-forge
 libraqm 0.11.0 h650456f_1 conda-forge
 libsodium 1.0.22 h74c22ad_3 conda-forge
-libsqlite 3.54.1 h9f98c0b_1 conda-forge
+libsqlite 3.55.0 he18a9e5_0 conda-forge
 libssh2 1.11.1 hbf2880b_3 conda-forge
 libtiff 4.7.2 h9c541d4_4 conda-forge
 libwebp-base 1.6.0 h202fb40_1 conda-forge

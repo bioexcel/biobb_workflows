@@ -48,7 +48,7 @@ liblzma 5.8.5 hd9a3630_0 conda-forge
 libopenblas 0.3.34 openmp_h5e6e99c_1 conda-forge
 libprotobuf 7.35.1 hcde48f4_4 conda-forge
 libpython 3.12.16 h0677fcb_0_cpython conda-forge
-libsqlite 3.54.1 h34a968b_101 conda-forge
+libsqlite 3.55.0 hcf5279c_100 conda-forge
 libtorch 2.15.0 cpu_generic_h7a36818_2 conda-forge
 libuv 1.52.1 h1a92334_1 conda-forge
 libzlib 1.3.2 hd9a3630_4 conda-forge

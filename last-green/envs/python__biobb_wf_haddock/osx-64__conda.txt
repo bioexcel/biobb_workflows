@@ -50,7 +50,7 @@ liblapack 3.9.0 20_osx64_mkl conda-forge
 liblzma 5.8.5 ha1762fc_0 conda-forge
 libprotobuf 7.35.1 h33a1983_4 conda-forge
 libpython 3.12.16 h1b2126f_0_cpython conda-forge
-libsqlite 3.54.1 ha5db789_101 conda-forge
+libsqlite 3.55.0 h1c5d342_100 conda-forge
 libtorch 2.15.0 cpu_mkl_hcb5877d_102 conda-forge
 libuv 1.52.1 ha3d0635_1 conda-forge
 libxml2 2.15.4 h3e44c86_2 conda-forge
