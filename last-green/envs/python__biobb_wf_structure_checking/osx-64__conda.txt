@@ -30,7 +30,7 @@ brotli-bin 1.2.1 h086410e_1 conda-forge
 bzip2 1.0.8 h374f1ed_10 conda-forge
 c-ares 1.34.9 had63097_0 conda-forge
 ca-certificates 2026.11.20 hbd8a1cb_0 conda-forge
-cairo 1.18.6 h147f883_2 conda-forge
+cairo 1.18.6 h2b6a44a_3 conda-forge
 certifi 2026.11.20 pyhd8ed1ab_0 conda-forge
 charset-normalizer 3.5.3 h86c1381_0 conda-forge
 click 8.5.1 pyh5ded981_0 conda-forge
@@ -75,7 +75,7 @@ libbrotlicommon 1.2.1 he0616a4_1 conda-forge
 libbrotlidec 1.2.1 h4a2f56c_1 conda-forge
 libbrotlienc 1.2.1 h3d41943_1 conda-forge
 libcblas 3.11.0 12_h9b27e0a_openblas conda-forge
-libcurl 8.23.0 h133525a_1 conda-forge
+libcurl 8.24.0 h133525a_0 conda-forge
 libcxx 23.1.7 h88b51c2_0 conda-forge
 libdeflate 1.27 h2cdcf78_0 conda-forge
 libedit 3.1.20260512 pl5321hba2e2ab_0 conda-forge
@@ -115,13 +115,13 @@ llvmlite 0.50.0 py312h5bb5e84_2 conda-forge
 lz4-c 1.11.1 h484783a_0 conda-forge
 markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
 markupsafe 3.0.4 py312h9d40a6d_5 conda-forge
-matplotlib-base 3.11.2 py312had7407c_1 conda-forge
+matplotlib-base 3.11.2 py312hb4b7756_2 conda-forge
 mdurl 0.1.2 pyhd8ed1ab_1 conda-forge
 mpc 1.4.1 ha50206a_0 conda-forge
 mpfr 4.2.2 ha50206a_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.30.0 pyh5ded981_0 conda-forge
+narwhals 2.31.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hcc0dc9a_1 conda-forge
 netcdf-fortran 4.6.4 nompi_h4de1b4c_102 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
@@ -177,7 +177,7 @@ tzdata 2026e h5d301ff_0 conda-forge
 unicodedata2 18.0.0 py312h4556137_2 conda-forge
 urllib3 2.8.0 pyh5ded981_1 conda-forge
 wheel 0.48.0 pyhd8ed1ab_0 conda-forge
-xmltodict 1.1.0 pyh5ded981_0 conda-forge
+xmltodict 1.1.1 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 ha3d0635_0 conda-forge
 xorg-libsm 1.2.6 ha3d0635_1 conda-forge
 xorg-libx11 1.8.14 h2478c6c_0 conda-forge

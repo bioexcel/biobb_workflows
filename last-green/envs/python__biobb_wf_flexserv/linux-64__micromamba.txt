@@ -115,7 +115,7 @@ mpc 1.4.1 ha2cb11d_0 conda-forge
 mpfr 4.2.2 ha2cb11d_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.30.0 pyh5ded981_0 conda-forge
+narwhals 2.31.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hdb14827_1 conda-forge
 netcdf-fortran 4.6.4 nompi_h52816da_102 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge

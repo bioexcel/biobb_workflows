@@ -27,7 +27,7 @@ c-ares 1.34.9 had63097_0 conda-forge
 ca-certificates 2026.11.20 hbd8a1cb_0 conda-forge
 cached-property 2.0.1 pyhcf101f3_0 conda-forge
 cached_property 2.0.1 pyhcf101f3_0 conda-forge
-cairo 1.18.6 h147f883_2 conda-forge
+cairo 1.18.6 h2b6a44a_3 conda-forge
 certifi 2026.11.20 pyhd8ed1ab_0 conda-forge
 cftime 1.6.6 py311h888ea4b_1 conda-forge
 charset-normalizer 3.5.3 h86c1381_0 conda-forge
@@ -38,7 +38,7 @@ cpython 3.12.16 py312hd8ed1ab_0 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fatslim_biobb 0.2.2 py312hdfa23a6_2 bioconda
 fftw 3.3.11 nompi_h54214ab_100 conda-forge
-filelock 4.3.3 pyh5ded981_0 conda-forge
+filelock 4.4.1 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -82,7 +82,7 @@ libbrotlicommon 1.2.1 he0616a4_1 conda-forge
 libbrotlidec 1.2.1 h4a2f56c_1 conda-forge
 libbrotlienc 1.2.1 h3d41943_1 conda-forge
 libcblas 3.11.0 12_h9b27e0a_openblas conda-forge
-libcurl 8.23.0 h133525a_1 conda-forge
+libcurl 8.24.0 h133525a_0 conda-forge
 libcxx 23.1.7 h88b51c2_0 conda-forge
 libdeflate 1.27 h2cdcf78_0 conda-forge
 libedit 3.1.20260512 pl5321hba2e2ab_0 conda-forge
@@ -124,10 +124,10 @@ llvmlite 0.50.0 py312h5bb5e84_2 conda-forge
 lz4-c 1.11.1 h484783a_0 conda-forge
 markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
 markupsafe 3.0.4 py312h9d40a6d_5 conda-forge
-matplotlib-base 3.11.2 py312had7407c_1 conda-forge
+matplotlib-base 3.11.2 py312hb4b7756_2 conda-forge
 mda-xdrlib 0.2.0 pyhd8ed1ab_1 conda-forge
-mdahole2 0.6.0 pyha770c72_0 conda-forge
-mdahole2-base 0.6.0 pyhd8ed1ab_0 conda-forge
+mdahole2 0.7.0 pyhb487a00_1 conda-forge
+mdahole2-base 0.7.0 pyh5ded981_1 conda-forge
 mdanalysis 2.11.0 np2py312ha7224d6_1 conda-forge
 mdurl 0.1.2 pyhd8ed1ab_1 conda-forge
 mmtf-python 1.1.3 pyhd8ed1ab_0 conda-forge
@@ -138,7 +138,7 @@ mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 mrcfile 1.5.4 pyhd8ed1ab_0 conda-forge
 msgpack-python 1.2.4 py312ha5a0930_1 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.30.0 pyh5ded981_0 conda-forge
+narwhals 2.31.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hcc0dc9a_1 conda-forge
 netcdf-fortran 4.6.4 nompi_h4de1b4c_102 conda-forge
 netcdf4 1.7.5 nompi_py311h4ad6d3e_101 conda-forge
@@ -160,7 +160,7 @@ perl 5.44.0 1_hd115831_perl5 conda-forge
 pillow 13.0.0 py312h086e2a4_1 conda-forge
 pip 26.3 pyh8b19718_0 conda-forge
 pixman 0.46.4 h2fb4741_3 conda-forge
-platformdirs 4.14.9 pyh5ded981_0 conda-forge
+platformdirs 4.14.10 pyh5ded981_0 conda-forge
 pooch 1.9.0 pyhd8ed1ab_0 conda-forge
 psutil 7.2.2 py312h8be31a5_4 conda-forge
 pthread-stubs 0.4 hd115831_1004 conda-forge

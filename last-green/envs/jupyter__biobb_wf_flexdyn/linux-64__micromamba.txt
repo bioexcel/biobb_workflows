@@ -82,7 +82,7 @@ ipython 9.19.1 pyh53cf698_0 conda-forge
 ipython_pygments_lexers 1.2.0 pyh5ded981_0 conda-forge
 ipywidgets 8.1.9 pyhd8ed1ab_0 conda-forge
 isoduration 20.11.0 pyhd8ed1ab_1 conda-forge
-jedi 0.20.1 pyh5ded981_0 conda-forge
+jedi 0.20.2 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
 joblib 1.6.0 pyhcf101f3_0 conda-forge
 json5 0.17.3 pyhd8ed1ab_0 conda-forge
@@ -101,7 +101,7 @@ jupyter_server 2.21.1 pyh5ded981_0 conda-forge
 jupyter_server_terminals 0.5.4 pyhcf101f3_0 conda-forge
 jupyterlab 4.6.7 pyhd8ed1ab_0 conda-forge
 jupyterlab_pygments 0.3.0 pyhd8ed1ab_2 conda-forge
-jupyterlab_server 2.28.1 pyh5ded981_0 conda-forge
+jupyterlab_server 2.29.0 pyh5ded981_0 conda-forge
 jupyterlab_widgets 3.0.17 pyhcf101f3_0 conda-forge
 keyutils 1.6.3 h7cc23a3_1 conda-forge
 kiwisolver 1.5.1 py312h9be0db6_5 conda-forge
@@ -171,7 +171,7 @@ mpc 1.4.1 ha2cb11d_0 conda-forge
 mpfr 4.2.2 ha2cb11d_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.30.0 pyh5ded981_0 conda-forge
+narwhals 2.31.0 pyh5ded981_0 conda-forge
 nbclient 0.11.0 pyhcf101f3_1 conda-forge
 nbconvert-core 7.17.2 pyh5ded981_0 conda-forge
 nbformat 5.11.1 pyhcf101f3_0 conda-forge
@@ -194,13 +194,13 @@ packaging 26.4 pyhc364b38_0 conda-forge
 pandas 2.3.3 py312hf79963d_1 conda-forge
 pandocfilters 1.5.1 pyh5ded981_0 conda-forge
 parmed 4.3.1 py312hb50c85d_2 conda-forge
-parso 0.8.7 pyhcf101f3_0 conda-forge
+parso 0.8.8 pyh5ded981_0 conda-forge
 pcasuite 1.0.0 hae8eb93_8 bioconda
 perl 5.32.1 10_h7cc23a3_perl5 conda-forge
 pexpect 4.9.0 pyhd8ed1ab_1 conda-forge
 pillow 13.0.0 py312h38079b3_1 conda-forge
 pip 26.3 pyh8b19718_0 conda-forge
-platformdirs 4.14.9 pyh5ded981_0 conda-forge
+platformdirs 4.14.10 pyh5ded981_0 conda-forge
 plotly 7.2.0 pyhd8ed1ab_0 conda-forge
 prody 2.6.1 py312h9d64cdd_0 conda-forge
 prometheus_client 0.26.0 pyhd8ed1ab_0 conda-forge

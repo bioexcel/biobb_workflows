@@ -19,7 +19,7 @@ colorama 0.4.6 pyhd8ed1ab_1 conda-forge
 cpython 3.12.16 py312hd8ed1ab_0 conda-forge
 distlib 0.4.4 pyh5ded981_0 conda-forge
 exceptiongroup 1.3.2 pyh5ded981_0 conda-forge
-filelock 4.3.3 pyh5ded981_0 conda-forge
+filelock 4.4.1 pyh5ded981_0 conda-forge
 fmt 12.1.0 h99e4e11_1 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py312h163523d_1 conda-forge
@@ -59,7 +59,7 @@ mpc 1.4.1 h071a35a_0 conda-forge
 mpfr 4.2.2 h72846b0_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 msgpack-python 1.2.4 py312hbf67821_1 conda-forge
-narwhals 2.30.0 pyh5ded981_0 conda-forge
+narwhals 2.31.0 pyh5ded981_0 conda-forge
 ncurses 6.6 he64c551_1 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 nomkl 1.0 h5ca1d4c_0 conda-forge
@@ -72,17 +72,17 @@ pandas 3.1.2 np2py312hf49124e_1 conda-forge
 pathspec 1.1.1 pyhd8ed1ab_0 conda-forge
 pdb-tools 2.7.1 pyh5ded981_0 conda-forge
 pip 26.3 pyh8b19718_0 conda-forge
-platformdirs 4.14.9 pyh5ded981_0 conda-forge
+platformdirs 4.14.10 pyh5ded981_0 conda-forge
 plotly 7.2.0 pyhd8ed1ab_0 conda-forge
 pluggy 1.7.0 pyh5ded981_0 conda-forge
 psutil 7.2.2 py312h4de8a2e_4 conda-forge
 pybind11 3.1.0 pyh293190f_0 conda-forge
 pybind11-abi 12 hc364b38_0 conda-forge
 pybind11-global 3.1.0 pyh648e204_0 conda-forge
-pyproject-api 1.12.7 pyh5ded981_0 conda-forge
+pyproject-api 1.13.0 pyh5ded981_0 conda-forge
 python 3.12.16 hd05a0c4_0_cpython conda-forge
 python-dateutil 4.0.0 pyh5ded981_0 conda-forge
-python-discovery 1.9.10 pyh5ded981_0 conda-forge
+python-discovery 1.9.11 pyh5ded981_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py312hc76d748_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
@@ -103,7 +103,7 @@ tk 8.6.13 hbeba79b_4 conda-forge
 toml 0.10.2 pyhcf101f3_3 conda-forge
 tomli 2.5.0 pyh5ded981_0 conda-forge
 tomli-w 1.2.0 pyhd8ed1ab_0 conda-forge
-tox 4.67.21 pyh5ded981_0 conda-forge
+tox 4.68.0 pyh5ded981_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge

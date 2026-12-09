@@ -122,14 +122,14 @@ lz4-c 1.11.1 h484783a_0 conda-forge
 m4 1.4.21 h9ec13f6_0 conda-forge
 markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
 markupsafe 3.0.4 py312h9d40a6d_5 conda-forge
-matplotlib-base 3.11.2 py312had7407c_1 conda-forge
+matplotlib-base 3.11.2 py312hb4b7756_2 conda-forge
 mdurl 0.1.2 pyhd8ed1ab_1 conda-forge
 mkl 2023.2.0 h694c41f_50502 conda-forge
 mpc 1.4.1 ha50206a_0 conda-forge
 mpfr 4.2.2 ha50206a_1 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
-narwhals 2.30.0 pyh5ded981_0 conda-forge
+narwhals 2.31.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hcc0dc9a_1 conda-forge
 netcdf-fortran 4.6.3 nompi_hc6101c3_101 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
