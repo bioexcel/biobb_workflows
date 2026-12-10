@@ -11,7 +11,7 @@ argon2-cffi-bindings 26.2.0 py314h89acca1_0 conda-forge
 arpack 3.9.1 nompi_hf03ea27_102 conda-forge
 arrow 1.4.0 pyhcf101f3_0 conda-forge
 asttokens 3.0.2 pyhd8ed1ab_0 conda-forge
-async-lru 2.4.0 pyh5ded981_0 conda-forge
+async-lru 2.5.0 pyh5ded981_0 conda-forge
 attrs 26.1.0 pyhcf101f3_0 conda-forge
 aws-c-auth 1.0.4 h08ce118_2 conda-forge
 aws-c-cal 1.0.0 hcf7459e_2 conda-forge
@@ -27,8 +27,6 @@ beautifulsoup4 4.15.0 pyha770c72_0 conda-forge
 biobb_common 5.4.0 pyhdfd78af_0 bioconda
 biobb_dna 5.4.0 pyhdfd78af_0 bioconda
 biopython 1.88 py314h89acca1_3 conda-forge
-bleach 6.4.0 pyhcf101f3_0 conda-forge
-bleach-with-css 6.4.0 hac0b51c_0 conda-forge
 blosc 1.21.7 h06483a8_3 conda-forge
 brotli 1.2.1 h505cf86_1 conda-forge
 brotli-bin 1.2.1 h9908984_1 conda-forge
@@ -101,7 +99,7 @@ jupyter_client 8.10.0 pyhcf101f3_0 conda-forge
 jupyter_console 6.6.3 pyh5ded981_2 conda-forge
 jupyter_core 5.9.1 pyhc90fa1f_0 conda-forge
 jupyter_events 0.12.1 pyhcf101f3_0 conda-forge
-jupyter_server 2.21.1 pyh5ded981_0 conda-forge
+jupyter_server 2.21.2 pyh5ded981_0 conda-forge
 jupyter_server_terminals 0.5.4 pyhcf101f3_0 conda-forge
 jupyterlab 4.6.7 pyhd8ed1ab_0 conda-forge
 jupyterlab_pygments 0.3.0 pyhd8ed1ab_2 conda-forge
@@ -196,7 +194,7 @@ mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
 narwhals 2.31.0 pyh5ded981_0 conda-forge
 nbclient 0.11.0 pyhcf101f3_1 conda-forge
-nbconvert-core 7.17.2 pyh5ded981_0 conda-forge
+nbconvert-core 7.18.0 pyh5ded981_0 conda-forge
 nbformat 5.11.1 pyhcf101f3_0 conda-forge
 ncurses 6.6 hdb14827_1 conda-forge
 nest-asyncio2 1.7.4 pyh5ded981_0 conda-forge
@@ -247,7 +245,7 @@ python_abi 3.14 9_cp314 conda-forge
 pyyaml 6.0.3 py314h93e9acf_4 conda-forge
 pyzmq 27.3.0 py312h8a5ba0d_1 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
-qt6-main 6.12.1 pl5321h8a1d71e_3 conda-forge
+qt6-main 6.12.1 pl5321h05a1e79_5 conda-forge
 readline 8.3 hd6e31c0_1 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
@@ -258,7 +256,7 @@ rich 15.0.0 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py314h7e8cd81_1 conda-forge
 s2n 1.7.15 hd0c8d78_1 conda-forge
-scikit-learn 1.9.1 np2py314h9e1d7c2_2 conda-forge
+scikit-learn 1.10.0 np2py314h9e1d7c2_0 conda-forge
 scipy 1.18.1 py314hd3a7d6b_5 conda-forge
 send2trash 2.2.0 pyh4a3486f_0 conda-forge
 setuptools 84.2.1 pyhe730653_0 conda-forge
@@ -270,12 +268,12 @@ stack_data 0.6.3 pyhd8ed1ab_1 conda-forge
 sympy 1.14.0 pyh2585a3b_106 conda-forge
 tbb 2023.2.0 haa8c3ee_0 conda-forge
 tcm 1.6.0 haa8c3ee_0 conda-forge
-terminado 0.18.1 pyhc90fa1f_1 conda-forge
+terminado 0.19.0 pyh53cf698_0 conda-forge
 threadpoolctl 3.8.0 pyhc455866_0 conda-forge
-tinycss2 1.4.0 pyhd8ed1ab_0 conda-forge
 tk 8.6.13 noxft_h1df4ec4_4 conda-forge
 tornado 6.6.2 py314hfe1a184_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
+turbohtml 1.16.5 py314hfe1a184_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
@@ -286,7 +284,6 @@ urllib3 2.8.0 pyh5ded981_1 conda-forge
 wayland 1.26.0 hc1c935e_2 conda-forge
 wcwidth 0.9.6 py311hd139983_0 conda-forge
 webcolors 25.10.0 pyhd8ed1ab_0 conda-forge
-webencodings 0.6.1 pyh5ded981_0 conda-forge
 websocket-client 1.9.2 pyh5ded981_1 conda-forge
 widgetsnbextension 4.0.16 pyhd8ed1ab_0 conda-forge
 xcb-util 0.4.1 hb83e432_3 conda-forge
@@ -302,7 +299,7 @@ xorg-libx11 1.8.14 hb83e432_0 conda-forge
 xorg-libxau 1.0.12 h7cc23a3_2 conda-forge
 xorg-libxcomposite 0.4.7 h7cc23a3_1 conda-forge
 xorg-libxcursor 1.2.3 h7cc23a3_1 conda-forge
-xorg-libxdamage 1.1.6 hb9d3cd8_0 conda-forge
+xorg-libxdamage 1.1.6 h7cc23a3_1 conda-forge
 xorg-libxdmcp 1.1.5 h7cc23a3_2 conda-forge
 xorg-libxext 1.3.7 h7cc23a3_1 conda-forge
 xorg-libxfixes 6.0.2 h7cc23a3_1 conda-forge

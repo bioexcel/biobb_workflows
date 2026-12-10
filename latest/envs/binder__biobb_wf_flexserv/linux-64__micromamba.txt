@@ -138,7 +138,7 @@ pcasuite 1.0.0 hae8eb93_8 bioconda
 pcre2 10.49 h8b3dc9c_0 conda-forge
 perl 5.32.1 10_h7cc23a3_perl5 conda-forge
 pillow 13.0.0 py313h3b26573_1 conda-forge
-pip 26.3 pyh145f28c_0 conda-forge
+pip 26.3.1 pyh145f28c_0 conda-forge
 pixman 0.46.4 h54a6638_3 conda-forge
 plotly 7.2.0 pyhd8ed1ab_0 conda-forge
 psutil 7.2.2 py313hd42f317_4 conda-forge

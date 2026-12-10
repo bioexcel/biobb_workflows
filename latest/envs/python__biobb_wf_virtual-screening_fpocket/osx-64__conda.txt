@@ -111,7 +111,7 @@ parmed 4.3.1 py312h6dd0e1d_2 conda-forge
 pcre2 10.49 h31793e3_0 conda-forge
 perl 5.44.0 1_hd115831_perl5 conda-forge
 pillow 13.0.0 py312h086e2a4_1 conda-forge
-pip 26.3 pyh8b19718_0 conda-forge
+pip 26.3.1 pyh8b19718_0 conda-forge
 pixman 0.46.4 h2fb4741_3 conda-forge
 psutil 7.2.2 py312h8be31a5_4 conda-forge
 pthread-stubs 0.4 hd115831_1004 conda-forge

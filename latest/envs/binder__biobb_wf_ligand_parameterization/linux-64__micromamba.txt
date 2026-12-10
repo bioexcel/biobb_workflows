@@ -130,7 +130,7 @@ parmed 4.3.1 py313h2702c22_2 conda-forge
 pcre2 10.49 h8b3dc9c_0 conda-forge
 perl 5.44.0 1_h7cc23a3_perl5 conda-forge
 pillow 13.0.0 py313h3b26573_1 conda-forge
-pip 26.3 pyh145f28c_0 conda-forge
+pip 26.3.1 pyh145f28c_0 conda-forge
 pixman 0.46.4 h54a6638_3 conda-forge
 pthread-stubs 0.4 h7cc23a3_1004 conda-forge
 pydantic 2.14.4 pyh5ded981_0 conda-forge

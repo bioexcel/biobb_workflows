@@ -17,7 +17,7 @@ charset-normalizer 3.5.3 h1114479_0 conda-forge
 click 8.5.1 pyh5ded981_0 conda-forge
 cpython 3.13.18 py313hd8ed1ab_101 conda-forge
 exceptiongroup 1.3.2 pyh5ded981_0 conda-forge
-filelock 4.4.1 pyh5ded981_0 conda-forge
+filelock 4.4.2 pyh5ded981_0 conda-forge
 fmt 12.1.0 h76c4fd7_1 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py313h07c4f96_1 conda-forge
@@ -73,7 +73,7 @@ packaging 26.4 pyhc364b38_0 conda-forge
 pandas 2.3.3 py313h08cd8bf_2 conda-forge
 pathspec 1.1.1 pyhd8ed1ab_0 conda-forge
 pdb-tools 2.7.1 pyh5ded981_0 conda-forge
-pip 26.3 pyh145f28c_0 conda-forge
+pip 26.3.1 pyh145f28c_0 conda-forge
 plotly 6.9.0 pyhd8ed1ab_0 conda-forge
 psutil 7.2.2 py313hd42f317_4 conda-forge
 pybind11 3.1.0 pyh293190f_0 conda-forge

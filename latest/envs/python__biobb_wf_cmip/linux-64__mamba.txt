@@ -44,7 +44,7 @@ contourpy 1.4.0 py313h2551ef2_3 conda-forge
 cpython 3.13.18 py313hd8ed1ab_101 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fftw 3.3.11 nompi_h3b011a4_100 conda-forge
-filelock 4.4.1 pyh5ded981_0 conda-forge
+filelock 4.4.2 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -163,7 +163,7 @@ patsy 1.0.3 pyhcf101f3_0 conda-forge
 pcre2 10.49 h8b3dc9c_0 conda-forge
 perl 5.44.0 1_h7cc23a3_perl5 conda-forge
 pillow 13.0.0 py313h3b26573_1 conda-forge
-pip 26.3 pyh145f28c_0 conda-forge
+pip 26.3.1 pyh145f28c_0 conda-forge
 pixman 0.46.4 h54a6638_3 conda-forge
 platformdirs 4.14.10 pyh5ded981_0 conda-forge
 pooch 1.9.0 pyhd8ed1ab_0 conda-forge
@@ -191,7 +191,7 @@ rich 15.0.0 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py313ha296275_1 conda-forge
 s2n 1.7.15 hd0c8d78_1 conda-forge
-scikit-learn 1.9.1 np2py313h4900a6c_2 conda-forge
+scikit-learn 1.10.0 np2py313h4900a6c_0 conda-forge
 scipy 1.18.1 py313hb5f73ae_5 conda-forge
 seaborn 0.13.2 hd8ed1ab_3 conda-forge
 seaborn-base 0.13.2 pyhd8ed1ab_3 conda-forge
