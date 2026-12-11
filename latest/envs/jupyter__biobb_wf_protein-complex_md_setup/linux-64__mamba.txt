@@ -54,7 +54,7 @@ cycler 0.12.1 pyhcf101f3_2 conda-forge
 debugpy 1.8.22 py312h80505a6_1 conda-forge
 defusedxml 0.7.1 pyhd8ed1ab_0 conda-forge
 executing 2.3.0 pyhd8ed1ab_0 conda-forge
-fftw 3.3.11 nompi_h3b011a4_100 conda-forge
+fftw 3.3.11 nompi_ha3e756b_102 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -82,7 +82,7 @@ httpcore 1.0.9 pyh29332c3_0 conda-forge
 httpx 0.29.0 pyhd8ed1ab_0 conda-forge
 hyperframe 6.1.0 pyhd8ed1ab_0 conda-forge
 icu 79.1 py314hb486520_0 conda-forge
-idna 3.21 pyh5ded981_0 conda-forge
+idna 3.22 pyh5ded981_0 conda-forge
 importlib-metadata 10.0.0 pyh5ded981_0 conda-forge
 ipykernel 7.4.0 pyh4a3486f_0 conda-forge
 ipython 9.19.1 pyh53cf698_0 conda-forge
@@ -137,7 +137,7 @@ libgfortran 16.2.0 h69a702a_7 conda-forge
 libgfortran5 16.2.0 h6b99dfc_7 conda-forge
 libglib 2.90.2 hb382ddc_0 conda-forge
 libgomp 16.2.0 he0feb66_7 conda-forge
-libharfbuzz 15.2.0 h3ca84f1_0 conda-forge
+libharfbuzz 15.2.0 h3ca84f1_1 conda-forge
 libhwloc 2.13.0 default_he001693_1000 conda-forge
 libiconv 1.18 h0cb94f2_3 conda-forge
 libjpeg-turbo 3.2.1 h7cc23a3_0 conda-forge
@@ -150,7 +150,7 @@ libopenblas 0.3.34 pthreads_hf13c14d_2 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
 libpsl 0.23.1 h7fe8442_2 conda-forge
 libpython 3.12.16 ha57cdbe_0_cpython conda-forge
-libraqm 0.11.0 hdfa835b_1 conda-forge
+libraqm 0.11.0 h0dfe367_1 conda-forge
 libsodium 1.0.22 hebe6cf0_3 conda-forge
 libsqlite 3.55.0 hf739112_0 conda-forge
 libssh2 1.11.1 h1814cea_3 conda-forge
@@ -235,7 +235,7 @@ python_abi 3.12 9_cp312 conda-forge
 pyyaml 6.0.3 py312h8b7ec3f_4 conda-forge
 pyzmq 27.3.0 py312h8a5ba0d_1 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
-readline 8.3 hd6e31c0_1 conda-forge
+readline 8.3 h45f7bd0_2 conda-forge
 reduce 4.15 py312hf731ba3_4 bioconda
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
@@ -263,7 +263,7 @@ threadpoolctl 3.8.0 pyhc455866_0 conda-forge
 tk 8.6.13 noxft_h1df4ec4_4 conda-forge
 tornado 6.6.2 py312h1b36aeb_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
-turbohtml 1.16.5 py312h1b36aeb_0 conda-forge
+turbohtml 1.16.5 py312h1b36aeb_2 conda-forge
 typer 0.29.3 pyh5ded981_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge

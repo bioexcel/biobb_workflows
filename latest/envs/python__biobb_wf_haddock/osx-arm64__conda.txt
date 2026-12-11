@@ -17,9 +17,9 @@ charset-normalizer 3.5.1 pyhd8ed1ab_0 conda-forge
 click 8.5.1 pyh5ded981_0 conda-forge
 colorama 0.4.6 pyhd8ed1ab_1 conda-forge
 cpython 3.12.16 py312hd8ed1ab_0 conda-forge
-distlib 0.4.4 pyh5ded981_0 conda-forge
+distlib 0.4.5 pyh5ded981_0 conda-forge
 exceptiongroup 1.3.2 pyh5ded981_0 conda-forge
-filelock 4.4.2 pyh5ded981_0 conda-forge
+filelock 4.5.0 pyh5ded981_0 conda-forge
 fmt 12.1.0 h99e4e11_1 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py312h163523d_1 conda-forge
@@ -28,7 +28,7 @@ gemmi 0.7.5 py312h84d8aaf_0 conda-forge
 gmp 6.3.0 hf5e55b1_3 conda-forge
 gmpy2 2.3.2 py312h29232bd_1 conda-forge
 haddock_biobb 2025.11 pyhdfd78af_0 bioconda
-idna 3.21 pyh5ded981_0 conda-forge
+idna 3.22 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
 jsonpickle 4.1.4 pyh5ded981_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
@@ -88,7 +88,7 @@ python-xxhash 4.1.0 py312hc76d748_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
 pytorch 2.15.0 cpu_generic_py312_h6ee3779_2 conda-forge
 pyyaml 6.0.3 py312h05c94ff_4 conda-forge
-readline 8.3 h8b90a29_1 conda-forge
+readline 8.3 hf868849_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
@@ -108,7 +108,7 @@ typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
 urllib3 2.8.0 pyh5ded981_1 conda-forge
-virtualenv 21.17.2 pyh5ded981_0 conda-forge
+virtualenv 21.17.3 pyh5ded981_0 conda-forge
 wheel 0.48.0 pyhd8ed1ab_0 conda-forge
 xxhash 0.8.3 h579eaed_1 conda-forge
 yaml 0.2.7 h4c53d1a_0 conda-forge

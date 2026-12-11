@@ -38,7 +38,7 @@ concoord 2.1.2 h9ee0642_4 bioconda
 contourpy 1.4.0 py312h9be0db6_3 conda-forge
 cpython 3.12.16 py312hd8ed1ab_0 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
-fftw 3.3.11 nompi_h3b011a4_100 conda-forge
+fftw 3.3.11 nompi_ha3e756b_102 conda-forge
 flex 2.6.4 h58526e2_1004 conda-forge
 flexserv 1.0.2 h9406089_4 bioconda
 fonttools 4.69.1 py312h8b7ec3f_1 conda-forge
@@ -51,7 +51,7 @@ gmpy2 2.3.2 py312h04c1168_2 conda-forge
 gromacs 2026.3 nompi_h26635d9_100 conda-forge
 hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 2.2.0 nompi_hc529623_100 conda-forge
-idna 3.21 pyh5ded981_0 conda-forge
+idna 3.22 pyh5ded981_0 conda-forge
 imods 1.0.4 h953ea5b_4 bioconda
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
 joblib 1.6.0 pyhcf101f3_0 conda-forge
@@ -155,7 +155,7 @@ python_abi 3.12 9_cp312 conda-forge
 pytz 2026.6 pyh5ded981_0 conda-forge
 pyyaml 6.0.3 py312h8b7ec3f_4 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
-readline 8.3 hd6e31c0_1 conda-forge
+readline 8.3 h45f7bd0_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge

@@ -36,7 +36,7 @@ cpython 3.14.11 py314hd8ed1ab_100 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 cyrus-sasl 2.1.28 h0a2b6ce_2 conda-forge
 eigen-abi 5.0.1.80 h969a130_3 conda-forge
-fftw 3.3.11 nompi_h54214ab_100 conda-forge
+fftw 3.3.11 nompi_h1aac4b9_102 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -58,7 +58,7 @@ gromacs 2026.3 nompi_h77463b1_100 conda-forge
 hdf4 4.2.15 hbb1a10c_9 conda-forge
 hdf5 2.2.0 nompi_h2c95033_103 conda-forge
 icu 78.3 py313hbf1d544_2 conda-forge
-idna 3.21 pyh5ded981_0 conda-forge
+idna 3.22 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
 joblib 1.6.0 pyhcf101f3_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
@@ -164,7 +164,7 @@ python_abi 3.14 9_cp314 conda-forge
 pyyaml 6.0.3 py314h5a040e6_4 conda-forge
 qhull 2020.2 h15054a0_6 conda-forge
 rdkit 2026.03.5 py314h694d566_0 conda-forge
-readline 8.3 h000c2f7_1 conda-forge
+readline 8.3 h79c474b_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 reportlab 5.1.3 pyh5ded981_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge

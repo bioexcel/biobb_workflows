@@ -84,7 +84,7 @@ httpcore 1.0.9 pyh29332c3_0 conda-forge
 httpx 0.29.0 pyhd8ed1ab_0 conda-forge
 hyperframe 6.1.0 pyhd8ed1ab_0 conda-forge
 icu 78.3 py313hbf1d544_2 conda-forge
-idna 3.21 pyh5ded981_0 conda-forge
+idna 3.22 pyh5ded981_0 conda-forge
 imods 1.0.4 h105b150_4 bioconda
 importlib-metadata 10.0.0 pyh5ded981_0 conda-forge
 ipykernel 7.4.0 pyhdba7688_0 conda-forge
@@ -240,7 +240,7 @@ pytz 2026.6 pyh5ded981_0 conda-forge
 pyyaml 6.0.3 py312h9d40a6d_4 conda-forge
 pyzmq 27.3.0 py312h0293f73_1 conda-forge
 qhull 2020.2 h15054a0_6 conda-forge
-readline 8.3 h000c2f7_1 conda-forge
+readline 8.3 h79c474b_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rfc3339-validator 0.1.4 pyhd8ed1ab_1 conda-forge
@@ -266,7 +266,7 @@ threadpoolctl 3.8.0 pyhc455866_0 conda-forge
 tk 8.6.13 ha6c374e_4 conda-forge
 tornado 6.6.2 py312ha4286a6_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
-turbohtml 1.16.5 py312ha4286a6_0 conda-forge
+turbohtml 1.16.5 py312ha4286a6_2 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge

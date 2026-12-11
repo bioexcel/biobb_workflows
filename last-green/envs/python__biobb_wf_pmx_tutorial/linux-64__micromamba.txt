@@ -39,7 +39,7 @@ cpython 3.14.11 py314hd8ed1ab_100 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 cyrus-sasl 2.1.28 h33492a9_2 conda-forge
 eigen-abi 5.0.1.80 hf414acd_3 conda-forge
-fftw 3.3.11 nompi_h3b011a4_100 conda-forge
+fftw 3.3.11 nompi_ha3e756b_102 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -63,7 +63,7 @@ gromacs 2026.3 nompi_h26635d9_100 conda-forge
 hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 2.2.0 nompi_h918fce0_103 conda-forge
 icu 79.1 py314hb486520_0 conda-forge
-idna 3.21 pyh5ded981_0 conda-forge
+idna 3.22 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
 joblib 1.6.0 pyhcf101f3_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
@@ -97,7 +97,7 @@ libgfortran 16.2.0 h69a702a_7 conda-forge
 libgfortran5 16.2.0 h6b99dfc_7 conda-forge
 libglib 2.90.2 hb382ddc_0 conda-forge
 libgomp 16.2.0 he0feb66_7 conda-forge
-libharfbuzz 15.2.0 h3ca84f1_0 conda-forge
+libharfbuzz 15.2.0 h3ca84f1_1 conda-forge
 libhwloc 2.13.0 default_he001693_1000 conda-forge
 libiconv 1.18 h0cb94f2_3 conda-forge
 libjpeg-turbo 3.2.1 h7cc23a3_0 conda-forge
@@ -112,7 +112,7 @@ libpng 1.6.59 h922cc85_0 conda-forge
 libpq 18.7 h76eed5e_4 conda-forge
 libpsl 0.23.1 h7fe8442_2 conda-forge
 libpython 3.14.11 hd51c5da_100_cp314 conda-forge
-libraqm 0.11.0 hdfa835b_1 conda-forge
+libraqm 0.11.0 h0dfe367_1 conda-forge
 librdkit 2026.09.3 h61648e3_0 conda-forge
 libsanitizer 15.3.0 h54950a5_7 conda-forge
 libsqlite 3.55.0 hf739112_0 conda-forge
@@ -176,7 +176,7 @@ python_abi 3.14 9_cp314 conda-forge
 pyyaml 6.0.3 py314h93e9acf_4 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
 rdkit 2026.09.3 py314hd4f27b0_0 conda-forge
-readline 8.3 hd6e31c0_1 conda-forge
+readline 8.3 h45f7bd0_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 reportlab 5.1.3 pyh5ded981_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
