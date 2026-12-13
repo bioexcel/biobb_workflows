@@ -37,7 +37,7 @@ cpython 3.14.11 py314hd8ed1ab_100 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 exceptiongroup 1.3.2 pyh5ded981_0 conda-forge
 fftw 3.3.11 nompi_h1aac4b9_102 conda-forge
-filelock 4.5.1 pyh5ded981_0 conda-forge
+filelock 4.5.3 pyh5ded981_0 conda-forge
 fmt 12.1.0 he6aba6a_1 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge

@@ -38,7 +38,7 @@ cpython 3.12.16 py312hd8ed1ab_0 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fatslim_biobb 0.2.2 py312hdfa23a6_2 bioconda
 fftw 3.3.11 nompi_h1aac4b9_102 conda-forge
-filelock 4.5.1 pyh5ded981_0 conda-forge
+filelock 4.5.3 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge

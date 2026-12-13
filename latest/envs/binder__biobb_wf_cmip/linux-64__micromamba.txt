@@ -45,7 +45,7 @@ contourpy 1.4.0 py313h2551ef2_3 conda-forge
 cpython 3.13.18 py313hd8ed1ab_101 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fftw 3.3.11 nompi_ha3e756b_102 conda-forge
-filelock 4.5.1 pyh5ded981_0 conda-forge
+filelock 4.5.3 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
