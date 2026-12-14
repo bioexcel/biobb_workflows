@@ -96,7 +96,7 @@ libnetcdf 4.10.1 nompi_h972be1a_204 conda-forge
 libnghttp2 1.71.0 hc5e5977_1 conda-forge
 libopenblas 0.3.34 pthreads_hf13c14d_2 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
-libpsl 0.23.1 h7fe8442_2 conda-forge
+libpsl 0.23.1 h7fe8442_4 conda-forge
 libpython 3.14.11 hd51c5da_100_cp314 conda-forge
 libraqm 0.11.0 h0dfe367_1 conda-forge
 libsqlite 3.55.0 hf739112_0 conda-forge
@@ -153,7 +153,7 @@ python-gil 3.14.11 h4df99d1_100 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py314hc7863f8_0 conda-forge
 python_abi 3.14 9_cp314 conda-forge
-pyyaml 6.0.3 py314h93e9acf_4 conda-forge
+pyyaml 6.0.4 py314h93e9acf_0 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
 readline 8.3 h45f7bd0_2 conda-forge
 reduce 4.15 h503566f_1 bioconda

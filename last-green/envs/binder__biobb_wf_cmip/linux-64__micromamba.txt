@@ -45,7 +45,7 @@ contourpy 1.4.0 py313h2551ef2_3 conda-forge
 cpython 3.13.18 py313hd8ed1ab_101 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fftw 3.3.11 nompi_ha3e756b_102 conda-forge
-filelock 4.5.3 pyh5ded981_0 conda-forge
+filelock 4.6.0 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -176,7 +176,7 @@ python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py313h554d1e1_0 conda-forge
 python_abi 3.13 9_cp313 conda-forge
 pytng 0.3.4 py313h75f1e36_0 conda-forge
-pyyaml 6.0.3 py313h2af15c8_4 conda-forge
+pyyaml 6.0.4 py313h2af15c8_0 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
 readline 8.3 h45f7bd0_2 conda-forge
 reduce 4.15 h503566f_1 bioconda

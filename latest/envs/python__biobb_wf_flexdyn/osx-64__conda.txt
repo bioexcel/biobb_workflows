@@ -164,7 +164,7 @@ python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py312h11beffd_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
 pytz 2026.6 pyh5ded981_0 conda-forge
-pyyaml 6.0.3 py312h9d40a6d_4 conda-forge
+pyyaml 6.0.4 py312h9d40a6d_0 conda-forge
 qhull 2020.2 h15054a0_6 conda-forge
 readline 8.3 h79c474b_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge

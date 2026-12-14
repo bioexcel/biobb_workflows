@@ -36,7 +36,7 @@ cpython 3.14.11 py314hd8ed1ab_100 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 exceptiongroup 1.3.2 pyh5ded981_0 conda-forge
 fftw 3.3.11 nompi_h24d2f3d_102 conda-forge
-filelock 4.5.3 pyh5ded981_0 conda-forge
+filelock 4.6.0 pyh5ded981_0 conda-forge
 fmt 12.1.0 h99e4e11_1 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
@@ -102,13 +102,13 @@ libnghttp2 1.71.0 hf8569fa_1 conda-forge
 libopenblas 0.3.34 openmp_h5e6e99c_1 conda-forge
 libpng 1.6.59 hf5e6511_0 conda-forge
 libprotobuf 7.35.1 hcde48f4_4 conda-forge
-libpsl 0.23.1 h08d577c_2 conda-forge
+libpsl 0.23.1 h697dbc8_4 conda-forge
 libpython 3.14.11 h0af5753_100_cp314 conda-forge
 libraqm 0.11.0 h9b2621b_1 conda-forge
 libsqlite 3.55.0 he18a9e5_0 conda-forge
 libssh2 1.11.1 hbf2880b_3 conda-forge
 libtiff 4.7.2 h9c541d4_4 conda-forge
-libtorch 2.15.0 cpu_generic_h7a36818_2 conda-forge
+libtorch 2.15.0 cpu_generic_h7a36818_3 conda-forge
 libuv 1.52.1 h1a92334_1 conda-forge
 libwebp-base 1.6.0 h202fb40_1 conda-forge
 libxcb 1.17.0 hbffa61f_3 conda-forge
@@ -170,9 +170,9 @@ python-dateutil 4.0.0 pyh5ded981_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py314hc7d2d60_0 conda-forge
 python_abi 3.14 9_cp314 conda-forge
-pytorch 2.15.0 cpu_generic_py314_ha8f534d_2 conda-forge
+pytorch 2.15.0 cpu_generic_py314_ha8f534d_3 conda-forge
 pytorch-lightning 2.6.6 pyh5ded981_0 conda-forge
-pyyaml 6.0.3 py314he08ecf6_4 conda-forge
+pyyaml 6.0.4 py314he08ecf6_0 conda-forge
 qhull 2020.2 h48a1422_6 conda-forge
 readline 8.3 hf868849_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge

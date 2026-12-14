@@ -38,7 +38,7 @@ cpython 3.12.16 py312hd8ed1ab_0 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fatslim_biobb 0.2.2 py312hdfa23a6_2 bioconda
 fftw 3.3.11 nompi_h1aac4b9_102 conda-forge
-filelock 4.5.3 pyh5ded981_0 conda-forge
+filelock 4.6.0 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -106,7 +106,7 @@ libnetcdf 4.10.1 nompi_h1c1b53a_204 conda-forge
 libnghttp2 1.71.0 hb4d0c77_1 conda-forge
 libopenblas 0.3.34 openmp_h5c7ac21_1 conda-forge
 libpng 1.6.59 h4382c61_0 conda-forge
-libpsl 0.23.1 h99f47fa_2 conda-forge
+libpsl 0.23.1 hea47725_4 conda-forge
 libpython 3.12.16 h1b2126f_0_cpython conda-forge
 libraqm 0.11.0 h7abd8f5_1 conda-forge
 libsqlite 3.55.0 h62d0e21_0 conda-forge
@@ -177,7 +177,7 @@ python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py312h11beffd_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
 pytng 0.3.4 py312hd74fc91_0 conda-forge
-pyyaml 6.0.3 py312h9d40a6d_4 conda-forge
+pyyaml 6.0.4 py312h9d40a6d_0 conda-forge
 qhull 2020.2 h15054a0_6 conda-forge
 readline 8.3 h79c474b_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge

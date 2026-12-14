@@ -161,7 +161,7 @@ python-gil 3.14.11 h4df99d1_100 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py314ha095ed0_0 conda-forge
 python_abi 3.14 9_cp314 conda-forge
-pyyaml 6.0.3 py314h5a040e6_4 conda-forge
+pyyaml 6.0.4 py314h5a040e6_0 conda-forge
 qhull 2020.2 h15054a0_6 conda-forge
 rdkit 2026.03.5 py314h694d566_0 conda-forge
 readline 8.3 h79c474b_2 conda-forge

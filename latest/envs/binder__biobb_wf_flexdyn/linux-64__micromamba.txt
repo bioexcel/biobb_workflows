@@ -133,7 +133,7 @@ netcdf-fortran 4.6.4 nompi_h52816da_102 conda-forge
 nlopt 2.11.0 np2py312h1193b9d_3 conda-forge
 nolb 1.9 h9ee0642_0 bioconda
 numpy 2.2.6 py312h72c5963_0 conda-forge
-ocl-icd 2.3.4 hb03c661_1 conda-forge
+ocl-icd 2.3.4 h7cc23a3_2 conda-forge
 opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
@@ -160,7 +160,7 @@ python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py312h4b96c75_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
 pytz 2026.6 pyh5ded981_0 conda-forge
-pyyaml 6.0.3 py312h8b7ec3f_4 conda-forge
+pyyaml 6.0.4 py312h8b7ec3f_0 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
 readline 8.3 h45f7bd0_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge

@@ -122,7 +122,7 @@ networkx 3.7 pyhc364b38_0 conda-forge
 nlopt 2.11.0 np2py313h59406f5_3 conda-forge
 numba 0.68.1 py313h901f96d_1 conda-forge
 numpy 2.5.5 py313hb5f73ae_1 conda-forge
-ocl-icd 2.3.4 hb03c661_1 conda-forge
+ocl-icd 2.3.4 h7cc23a3_2 conda-forge
 opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
@@ -145,7 +145,7 @@ python-gil 3.13.18 h4df99d1_101 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py313h554d1e1_0 conda-forge
 python_abi 3.13 9_cp313 conda-forge
-pyyaml 6.0.3 py313h2af15c8_4 conda-forge
+pyyaml 6.0.4 py313h2af15c8_0 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
 readline 8.3 h45f7bd0_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge

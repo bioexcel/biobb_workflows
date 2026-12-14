@@ -43,7 +43,7 @@ cycler 0.12.1 pyhcf101f3_2 conda-forge
 executing 2.3.0 pyhd8ed1ab_0 conda-forge
 fatslim_biobb 0.2.2 py313hd978853_2 bioconda
 fftw 3.3.11 nompi_ha3e756b_102 conda-forge
-filelock 4.5.3 pyh5ded981_0 conda-forge
+filelock 4.6.0 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hab24e00_0 conda-forge
 font-ttf-inconsolata 3.000 h77eed37_0 conda-forge
 font-ttf-source-code-pro 2.038 h77eed37_0 conda-forge
@@ -153,7 +153,7 @@ netcdf4 1.7.5 nompi_py311hd34d2e2_101 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 nlopt 2.11.0 np2py313h59406f5_3 conda-forge
 numpy 2.5.5 py313hb5f73ae_1 conda-forge
-ocl-icd 2.3.4 hb03c661_1 conda-forge
+ocl-icd 2.3.4 h7cc23a3_2 conda-forge
 opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
@@ -192,7 +192,7 @@ python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py313h554d1e1_0 conda-forge
 python_abi 3.13 9_cp313 conda-forge
 pytng 0.3.4 py313h75f1e36_0 conda-forge
-pyyaml 6.0.3 py313h2af15c8_4 conda-forge
+pyyaml 6.0.4 py313h2af15c8_0 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
 readline 8.3 h45f7bd0_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
