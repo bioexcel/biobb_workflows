@@ -146,7 +146,7 @@ python-dateutil 4.0.0 pyh5ded981_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py314hc7d2d60_0 conda-forge
 python_abi 3.14 9_cp314 conda-forge
-pyyaml 6.0.4 py314he08ecf6_0 conda-forge
+pyyaml 6.0.5 py314h0e0a800_0 conda-forge
 qhull 2020.2 h48a1422_6 conda-forge
 readline 8.3 hf868849_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
@@ -166,7 +166,7 @@ typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
-urllib3 2.8.0 pyh5ded981_1 conda-forge
+urllib3 2.8.1 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 h1a92334_0 conda-forge
 xorg-libsm 1.2.6 h1a92334_1 conda-forge
 xorg-libx11 1.8.14 hbffa61f_0 conda-forge

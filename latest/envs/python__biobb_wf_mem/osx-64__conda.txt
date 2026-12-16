@@ -160,7 +160,7 @@ perl 5.44.0 1_hd115831_perl5 conda-forge
 pillow 13.0.0 py312h086e2a4_1 conda-forge
 pip 26.3.1 pyh8b19718_0 conda-forge
 pixman 0.46.4 h2fb4741_3 conda-forge
-platformdirs 4.14.10 pyh5ded981_0 conda-forge
+platformdirs 4.15.1 pyh5ded981_0 conda-forge
 pooch 1.9.0 pyhd8ed1ab_0 conda-forge
 psutil 7.2.2 py312h8be31a5_4 conda-forge
 pthread-stubs 0.4 hd115831_1004 conda-forge
@@ -177,7 +177,7 @@ python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py312h11beffd_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
 pytng 0.3.4 py312hd74fc91_0 conda-forge
-pyyaml 6.0.4 py312h9d40a6d_0 conda-forge
+pyyaml 6.0.5 py312hb2825a9_0 conda-forge
 qhull 2020.2 h15054a0_6 conda-forge
 readline 8.3 h79c474b_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
@@ -199,13 +199,13 @@ tbb 2023.0.0 h28eee3c_3 conda-forge
 threadpoolctl 3.8.0 pyhc455866_0 conda-forge
 tidynamics 1.1.2 pyhd8ed1ab_0 conda-forge
 tk 8.6.13 ha6c374e_4 conda-forge
-tqdm 4.70.1 pyhfa0c392_0 conda-forge
+tqdm 4.70.2 pyhfa0c392_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
 unicodedata2 18.0.0 py312h4556137_2 conda-forge
-urllib3 2.8.0 pyh5ded981_1 conda-forge
+urllib3 2.8.1 pyh5ded981_0 conda-forge
 wheel 0.48.0 pyhd8ed1ab_0 conda-forge
 wrapt 2.5.2 py312h8be31a5_0 conda-forge
 xorg-libice 1.1.2 ha3d0635_0 conda-forge

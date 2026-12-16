@@ -217,7 +217,7 @@ pexpect 4.9.0 pyhd8ed1ab_1 conda-forge
 pillow 13.0.0 py314h50bfbbb_1 conda-forge
 pip 26.3.1 pyh145f28c_0 conda-forge
 pixman 0.46.4 h54a6638_3 conda-forge
-platformdirs 4.14.10 pyh5ded981_0 conda-forge
+platformdirs 4.15.1 pyh5ded981_0 conda-forge
 prometheus_client 0.26.0 pyhd8ed1ab_0 conda-forge
 prompt-toolkit 3.0.53 pyha770c72_0 conda-forge
 prompt_toolkit 3.0.53 hd8ed1ab_0 conda-forge
@@ -240,7 +240,7 @@ python-json-logger 4.2.0 pyhd8ed1ab_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py314hc7863f8_0 conda-forge
 python_abi 3.14 9_cp314 conda-forge
-pyyaml 6.0.4 py314h93e9acf_0 conda-forge
+pyyaml 6.0.5 py314h93e9acf_0 conda-forge
 pyzmq 27.3.0 py312h8a5ba0d_1 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
 qt6-main 6.12.1 pl5321h05a1e79_5 conda-forge
@@ -271,14 +271,14 @@ tk 8.6.13 noxft_h1df4ec4_4 conda-forge
 tornado 6.6.2 py314hfe1a184_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
 truststore 0.10.5 pyh5ded981_0 conda-forge
-turbohtml 1.17.2 py314hfe1a184_0 conda-forge
+turbohtml 1.17.3 py314hfe1a184_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 typing_utils 0.1.0 pyhd8ed1ab_1 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
 uri-template 1.3.0 pyhd8ed1ab_1 conda-forge
-urllib3 2.8.0 pyh5ded981_1 conda-forge
+urllib3 2.8.1 pyh5ded981_0 conda-forge
 wayland 1.26.0 hc1c935e_2 conda-forge
 wcwidth 0.9.6 py311hd139983_0 conda-forge
 webcolors 25.10.0 pyhd8ed1ab_0 conda-forge

@@ -151,7 +151,7 @@ python-gil 3.12.16 hd8ed1ab_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py312h11beffd_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
-pyyaml 6.0.4 py312h9d40a6d_0 conda-forge
+pyyaml 6.0.5 py312hb2825a9_0 conda-forge
 qhull 2020.2 h15054a0_6 conda-forge
 readline 8.3 h79c474b_2 conda-forge
 reduce 4.15 py312hfc96be0_4 bioconda
@@ -175,7 +175,7 @@ typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
 unicodedata2 18.0.0 py312h4556137_2 conda-forge
-urllib3 2.8.0 pyh5ded981_1 conda-forge
+urllib3 2.8.1 pyh5ded981_0 conda-forge
 wheel 0.48.0 pyhd8ed1ab_0 conda-forge
 xmltodict 1.1.1 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 ha3d0635_0 conda-forge

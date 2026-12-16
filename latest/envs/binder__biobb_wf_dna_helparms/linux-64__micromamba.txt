@@ -159,7 +159,7 @@ python-gil 3.13.18 h4df99d1_101 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py313h554d1e1_0 conda-forge
 python_abi 3.13 9_cp313 conda-forge
-pyyaml 6.0.4 py313h2af15c8_0 conda-forge
+pyyaml 6.0.5 py313h2af15c8_0 conda-forge
 qhull 2020.2 haf43d43_6 conda-forge
 qt6-main 6.12.1 pl5321hdaf3798_0 conda-forge
 readline 8.3 h45f7bd0_2 conda-forge
@@ -179,7 +179,7 @@ tk 8.6.13 noxft_h1df4ec4_4 conda-forge
 tornado 6.6.2 py313hd42f317_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
-urllib3 2.8.0 pyh5ded981_1 conda-forge
+urllib3 2.8.1 pyh5ded981_0 conda-forge
 wayland 1.26.0 hc1c935e_2 conda-forge
 xcb-util 0.4.1 hb83e432_3 conda-forge
 xcb-util-cursor 0.1.6 h7cc23a3_1 conda-forge

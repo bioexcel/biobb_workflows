@@ -108,7 +108,7 @@ libraqm 0.11.0 h9b2621b_1 conda-forge
 libsqlite 3.55.0 he18a9e5_0 conda-forge
 libssh2 1.11.1 hbf2880b_3 conda-forge
 libtiff 4.7.2 h9c541d4_4 conda-forge
-libtorch 2.15.0 cpu_generic_h7a36818_3 conda-forge
+libtorch 2.15.0 cpu_generic_h7a36818_4 conda-forge
 libuv 1.52.1 h1a92334_1 conda-forge
 libwebp-base 1.6.0 h202fb40_1 conda-forge
 libxcb 1.17.0 hbffa61f_3 conda-forge
@@ -140,7 +140,7 @@ numba 0.68.1 py314h4d2e3ef_1 conda-forge
 numexpr 2.14.2 py314h08178b9_1 conda-forge
 numpy 2.5.5 py314h041c38f_1 conda-forge
 ocl_icd_wrapper_apple 1.0.0 h27ca646_0 conda-forge
-onednn 3.14.2 omp_hf8bcd58_1 conda-forge
+onednn 3.14.2 omp_hf8bcd58_2 conda-forge
 opencl-headers 2025.06.13 h47175e9_1 conda-forge
 openjpeg 2.5.4 h4d1e80c_2 conda-forge
 openssl 3.6.5 h55eecbc_0 conda-forge
@@ -170,9 +170,9 @@ python-dateutil 4.0.0 pyh5ded981_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py314hc7d2d60_0 conda-forge
 python_abi 3.14 9_cp314 conda-forge
-pytorch 2.15.0 cpu_generic_py314_ha8f534d_3 conda-forge
+pytorch 2.15.0 cpu_generic_py314_ha8f534d_4 conda-forge
 pytorch-lightning 2.6.6 pyh5ded981_0 conda-forge
-pyyaml 6.0.4 py314he08ecf6_0 conda-forge
+pyyaml 6.0.5 py314h0e0a800_0 conda-forge
 qhull 2020.2 h48a1422_6 conda-forge
 readline 8.3 hf868849_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
@@ -192,12 +192,12 @@ threadpoolctl 3.8.0 pyhc455866_0 conda-forge
 tk 8.6.13 hbeba79b_4 conda-forge
 tomli 2.5.0 pyh5ded981_0 conda-forge
 torchmetrics 1.9.0 pyhd8ed1ab_0 conda-forge
-tqdm 4.70.1 pyhfa0c392_0 conda-forge
+tqdm 4.70.2 pyhfa0c392_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
-urllib3 2.8.0 pyh5ded981_1 conda-forge
+urllib3 2.8.1 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 h1a92334_0 conda-forge
 xorg-libsm 1.2.6 h1a92334_1 conda-forge
 xorg-libx11 1.8.14 hbffa61f_0 conda-forge
