@@ -127,7 +127,7 @@ else
   if ! command -v singularity >/dev/null 2>&1; then
     echo "==> singularity not found, attempting install (needs sudo)..."
     if command -v apt-get >/dev/null 2>&1; then
-      sudo apt-get update -y && sudo apt-get install -y singularity-container
+      { sudo apt-get update -y || echo "==> apt-get update had errors (a third-party repo?), installing anyway"; } && sudo apt-get install -y singularity-container
     else
       echo "ERROR: cannot auto-install singularity on this platform." >&2; exit 1
     fi
