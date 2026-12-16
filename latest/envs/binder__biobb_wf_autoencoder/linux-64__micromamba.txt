@@ -185,7 +185,7 @@ pybind11-abi 11 hc364b38_1 conda-forge
 pybind11-global 3.0.4 pyh648e204_0 conda-forge
 pydantic 2.14.4 pyh5ded981_0 conda-forge
 pydantic-core 2.50.5 py313ha296275_0 conda-forge
-pyparsing 3.3.2 pyhcf101f3_0 conda-forge
+pyparsing 3.3.4 pyh5ded981_0 conda-forge
 pyside6 6.12.1 py313hd9d88b3_0 conda-forge
 pytables 3.11.1 py313h2e8a480_10 conda-forge
 python 3.13.18 hf47f18c_101_cp313 conda-forge
@@ -205,7 +205,7 @@ requests 2.34.2 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py313ha296275_1 conda-forge
 s2n 1.7.15 hd0c8d78_1 conda-forge
-scikit-build-core 1.1.2 pyhcb39dcd_0 conda-forge
+scikit-build-core 1.2.0 pyhcb39dcd_0 conda-forge
 scikit-learn 1.7.2 py313h06d4379_0 conda-forge
 scipy 1.18.1 py313hb5f73ae_5 conda-forge
 setuptools 84.2.1 pyhe730653_0 conda-forge

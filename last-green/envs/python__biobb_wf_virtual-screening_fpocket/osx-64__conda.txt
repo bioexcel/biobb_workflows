@@ -118,7 +118,7 @@ pthread-stubs 0.4 hd115831_1004 conda-forge
 pydantic 2.14.4 pyh5ded981_0 conda-forge
 pydantic-core 2.50.5 py312h18719b2_0 conda-forge
 pygments 2.21.0 pyhcf101f3_0 conda-forge
-pyparsing 3.3.3 pyh5ded981_0 conda-forge
+pyparsing 3.3.4 pyh5ded981_0 conda-forge
 python 3.12.15 h6907cb8_1_cpython conda-forge
 python-dateutil 4.0.0 pyh5ded981_0 conda-forge
 python-gil 3.12.16 hd8ed1ab_0 conda-forge

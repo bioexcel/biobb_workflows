@@ -50,7 +50,7 @@ haddock_biobb 2025.11 pyhdfd78af_0 bioconda
 httpcore2 2.18.1 pyh5ded981_0 conda-forge
 httpx2 2.18.1 pyhdcde35f_0 conda-forge
 idna 3.22 pyh5ded981_0 conda-forge
-importlib-metadata 10.0.0 pyh5ded981_0 conda-forge
+importlib-metadata 10.2.0 pyh5ded981_0 conda-forge
 ipykernel 7.4.0 pyhdba7688_0 conda-forge
 ipython 9.19.1 pyh53cf698_0 conda-forge
 ipython_pygments_lexers 1.2.0 pyh5ded981_0 conda-forge
@@ -80,6 +80,7 @@ jupyterlab_widgets 3.0.17 pyhcf101f3_0 conda-forge
 kaleido-core 0.2.1 h27ca646_0 conda-forge
 krb5 1.22.3 hb6bde72_1 conda-forge
 lark 1.3.1 pyhd8ed1ab_0 conda-forge
+lazy-importer 0.1.0 pyh5ded981_0 conda-forge
 libabseil 20260817.0 cxx17_h08226d7_2 conda-forge
 libblas 3.11.0 12_h51639a9_openblas conda-forge
 libcblas 3.11.0 12_hb0561ab_openblas conda-forge
@@ -136,7 +137,7 @@ pip 26.3.1 pyh8b19718_0 conda-forge
 platformdirs 4.15.1 pyh5ded981_0 conda-forge
 plotly 7.2.0 pyhd8ed1ab_0 conda-forge
 pluggy 1.7.0 pyh5ded981_0 conda-forge
-prometheus_client 0.26.0 pyhd8ed1ab_0 conda-forge
+prometheus_client 0.27.0 pyhd8ed1ab_0 conda-forge
 prompt-toolkit 3.0.53 pyha770c72_0 conda-forge
 prompt_toolkit 3.0.53 hd8ed1ab_0 conda-forge
 psutil 7.2.2 py312h4de8a2e_4 conda-forge
@@ -173,7 +174,7 @@ rfc3986-validator 0.1.1 pyh9f0ad1d_0 conda-forge
 rfc3987-syntax 1.1.0 pyhe01879c_1 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py312he24b0df_1 conda-forge
-scikit-build-core 1.1.2 pyhcb39dcd_0 conda-forge
+scikit-build-core 1.2.0 pyhcb39dcd_0 conda-forge
 scipy 1.18.1 py312h3c5d247_5 conda-forge
 send2trash 2.2.0 pyhd24e8f7_0 conda-forge
 setuptools 84.2.1 pyhe730653_0 conda-forge

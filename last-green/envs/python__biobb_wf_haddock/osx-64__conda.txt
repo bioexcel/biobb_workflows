@@ -98,7 +98,7 @@ referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.9.1 py312h9353f30_1 conda-forge
-scikit-build-core 1.1.2 pyhcb39dcd_0 conda-forge
+scikit-build-core 1.2.0 pyhcb39dcd_0 conda-forge
 scipy 1.18.1 py312hc0b671c_5 conda-forge
 setuptools 84.2.1 pyhe730653_0 conda-forge
 sleef 3.9.0 h57651c5_1 conda-forge

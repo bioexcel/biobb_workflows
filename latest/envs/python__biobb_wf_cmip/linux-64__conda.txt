@@ -173,7 +173,7 @@ pydantic 2.14.4 pyh5ded981_0 conda-forge
 pydantic-core 2.50.5 py313ha296275_0 conda-forge
 pyedr 0.8.0 pyhd8ed1ab_1 conda-forge
 pygments 2.21.0 pyhcf101f3_0 conda-forge
-pyparsing 3.3.3 pyh5ded981_0 conda-forge
+pyparsing 3.3.4 pyh5ded981_0 conda-forge
 python 3.13.18 hf47f18c_101_cp313 conda-forge
 python-dateutil 4.0.0 pyh5ded981_0 conda-forge
 python-gil 3.13.18 h4df99d1_101 conda-forge

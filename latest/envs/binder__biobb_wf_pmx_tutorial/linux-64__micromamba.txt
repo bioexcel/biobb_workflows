@@ -150,7 +150,7 @@ plotly 7.2.0 pyhd8ed1ab_0 conda-forge
 pmx_biobb 5.2.2 py313hd978853_5 bioconda
 pthread-stubs 0.4 h7cc23a3_1004 conda-forge
 pycairo 1.29.2 py313h0e1c009_1 conda-forge
-pyparsing 3.3.3 pyh5ded981_0 conda-forge
+pyparsing 3.3.4 pyh5ded981_0 conda-forge
 python 3.13.18 hf47f18c_101_cp313 conda-forge
 python-dateutil 4.0.0 pyh5ded981_0 conda-forge
 python-gil 3.13.18 h4df99d1_101 conda-forge
