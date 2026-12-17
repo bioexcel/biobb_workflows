@@ -132,7 +132,7 @@ libtiff 4.7.2 h6d37cbf_2 conda-forge
 libtorch 2.14.1 cpu_mkl_h726c6bf_102 conda-forge
 libuuid 2.42.4 hcfc3c73_1 conda-forge
 libuv 1.52.1 h280c20c_1 conda-forge
-libvulkan-loader 1.4.363.0 h0e34353_0 conda-forge
+libvulkan-loader 1.4.370.0 h0e34353_0 conda-forge
 libwebp-base 1.6.0 hd42ef1d_1 conda-forge
 libxcb 1.17.0 hb83e432_3 conda-forge
 libxcrypt 4.4.38 h280c20c_0 conda-forge

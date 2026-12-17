@@ -222,7 +222,7 @@ tornado 6.6.2 py312ha4286a6_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
 truststore 0.10.5 pyh5ded981_0 conda-forge
 turbohtml 1.17.3 py312ha4286a6_0 conda-forge
-typer 0.29.3 pyh5ded981_0 conda-forge
+typer 0.29.4 pyh5ded981_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge

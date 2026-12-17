@@ -182,7 +182,7 @@ tbb 2023.2.0 haa8c3ee_0 conda-forge
 tcm 1.6.0 haa8c3ee_0 conda-forge
 tk 8.6.13 noxft_h1df4ec4_4 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
-typer 0.29.3 pyh5ded981_0 conda-forge
+typer 0.29.4 pyh5ded981_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
