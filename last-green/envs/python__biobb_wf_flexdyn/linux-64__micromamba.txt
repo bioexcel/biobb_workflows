@@ -44,7 +44,7 @@ flexserv 1.0.2 h9406089_4 bioconda
 fonttools 4.69.1 py312h8b7ec3f_1 conda-forge
 freesasa 2.2.1 hd8ed1ab_5 conda-forge
 freesasa-python 2.2.1 py312h4c3975b_1 conda-forge
-freetype 2.15.0 ha770c72_0 conda-forge
+freetype 2.15.0 h83a4d98_1 conda-forge
 gemmi 0.7.5 py312h27102bb_0 conda-forge
 gmp 6.3.0 hfd2156b_3 conda-forge
 gmpy2 2.3.2 py312h04c1168_2 conda-forge
@@ -75,8 +75,8 @@ libedit 3.1.20260512 pl5321h373387f_0 conda-forge
 libev 4.33 h280c20c_3 conda-forge
 libexpat 2.11.0 hd2095e1_0 conda-forge
 libffi 3.7.0 h81df57d_1 conda-forge
-libfreetype 2.15.0 ha770c72_0 conda-forge
-libfreetype6 2.15.0 h5e6c136_0 conda-forge
+libfreetype 2.15.0 hfc2019e_1 conda-forge
+libfreetype6 2.15.0 h287fe76_1 conda-forge
 libgcc 16.2.0 ha9f2e26_8 conda-forge
 libgcc-ng 16.2.0 h69a702a_8 conda-forge
 libgfortran 16.2.0 h69a702a_8 conda-forge
@@ -85,7 +85,7 @@ libgfortran5 16.2.0 h6b99dfc_8 conda-forge
 libgomp 16.2.0 he0feb66_8 conda-forge
 libhwloc 2.13.0 default_he001693_1000 conda-forge
 libiconv 1.18 h0cb94f2_3 conda-forge
-libjpeg-turbo 3.2.1 h7cc23a3_0 conda-forge
+libjpeg-turbo 3.2.2 h7cc23a3_0 conda-forge
 liblapack 3.11.0 12_h47877c9_openblas conda-forge
 liblzma 5.8.5 h7cc23a3_0 conda-forge
 libnetcdf 4.10.1 nompi_he3e3c8e_201 conda-forge

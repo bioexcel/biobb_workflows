@@ -114,7 +114,7 @@ typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
 urllib3 2.8.1 pyh5ded981_0 conda-forge
-virtualenv 21.18.1 pyh5ded981_0 conda-forge
+virtualenv 21.19.0 pyh5ded981_0 conda-forge
 wheel 0.48.0 pyhd8ed1ab_0 conda-forge
 xxhash 0.8.3 hd5b56d2_1 conda-forge
 yaml 0.2.7 h5a9b756_0 conda-forge
