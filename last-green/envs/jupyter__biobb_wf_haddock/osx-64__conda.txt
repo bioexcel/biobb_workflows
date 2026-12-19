@@ -71,7 +71,7 @@ jupyter_client 8.10.0 pyhcf101f3_0 conda-forge
 jupyter_console 6.6.3 pyh5ded981_2 conda-forge
 jupyter_core 5.9.1 pyhc90fa1f_0 conda-forge
 jupyter_events 0.12.1 pyhcf101f3_0 conda-forge
-jupyter_server 2.21.2 pyh5ded981_0 conda-forge
+jupyter_server 2.21.3 pyh5ded981_0 conda-forge
 jupyter_server_terminals 0.5.4 pyhcf101f3_0 conda-forge
 jupyterlab 4.7.0 pyhd8ed1ab_0 conda-forge
 jupyterlab_pygments 0.3.0 pyhd8ed1ab_2 conda-forge
@@ -137,7 +137,7 @@ pathspec 1.1.1 pyhd8ed1ab_0 conda-forge
 pdb-tools 2.7.1 pyh5ded981_0 conda-forge
 pexpect 4.9.0 pyhd8ed1ab_1 conda-forge
 pip 26.3.1 pyh8b19718_0 conda-forge
-platformdirs 4.15.1 pyh5ded981_0 conda-forge
+platformdirs 4.16.0 pyh5ded981_0 conda-forge
 plotly 7.2.0 pyhd8ed1ab_0 conda-forge
 pluggy 1.7.0 pyh5ded981_0 conda-forge
 prometheus_client 0.27.0 pyhd8ed1ab_0 conda-forge
@@ -155,7 +155,7 @@ pydantic-core 2.50.5 py312h18719b2_0 conda-forge
 pygments 2.21.0 pyhcf101f3_0 conda-forge
 pyobjc-core 13.1 py312h4494323_0 conda-forge
 pyobjc-framework-cocoa 13.1 py312h26a99e8_0 conda-forge
-pyproject-api 1.14.1 pyh5ded981_0 conda-forge
+pyproject-api 1.14.2 pyh5ded981_0 conda-forge
 python 3.12.16 h6907cb8_0_cpython conda-forge
 python-abi3 3.12 he1d15d4_3 conda-forge
 python-dateutil 4.0.0 pyh5ded981_0 conda-forge
@@ -194,10 +194,10 @@ toml 0.10.2 pyhcf101f3_3 conda-forge
 tomli 2.5.0 pyh5ded981_0 conda-forge
 tomli-w 1.2.0 pyhd8ed1ab_0 conda-forge
 tornado 6.6.2 py312ha4286a6_0 conda-forge
-tox 4.69.1 pyh5ded981_0 conda-forge
+tox 4.70.0 pyh5ded981_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
 truststore 0.10.5 pyh5ded981_0 conda-forge
-turbohtml 1.17.3 py312ha4286a6_0 conda-forge
+turbohtml 1.17.4 py312ha4286a6_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
