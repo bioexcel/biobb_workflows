@@ -34,7 +34,7 @@ contourpy 1.4.0 py312h4d1dcc2_3 conda-forge
 cpython 3.12.16 py312hd8ed1ab_0 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 fftw 3.3.10 nompi_h292e606_110 conda-forge
-filelock 4.6.0 pyh5ded981_0 conda-forge
+filelock 4.7.0 pyh5ded981_0 conda-forge
 font-ttf-dejavu-sans-mono 2.37 hc364b38_1 conda-forge
 font-ttf-inconsolata 3.000 hc364b38_1 conda-forge
 font-ttf-source-code-pro 2.038 hc364b38_1 conda-forge
@@ -59,7 +59,7 @@ joblib 1.6.0 pyhcf101f3_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
 kiwisolver 1.5.1 py312h4d1dcc2_5 conda-forge
-krb5 1.22.3 h572baa9_1 conda-forge
+krb5 1.22.5 h572baa9_0 conda-forge
 lcms2 2.20 h4e6bd4b_0 conda-forge
 lerc 4.3.0 h64318d8_0 conda-forge
 libaec 1.1.8 h306069d_1 conda-forge
@@ -84,7 +84,7 @@ libgfortran5 14.2.0 h51e75f0_103 conda-forge
 libglib 2.90.3 hb20faa6_0 conda-forge
 libiconv 1.18 h4ae439b_3 conda-forge
 libintl 1.0 h98e67c8_1 conda-forge
-libjpeg-turbo 3.2.2 h5a9b756_1 conda-forge
+libjpeg-turbo 3.2.2 h5a9b756_2 conda-forge
 liblapack 3.11.0 5_h859234e_openblas conda-forge
 liblzma 5.8.5 ha1762fc_0 conda-forge
 libnetcdf 4.9.2 nompi_h6054f6d_118 conda-forge

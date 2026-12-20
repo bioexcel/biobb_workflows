@@ -58,7 +58,7 @@ jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
 keyutils 1.6.3 h7cc23a3_1 conda-forge
 kiwisolver 1.5.1 py313h2551ef2_5 conda-forge
-krb5 1.22.3 hcdfc7bb_1 conda-forge
+krb5 1.22.5 hcdfc7bb_0 conda-forge
 lcms2 2.20 h9073bf1_0 conda-forge
 ld_impl_linux-64 2.46.1 default_hbd61a6d_103 conda-forge
 lerc 4.3.0 he78707d_0 conda-forge
@@ -96,7 +96,7 @@ libgomp 16.2.0 he0feb66_8 conda-forge
 libharfbuzz 15.0.0 h23af247_0 conda-forge
 libhwloc 2.15.0 default_hd7c4d0c_1001 conda-forge
 libiconv 1.18 h0cb94f2_3 conda-forge
-libjpeg-turbo 3.2.2 hebe6cf0_1 conda-forge
+libjpeg-turbo 3.2.2 hebe6cf0_2 conda-forge
 liblapack 3.11.0 12_h47877c9_openblas conda-forge
 libllvm23 23.1.6 h474f4eb_0 conda-forge
 liblzma 5.8.5 h7cc23a3_0 conda-forge

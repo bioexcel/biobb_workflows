@@ -65,7 +65,7 @@ jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
 khronos-opencl-icd-loader 2024.10.24 hd115831_2 conda-forge
 kiwisolver 1.5.1 py314h5ca72fe_5 conda-forge
-krb5 1.22.3 h572baa9_1 conda-forge
+krb5 1.22.5 h572baa9_0 conda-forge
 lcms2 2.20 h4e6bd4b_0 conda-forge
 lerc 4.3.0 h64318d8_0 conda-forge
 libaec 1.1.8 h306069d_1 conda-forge
@@ -93,7 +93,7 @@ libharu 2.4.6 hb468ce4_0 conda-forge
 libhwloc 2.13.0 default_h4e3125e_1000 conda-forge
 libiconv 1.18 h4ae439b_3 conda-forge
 libintl 1.0 h98e67c8_1 conda-forge
-libjpeg-turbo 3.2.2 h5a9b756_1 conda-forge
+libjpeg-turbo 3.2.2 h5a9b756_2 conda-forge
 liblapack 3.11.0 12_h859234e_openblas conda-forge
 liblzma 5.8.5 ha1762fc_0 conda-forge
 libmpdec 4.0.0 ha1e9b39_2 conda-forge

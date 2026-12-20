@@ -60,7 +60,7 @@ jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
 keyutils 1.6.3 h7cc23a3_1 conda-forge
 kiwisolver 1.5.1 py314h5383ef5_5 conda-forge
-krb5 1.22.3 hcdfc7bb_1 conda-forge
+krb5 1.22.5 hcdfc7bb_0 conda-forge
 lcms2 2.20 h9073bf1_0 conda-forge
 ld_impl_linux-64 2.46.1 bootstrap_ha15bf96_3 conda-forge
 lerc 4.3.0 he78707d_0 conda-forge
@@ -86,7 +86,7 @@ libgomp 16.2.0 he0feb66_8 conda-forge
 libharfbuzz 15.2.0 h3ca84f1_1 conda-forge
 libhwloc 2.15.0 default_hd7c4d0c_1001 conda-forge
 libiconv 1.18 h0cb94f2_3 conda-forge
-libjpeg-turbo 3.2.2 hebe6cf0_1 conda-forge
+libjpeg-turbo 3.2.2 hebe6cf0_2 conda-forge
 liblapack 3.11.0 12_h47877c9_openblas conda-forge
 liblzma 5.8.5 h7cc23a3_0 conda-forge
 libmpdec 4.0.0 hb03c661_2 conda-forge
@@ -119,7 +119,6 @@ mdurl 0.1.2 pyhd8ed1ab_1 conda-forge
 mkl 2026.2.1 hd2095e1_11 conda-forge
 mpc 1.4.1 ha2cb11d_0 conda-forge
 mpfr 4.2.2 ha2cb11d_1 conda-forge
-mpi 1.0 openmpi conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
 narwhals 2.31.0 pyh5ded981_0 conda-forge
