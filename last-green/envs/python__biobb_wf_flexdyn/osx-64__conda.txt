@@ -70,7 +70,7 @@ jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
 khronos-opencl-icd-loader 2024.10.24 hd115831_2 conda-forge
 kiwisolver 1.5.1 py312h4d1dcc2_5 conda-forge
-krb5 1.22.5 h572baa9_0 conda-forge
+krb5 1.22.5 hfdcdd72_1 conda-forge
 lcms2 2.20 h4e6bd4b_0 conda-forge
 lerc 4.3.0 h64318d8_0 conda-forge
 libaec 1.1.8 h306069d_1 conda-forge
