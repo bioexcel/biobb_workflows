@@ -14,3 +14,4 @@ biobb_structure_checking==3.16.5
 
 # non-biobb python dependencies
 matplotlib  # biobb plotting tools; conda pulls it in, pip does not
+biopython==1.88  # as the conda env: newer Biopython has no SeqIO.FastaIO.as_fasta, which biobb_structure_checking 3.16.5 calls (step0 AttributeError)
