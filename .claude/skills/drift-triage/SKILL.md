@@ -29,7 +29,8 @@ language: say what broke, why, what you propose, how sure you are.
 ## Procedure
 
 1. **Collect.** Run the collector (no arguments = latest scheduled runs + issues; add
-   `--run <id>` for a specific failed run). Read the whole pack.
+   `--run <id>` for a specific failed run). Read the whole pack. Jobs that the weekly
+   issue's table shows as "failed, then passed on `main`" are already fixed: skip them.
 2. **Group.** Failures with the same root cause count once (e.g. one missing binary
    breaks 7 workflows on 3 flavours). Write down, per group: the workflows and flavours,
    the first error, since when (last green scheduled run / last-green snapshot date).
@@ -61,8 +62,12 @@ language: say what broke, why, what you propose, how sure you are.
    **What broke:** <workflows, flavours, the failing step>
    **Why:** <cause in plain words> — evidence: <log line / version change / date>
    **Proposed fix:** <smallest change> (draft PR #<n> | not prepared because <reason>)
+   **What to do:** <merge the PR and wait | the exact re-run command | nothing yet, because ...>
    **Confidence:** high / medium / low, and what would confirm it
    ```
+
+   Take "What to do" from the next section; never write a command that is not there
+   without checking that the workflow has that trigger.
 6. **Prepare the fix** only when it is small and safe (a pin, a CI line, a build pin):
    - branch `claude/drift-<YYYYMMDD>-<short-slug>` from `main`;
    - follow AGENTS.md (a biobb version change also updates requirements.txt, the
@@ -72,6 +77,34 @@ language: say what broke, why, what you propose, how sure you are.
    - push and open a **draft** PR (`gh pr create --draft`) that links the issue and
      contains the explanation. The push runs the touched workflows' tests on the branch
      (test-what-you-changed): mention them in the PR.
+
+## Re-run, or merge and wait?
+
+A re-run (`gh run rerun`) uses the code of the ORIGINAL run: a fix merged later in this
+repo is not in it, so the test fails again. Choose by where the fix is:
+
+| The fix is | What to tell the user |
+| --- | --- |
+| nowhere: outside service, rate limit, GitHub capacity | `gh run rerun <run_id> --failed`. The weekly issue updates when it ends |
+| in this repo (e.g. a draft PR) | merge it; do NOT re-run the failed run. The merge starts the tests of what changed on `main`, and the weekly issue closes a few minutes after they pass, if nothing else is red |
+| in this repo, but the merge starts no test of the failing flavour (check the `push: paths:` of its workflow) | after the merge, start it by hand on `main` (commands below) |
+| in a tutorial (jupyter) repo | after the push to its `main`: `gh run rerun <run_id> --failed`. The Docker, Jupyter, Colab, macOS and Binder tests download the tutorial again in every run |
+
+Start a test by hand (`-f wf_names=<folder>[,<folder>]`; without it, all of them):
+
+| Tests | Command |
+| --- | --- |
+| Python (conda) | `gh workflow run python-tests.yaml -f wf_names=...` |
+| Python (containers) | `gh workflow run python-container-tests.yaml -f wf_names=...` |
+| CWL, Airflow, Nextflow, Jupyter, Docker | `gh workflow run flavour-tests.yaml -f flavour=<cwl, airflow, nextflow, jupyter or docker> -f wf_names=...` |
+| Galaxy | `gh workflow run galaxy-tests.yaml -f wf_names=...` |
+| Colab, macOS, Binder | `gh workflow run <colab-check, macos-notebooks or binder-check>.yaml -f wf_names=...`. Does not turn the weekly issue green (its inputs can test something else than `main`): re-run the failed run for that |
+
+`cwl-tests.yaml`, `airflow-tests.yaml`, `nextflow-tests.yaml` and `jupyter-tests.yaml`
+cannot be started by hand (HTTP 422, no `workflow_dispatch`).
+
+The issues close by themselves: "Drift: weekly tests" as above, "Drift: daily check" at the
+next daily check that is green. Closing one by hand does not last while something is red.
 
 ## Who you run for (two modes)
 

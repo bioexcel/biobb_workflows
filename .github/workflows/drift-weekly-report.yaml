@@ -6,6 +6,10 @@ name: Drift weekly report
 # set of failing jobs of the finished workflow changed since its previous scheduled
 # run; the issue is closed when the whole round is green.
 #
+# Test runs on main that were not scheduled (the push of a merged fix, a run by hand)
+# refresh the issue too: a failed test that passes later on main counts as fixed. They
+# never comment and never start the triage (TRIGGER_PATH is empty for them).
+#
 # workflow_run only fires for this file on the default branch.
 
 on:
@@ -25,9 +29,11 @@ on:
     types: [completed]
   workflow_dispatch:
 
-# a singleton: two test workflows can finish at the same time (Wed, Thu)
+# a singleton: two test workflows can finish at the same time (Wed, Thu). Push runs have
+# their own group per branch: GitHub keeps only ONE waiting run per group, so a push must
+# not replace the waiting report of a scheduled run (its comment and triage would be lost).
 concurrency:
-  group: drift-weekly-report
+  group: drift-weekly-report${{ github.event.workflow_run.event == 'push' && format('-push-{0}', github.event.workflow_run.head_branch) || '' }}
   cancel-in-progress: false
 
 permissions:
@@ -36,12 +42,11 @@ permissions:
 jobs:
   report:
     name: 'Update the Drift: weekly tests issue'
-    # scheduled runs, plus the Colab checks the daily check starts when Colab changes
+    # scheduled runs, and the pushes and manual runs on main (may show that a test is fixed)
     if: >-
       github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'schedule' ||
-      (github.event.workflow_run.event == 'workflow_dispatch' &&
-       github.event.workflow_run.actor.login == 'github-actions[bot]' &&
-       github.event.workflow_run.path == '.github/workflows/colab-check.yaml')
+      ((github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') &&
+       github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     outputs:
       red: ${{ steps.sum.outputs.red }}
@@ -55,7 +60,14 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
       ASSIGNEE: ${{ vars.DRIFT_ASSIGNEE }}
-      TRIGGER_PATH: ${{ github.event.workflow_run.path }}
+      # the workflow whose new failures are commented: only for scheduled runs, plus the
+      # Colab checks the daily check starts when Colab changes
+      TRIGGER_PATH: >-
+        ${{ (github.event.workflow_run.event == 'schedule' ||
+             (github.event.workflow_run.event == 'workflow_dispatch' &&
+              github.event.workflow_run.actor.login == 'github-actions[bot]' &&
+              github.event.workflow_run.path == '.github/workflows/colab-check.yaml'))
+            && github.event.workflow_run.path || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Summarise the latest scheduled runs
