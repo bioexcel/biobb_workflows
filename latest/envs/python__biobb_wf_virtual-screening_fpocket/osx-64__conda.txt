@@ -79,7 +79,7 @@ libjpeg-turbo 3.2.2 h5a9b756_2 conda-forge
 liblapack 3.11.0 12_h859234e_openblas conda-forge
 liblzma 5.8.5 ha1762fc_0 conda-forge
 libnetcdf 4.9.2 nompi_h6054f6d_118 conda-forge
-libnghttp2 1.71.0 hb4d0c77_1 conda-forge
+libnghttp2 1.72.0 hb4d0c77_0 conda-forge
 libopenblas 0.3.34 openmp_h5c7ac21_1 conda-forge
 libpng 1.6.59 h4382c61_0 conda-forge
 libpsl 0.23.1 h4cf6d67_3 conda-forge
@@ -94,7 +94,7 @@ libzip 1.12.1 h99362d9_0 conda-forge
 libzlib 1.3.2 ha1762fc_4 conda-forge
 llvm-openmp 23.1.7 h6158462_0 conda-forge
 lz4-c 1.11.1 h484783a_0 conda-forge
-markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
+markdown-it-py 4.4.0 pyhd8ed1ab_0 conda-forge
 markupsafe 3.0.4 py312h9d40a6d_5 conda-forge
 matplotlib-base 3.10.9 py312h7609456_0 conda-forge
 mdurl 0.1.2 pyhd8ed1ab_1 conda-forge

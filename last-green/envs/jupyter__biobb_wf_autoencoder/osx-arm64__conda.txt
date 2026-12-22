@@ -143,7 +143,7 @@ liblapack 3.11.0 12_hd9741b5_openblas conda-forge
 liblzma 5.8.5 hd9a3630_0 conda-forge
 libmpdec 4.0.0 h84a0fba_2 conda-forge
 libnetcdf 4.10.1 nompi_hcb02a8c_204 conda-forge
-libnghttp2 1.71.0 hf8569fa_1 conda-forge
+libnghttp2 1.72.0 hf8569fa_0 conda-forge
 libopenblas 0.3.34 openmp_h5e6e99c_1 conda-forge
 libpng 1.6.59 hf5e6511_0 conda-forge
 libprotobuf 7.35.1 hcde48f4_4 conda-forge
@@ -167,7 +167,7 @@ lightning-utilities 0.15.3 pyhd8ed1ab_0 conda-forge
 llvm-openmp 23.1.7 ha11b98b_0 conda-forge
 llvmlite 0.50.0 py314h26dbf2b_2 conda-forge
 lz4-c 1.11.1 ha89b795_0 conda-forge
-markdown-it-py 4.3.0 pyhd8ed1ab_0 conda-forge
+markdown-it-py 4.4.0 pyhd8ed1ab_0 conda-forge
 markupsafe 3.0.4 py314he08ecf6_5 conda-forge
 matplotlib 3.11.2 py314he55896b_2 conda-forge
 matplotlib-base 3.11.2 py314h0f8914a_2 conda-forge

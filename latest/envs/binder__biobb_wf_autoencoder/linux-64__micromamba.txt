@@ -115,7 +115,7 @@ libllvm23 23.1.6 h474f4eb_0 conda-forge
 liblzma 5.8.5 h7cc23a3_0 conda-forge
 libmpdec 4.0.0 hb03c661_2 conda-forge
 libnetcdf 4.10.1 nompi_h2fe5489_203 conda-forge
-libnghttp2 1.71.0 hc5e5977_1 conda-forge
+libnghttp2 1.72.0 hc5e5977_0 conda-forge
 libntlm 1.8 hebe6cf0_3 conda-forge
 libopengl 1.7.1 ha4b6fd6_0 conda-forge
 libpciaccess 0.19 hb03c661_1 conda-forge

@@ -99,7 +99,7 @@ libjpeg-turbo 3.2.2 hebe6cf0_2 conda-forge
 liblapack 3.11.0 12_h47877c9_openblas conda-forge
 liblzma 5.8.5 h7cc23a3_0 conda-forge
 libnetcdf 4.10.1 nompi_h2fe5489_203 conda-forge
-libnghttp2 1.71.0 hc5e5977_1 conda-forge
+libnghttp2 1.72.0 hc5e5977_0 conda-forge
 libnsl 2.0.1 hb9d3cd8_1 conda-forge
 libopenblas 0.3.34 pthreads_hf13c14d_2 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
