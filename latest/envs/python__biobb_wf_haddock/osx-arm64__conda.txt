@@ -40,9 +40,9 @@ libcblas 3.11.0 12_hb0561ab_openblas conda-forge
 libcxx 23.1.7 hc645fd0_0 conda-forge
 libexpat 2.11.0 h367fcd6_0 conda-forge
 libffi 3.7.0 h47dc5ef_1 conda-forge
-libgcc 16.2.0 h3cf6597_8 conda-forge
-libgfortran 16.2.0 h07b0088_8 conda-forge
-libgfortran5 16.2.0 hdb7a957_8 conda-forge
+libgcc 16.2.0 h3cf6597_10 conda-forge
+libgfortran 16.2.0 h07b0088_10 conda-forge
+libgfortran5 16.2.0 hdb7a957_10 conda-forge
 liblapack 3.11.0 12_hd9741b5_openblas conda-forge
 liblzma 5.8.5 hd9a3630_0 conda-forge
 libopenblas 0.3.34 openmp_h5e6e99c_1 conda-forge
@@ -64,7 +64,7 @@ ncurses 6.6 he64c551_1 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 nomkl 1.0 h5ca1d4c_0 conda-forge
 numpy 2.5.5 py312h5b140a5_1 conda-forge
-onednn 3.14.2 omp_hf8bcd58_2 conda-forge
+onednn 3.15 omp_h6e26794_0 conda-forge
 openssl 3.6.5 h55eecbc_0 conda-forge
 optree 0.20.0 py312h1178310_3 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge

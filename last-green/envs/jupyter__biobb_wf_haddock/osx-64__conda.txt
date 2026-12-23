@@ -88,9 +88,9 @@ libcxx 23.1.7 h88b51c2_0 conda-forge
 libedit 3.1.20260512 pl5321hba2e2ab_0 conda-forge
 libexpat 2.11.0 h3332baf_0 conda-forge
 libffi 3.7.0 h6b3a05b_1 conda-forge
-libgcc 16.2.0 h13771c8_9 conda-forge
-libgfortran 16.2.0 h7e5c614_9 conda-forge
-libgfortran5 16.2.0 h2539e6c_9 conda-forge
+libgcc 16.2.0 h13771c8_10 conda-forge
+libgfortran 16.2.0 h7e5c614_10 conda-forge
+libgfortran5 16.2.0 h2539e6c_10 conda-forge
 libhwloc 2.15.0 default_h714a4ab_1001 conda-forge
 libiconv 1.18 h4ae439b_3 conda-forge
 liblapack 3.9.0 20_osx64_mkl conda-forge
@@ -125,7 +125,7 @@ networkx 3.7 pyhc364b38_0 conda-forge
 notebook 7.7.0 pyh5ded981_0 conda-forge
 notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge
 numpy 2.5.5 py312h722b997_1 conda-forge
-onednn 3.14.2 omp_hc5da41c_2 conda-forge
+onednn 3.15 omp_h180d284_0 conda-forge
 openssl 3.6.5 h332eb6d_0 conda-forge
 optree 0.20.0 py312hababfa3_3 conda-forge
 overrides 7.7.0 pyhd8ed1ab_1 conda-forge
@@ -152,7 +152,7 @@ pybind11-global 3.1.0 pyh648e204_0 conda-forge
 pycparser 3.12 pyh5ded981_1 conda-forge
 pydantic 2.14.4 pyh5ded981_0 conda-forge
 pydantic-core 2.50.5 py312h18719b2_0 conda-forge
-pygments 2.21.0 pyhcf101f3_0 conda-forge
+pygments 2.21.1 pyh5ded981_0 conda-forge
 pyobjc-core 13.1 py312h4494323_0 conda-forge
 pyobjc-framework-cocoa 13.1 py312h26a99e8_0 conda-forge
 pyproject-api 1.14.2 pyh5ded981_0 conda-forge

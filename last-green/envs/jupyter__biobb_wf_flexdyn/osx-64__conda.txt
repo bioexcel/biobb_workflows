@@ -221,7 +221,7 @@ pure_eval 0.2.4 pyhd8ed1ab_0 conda-forge
 pycparser 3.12 pyh5ded981_1 conda-forge
 pydantic 2.14.4 pyh5ded981_0 conda-forge
 pydantic-core 2.50.5 py312h18719b2_0 conda-forge
-pygments 2.21.0 pyhcf101f3_0 conda-forge
+pygments 2.21.1 pyh5ded981_0 conda-forge
 pyobjc-core 13.1 py312h4494323_0 conda-forge
 pyobjc-framework-cocoa 13.1 py312h26a99e8_0 conda-forge
 pyparsing 3.1.1 pyhd8ed1ab_0 conda-forge

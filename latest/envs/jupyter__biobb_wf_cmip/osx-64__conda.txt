@@ -203,7 +203,7 @@ pycparser 3.12 pyh5ded981_1 conda-forge
 pydantic 2.14.4 pyh5ded981_0 conda-forge
 pydantic-core 2.50.5 py312h18719b2_0 conda-forge
 pyedr 0.8.0 pyhd8ed1ab_1 conda-forge
-pygments 2.21.0 pyhcf101f3_0 conda-forge
+pygments 2.21.1 pyh5ded981_0 conda-forge
 pyobjc-core 13.1 py312h4494323_0 conda-forge
 pyobjc-framework-cocoa 13.1 py312h26a99e8_0 conda-forge
 pyparsing 3.3.4 pyh5ded981_0 conda-forge
@@ -265,7 +265,7 @@ webcolors 25.10.0 pyhd8ed1ab_0 conda-forge
 websocket-client 1.9.2 pyh5ded981_1 conda-forge
 wheel 0.48.0 pyhd8ed1ab_0 conda-forge
 widgetsnbextension 4.0.16 pyhd8ed1ab_0 conda-forge
-wrapt 2.5.2 py312h8be31a5_0 conda-forge
+wrapt 2.5.2 py312hb2825a9_1 conda-forge
 xorg-libice 1.1.2 ha3d0635_0 conda-forge
 xorg-libsm 1.2.6 ha3d0635_1 conda-forge
 xorg-libx11 1.8.14 h2478c6c_0 conda-forge
