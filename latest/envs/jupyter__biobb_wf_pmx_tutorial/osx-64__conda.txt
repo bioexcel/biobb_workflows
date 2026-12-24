@@ -17,7 +17,7 @@ aws-c-auth 1.1.0 h1759b57_1 conda-forge
 aws-c-cal 1.0.0 hce374d8_2 conda-forge
 aws-c-common 1.0.7 h5a9b756_1 conda-forge
 aws-c-compression 1.0.0 hce374d8_2 conda-forge
-aws-c-http 1.3.2 h54fbb6c_0 conda-forge
+aws-c-http 1.3.3 h54fbb6c_0 conda-forge
 aws-c-io 1.1.4 hdb854d4_3 conda-forge
 aws-c-s3 1.5.3 hbc72b7b_2 conda-forge
 aws-c-sdkutils 1.0.1 hce374d8_1 conda-forge
@@ -73,8 +73,8 @@ gromacs 2026.3 nompi_h77463b1_100 conda-forge
 h11 0.16.0 pyhcf101f3_1 conda-forge
 hdf4 4.2.15 hbb1a10c_9 conda-forge
 hdf5 2.3.0 nompi_h38469d6_100 conda-forge
-httpcore2 2.18.1 pyh5ded981_0 conda-forge
-httpx2 2.18.1 pyhdcde35f_0 conda-forge
+httpcore2 2.18.2 pyh5ded981_0 conda-forge
+httpx2 2.18.2 pyh3e603af_0 conda-forge
 icu 78.3 py313hbf1d544_2 conda-forge
 idna 3.22 pyh5ded981_0 conda-forge
 importlib-metadata 10.2.0 pyh5ded981_0 conda-forge
@@ -204,7 +204,7 @@ pillow 13.0.0 py314h70613f7_1 conda-forge
 pip 26.3.1 pyh145f28c_0 conda-forge
 pixman 0.46.4 h2fb4741_3 conda-forge
 platformdirs 4.16.0 pyh5ded981_0 conda-forge
-plotly 7.2.0 pyhd8ed1ab_0 conda-forge
+plotly 7.3.0 pyhd8ed1ab_0 conda-forge
 pmx_biobb 5.2.2 py314h9e0d7ba_4 bioconda
 prometheus_client 0.27.0 pyhd8ed1ab_0 conda-forge
 prompt-toolkit 3.0.53 pyha770c72_0 conda-forge

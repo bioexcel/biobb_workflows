@@ -76,8 +76,8 @@ libcurl 8.23.0 ha042cf0_0 conda-forge
 libdeflate 1.26 h351257e_0 conda-forge
 libdrm 2.4.134 h7cc23a3_0 conda-forge
 libedit 3.1.20260512 pl5321h373387f_0 conda-forge
-libegl 1.7.1 ha4b6fd6_0 conda-forge
-libegl-devel 1.7.1 ha4b6fd6_0 conda-forge
+libegl 1.7.1 ha4b6fd6_1 conda-forge
+libegl-devel 1.7.1 ha4b6fd6_1 conda-forge
 libev 4.33 h280c20c_3 conda-forge
 libexpat 2.11.0 hd2095e1_0 conda-forge
 libffi 3.7.0 h81df57d_1 conda-forge
@@ -86,12 +86,12 @@ libfreetype6 2.15.0 h2c64f3f_2 conda-forge
 libgcc 16.2.0 ha9f2e26_10 conda-forge
 libgfortran 16.2.0 h69a702a_10 conda-forge
 libgfortran5 16.2.0 h6b99dfc_10 conda-forge
-libgl 1.7.1 ha4b6fd6_0 conda-forge
-libgl-devel 1.7.1 ha4b6fd6_0 conda-forge
+libgl 1.7.1 ha4b6fd6_1 conda-forge
+libgl-devel 1.7.1 ha4b6fd6_1 conda-forge
 libglib 2.90.3 hb382ddc_0 conda-forge
-libglvnd 1.7.1 ha4b6fd6_0 conda-forge
-libglx 1.7.1 ha4b6fd6_0 conda-forge
-libglx-devel 1.7.1 ha4b6fd6_0 conda-forge
+libglvnd 1.7.1 ha4b6fd6_1 conda-forge
+libglx 1.7.1 ha4b6fd6_1 conda-forge
+libglx-devel 1.7.1 ha4b6fd6_1 conda-forge
 libgomp 16.2.0 he0feb66_10 conda-forge
 libharfbuzz 15.0.0 h23af247_0 conda-forge
 libhwloc 2.15.0 default_hd7c4d0c_1001 conda-forge
@@ -105,7 +105,7 @@ libnetcdf 4.10.1 nompi_h2fe5489_203 conda-forge
 libnghttp2 1.72.0 hc5e5977_0 conda-forge
 libntlm 1.8 hebe6cf0_3 conda-forge
 libopenblas 0.3.34 pthreads_hf13c14d_2 conda-forge
-libopengl 1.7.1 ha4b6fd6_0 conda-forge
+libopengl 1.7.1 ha4b6fd6_1 conda-forge
 libpciaccess 0.19 hb03c661_1 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
 libpq 19.0 hf93e2bc_5 conda-forge

@@ -76,8 +76,8 @@ gromacs 2026.3 nompi_h26635d9_100 conda-forge
 h11 0.16.0 pyhcf101f3_1 conda-forge
 hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 2.2.0 nompi_h918fce0_103 conda-forge
-httpcore2 2.18.1 pyh5ded981_0 conda-forge
-httpx2 2.18.1 pyhdcde35f_0 conda-forge
+httpcore2 2.18.2 pyh5ded981_0 conda-forge
+httpx2 2.18.2 pyh3e603af_0 conda-forge
 icu 79.1 py314hb486520_0 conda-forge
 idna 3.22 pyh5ded981_0 conda-forge
 importlib-metadata 10.2.0 pyh5ded981_0 conda-forge
@@ -208,7 +208,7 @@ pillow 13.0.0 py312h38079b3_1 conda-forge
 pip 26.3.1 pyh8b19718_0 conda-forge
 pixman 0.46.4 h54a6638_3 conda-forge
 platformdirs 4.16.0 pyh5ded981_0 conda-forge
-plotly 7.2.0 pyhd8ed1ab_0 conda-forge
+plotly 7.3.0 pyhd8ed1ab_0 conda-forge
 prometheus_client 0.27.0 pyhd8ed1ab_0 conda-forge
 prompt-toolkit 3.0.53 pyha770c72_0 conda-forge
 prompt_toolkit 3.0.53 hd8ed1ab_0 conda-forge
