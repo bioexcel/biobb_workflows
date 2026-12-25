@@ -235,7 +235,7 @@ rfc3986-validator 0.1.1 pyh9f0ad1d_0 conda-forge
 rfc3987-syntax 1.1.0 pyhe01879c_1 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
-rpds-py 2026.9.1 py312h9353f30_1 conda-forge
+rpds-py 2026.12.2 py312h9353f30_0 conda-forge
 s2n 1.7.16 hef6a37b_1 conda-forge
 scikit-learn 1.10.0 np2py312h861bbb6_0 conda-forge
 scipy 1.18.1 py312hc0b671c_5 conda-forge

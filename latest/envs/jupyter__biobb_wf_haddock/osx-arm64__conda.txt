@@ -131,7 +131,7 @@ pandas 3.1.2 np2py312hf49124e_1 conda-forge
 pandocfilters 1.5.1 pyh5ded981_0 conda-forge
 parso 0.8.8 pyh5ded981_0 conda-forge
 pathspec 1.1.1 pyhd8ed1ab_0 conda-forge
-pdb-tools 2.7.1 pyh5ded981_0 conda-forge
+pdb-tools 2.7.3 pyh5ded981_0 conda-forge
 pexpect 4.9.0 pyhd8ed1ab_1 conda-forge
 pip 26.3.1 pyh8b19718_0 conda-forge
 platformdirs 4.16.0 pyh5ded981_0 conda-forge
@@ -173,7 +173,7 @@ rfc3339-validator 0.1.4 pyhd8ed1ab_1 conda-forge
 rfc3986-validator 0.1.1 pyh9f0ad1d_0 conda-forge
 rfc3987-syntax 1.1.0 pyhe01879c_1 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
-rpds-py 2026.9.1 py312he24b0df_1 conda-forge
+rpds-py 2026.12.2 py312he24b0df_0 conda-forge
 scikit-build-core 1.2.1 pyhcb39dcd_0 conda-forge
 scipy 1.18.1 py312h3c5d247_5 conda-forge
 send2trash 2.2.0 pyhd24e8f7_0 conda-forge

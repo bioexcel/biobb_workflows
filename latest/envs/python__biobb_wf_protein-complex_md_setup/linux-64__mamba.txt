@@ -169,7 +169,7 @@ referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rich 15.0.0 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
-rpds-py 2026.9.1 py314h7e8cd81_1 conda-forge
+rpds-py 2026.12.2 py314h7e8cd81_0 conda-forge
 s2n 1.7.16 h0b383e7_1 conda-forge
 scikit-learn 1.10.0 np2py314h9e1d7c2_0 conda-forge
 scipy 1.18.1 py314hd3a7d6b_5 conda-forge

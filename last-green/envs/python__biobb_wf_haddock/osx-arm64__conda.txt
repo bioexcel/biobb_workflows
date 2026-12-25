@@ -70,7 +70,7 @@ optree 0.20.0 py312h1178310_3 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
 pandas 3.1.2 np2py312hf49124e_1 conda-forge
 pathspec 1.1.1 pyhd8ed1ab_0 conda-forge
-pdb-tools 2.7.1 pyh5ded981_0 conda-forge
+pdb-tools 2.7.3 pyh5ded981_0 conda-forge
 pip 26.3.1 pyh8b19718_0 conda-forge
 platformdirs 4.16.0 pyh5ded981_0 conda-forge
 plotly 7.3.0 pyhd8ed1ab_0 conda-forge
@@ -92,7 +92,7 @@ readline 8.3 hf868849_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
 requests 2.34.2 pyhcf101f3_0 conda-forge
 rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
-rpds-py 2026.9.1 py312he24b0df_1 conda-forge
+rpds-py 2026.12.2 py312he24b0df_0 conda-forge
 scikit-build-core 1.2.1 pyhcb39dcd_0 conda-forge
 scipy 1.18.1 py312h3c5d247_5 conda-forge
 setuptools 84.2.1 pyhe730653_0 conda-forge
