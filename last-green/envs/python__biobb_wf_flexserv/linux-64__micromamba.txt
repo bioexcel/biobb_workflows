@@ -44,7 +44,7 @@ freesasa-python 2.2.1 py313h07c4f96_1 conda-forge
 freetype 2.15.0 h7804f48_2 conda-forge
 gemmi 0.7.5 py313hbaa079c_0 conda-forge
 gmp 6.3.0 hfd2156b_3 conda-forge
-gmpy2 2.3.2 py313ha4a6282_2 conda-forge
+gmpy2 2.3.2 py313ha4a6282_3 conda-forge
 gromacs 2026.3 nompi_h26635d9_100 conda-forge
 hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 2.2.0 nompi_hc529623_100 conda-forge

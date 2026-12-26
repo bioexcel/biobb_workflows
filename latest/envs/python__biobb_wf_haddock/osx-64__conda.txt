@@ -27,7 +27,7 @@ freesasa-python 2.2.1 py312h2f459f6_1 conda-forge
 fsspec 2026.9.0 pyhd8ed1ab_0 conda-forge
 gemmi 0.7.5 py312h9493144_0 conda-forge
 gmp 6.3.0 h65442b7_3 conda-forge
-gmpy2 2.3.2 py312hb319121_2 conda-forge
+gmpy2 2.3.2 py312h83904e4_3 conda-forge
 haddock_biobb 2025.11 pyhdfd78af_0 bioconda
 idna 3.22 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
@@ -51,7 +51,7 @@ liblzma 5.8.5 ha1762fc_0 conda-forge
 libprotobuf 7.35.1 h33a1983_4 conda-forge
 libpython 3.12.16 h1b2126f_0_cpython conda-forge
 libsqlite 3.55.0 h1c5d342_100 conda-forge
-libtorch 2.15.0 cpu_mkl_hcb5877d_104 conda-forge
+libtorch 2.15.0 cpu_mkl_hcb5877d_106 conda-forge
 libuv 1.52.1 ha3d0635_1 conda-forge
 libxml2 2.15.4 h3e44c86_2 conda-forge
 libxml2-16 2.15.4 h44be935_2 conda-forge
@@ -91,7 +91,7 @@ python-gil 3.12.16 hd8ed1ab_0 conda-forge
 python-tzdata 2026.6 pyh5ded981_0 conda-forge
 python-xxhash 4.1.0 py312h11beffd_0 conda-forge
 python_abi 3.12 9_cp312 conda-forge
-pytorch 2.15.0 cpu_mkl_py312_h8a25895_104 conda-forge
+pytorch 2.15.0 cpu_mkl_py312_h8a25895_106 conda-forge
 pyyaml 6.0.5 py312hb2825a9_0 conda-forge
 readline 8.3 h79c474b_2 conda-forge
 referencing 0.37.0 pyhcf101f3_0 conda-forge
