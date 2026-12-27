@@ -1,0 +1,8 @@
+python=3.13
+biobb_mem==5.4.0
+biobb_io==5.4.0
+biobb_analysis==5.4.0
+anywidget
+plotly
+ambertools<26
+molviewspec>=1.8
