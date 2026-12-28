@@ -4,7 +4,7 @@ _python_abi3_support 1.0 hd8ed1ab_3 conda-forge
 acpype 2026.11.25 pyhd8ed1ab_0 conda-forge
 ambertools 26.0 cuda_None_nompi_py314h757aa3a_101 conda-forge
 annotated-doc 0.0.7 pyh5ded981_0 conda-forge
-annotated-types 0.8.0 pyhd8ed1ab_0 conda-forge
+annotated-types 0.9.0 pyhd8ed1ab_0 conda-forge
 arcp 0.2.1 pyhd8ed1ab_1 conda-forge
 arpack 3.9.1 nompi_hf03ea27_102 conda-forge
 attrs 26.1.0 pyhcf101f3_0 conda-forge
@@ -45,7 +45,7 @@ font-ttf-dejavu-sans-mono 2.37 hc364b38_1 conda-forge
 font-ttf-inconsolata 3.000 hc364b38_1 conda-forge
 font-ttf-source-code-pro 2.038 hc364b38_1 conda-forge
 font-ttf-ubuntu 0.83 hc364b38_5 conda-forge
-fontconfig 2.18.4 h4db4eae_0 conda-forge
+fontconfig 2.19.0 h4db4eae_0 conda-forge
 fonts-conda-ecosystem 1 hc364b38_1 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
 fonttools 4.69.1 py314h93e9acf_1 conda-forge
