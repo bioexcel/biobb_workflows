@@ -35,7 +35,7 @@ brotli 1.2.1 h505cf86_1 conda-forge
 brotli-bin 1.2.1 h9908984_1 conda-forge
 bzip2 1.0.8 hda65f42_10 conda-forge
 c-ares 1.34.9 hebe6cf0_0 conda-forge
-c-blosc2 3.9.2 h787d408_0 conda-forge
+c-blosc2 3.10.1 h787d408_0 conda-forge
 ca-certificates 2026.11.20 hbd8a1cb_0 conda-forge
 cairo 1.18.6 h9f5ca07_3 conda-forge
 certifi 2026.11.20 pyhd8ed1ab_0 conda-forge
@@ -49,7 +49,7 @@ cpython 3.14.11 py314hd8ed1ab_100 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 cyrus-sasl 2.1.28 h932d562_3 conda-forge
 dbus 1.16.2 he8c428d_2 conda-forge
-debugpy 1.8.22 py314hf3b331d_1 conda-forge
+debugpy 1.8.23 py314hf3b331d_0 conda-forge
 defusedxml 0.7.1 pyhd8ed1ab_0 conda-forge
 double-conversion 3.4.0 hd2095e1_1 conda-forge
 exceptiongroup 1.3.2 pyh5ded981_0 conda-forge
@@ -78,9 +78,9 @@ graphite2 1.3.15 h54a6638_1 conda-forge
 gromacs 2026.3 nompi_h26635d9_100 conda-forge
 h11 0.16.0 pyhcf101f3_1 conda-forge
 hdf4 4.2.15 h9bf83ae_9 conda-forge
-hdf5 2.3.1 mpi_mpich_h9d224eb_1 conda-forge
-httpcore2 2.18.2 pyh5ded981_0 conda-forge
-httpx2 2.18.2 pyh3e603af_0 conda-forge
+hdf5 2.3.1 mpi_openmpi_h36b4388_1 conda-forge
+httpcore2 2.18.4 pyh5ded981_0 conda-forge
+httpx2 2.18.4 pyheece7c1_0 conda-forge
 icu 79.1 py314hb486520_0 conda-forge
 idna 3.22 pyh5ded981_0 conda-forge
 importlib-metadata 10.2.0 pyh5ded981_0 conda-forge
@@ -92,7 +92,7 @@ isoduration 20.11.0 pyhd8ed1ab_1 conda-forge
 jedi 0.20.2 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
 joblib 1.6.0 pyhcf101f3_0 conda-forge
-json5 0.17.3 pyhd8ed1ab_0 conda-forge
+json5 0.18.0 pyhd8ed1ab_0 conda-forge
 jsonpointer 3.12 pyh5ded981_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
@@ -136,6 +136,7 @@ libedit 3.1.20260512 pl5321h373387f_0 conda-forge
 libegl 1.7.1 ha4b6fd6_1 conda-forge
 libegl-devel 1.7.1 ha4b6fd6_1 conda-forge
 libev 4.33 h280c20c_3 conda-forge
+libevent 2.1.12 h5348a74_2 conda-forge
 libexpat 2.11.0 hd2095e1_0 conda-forge
 libfabric 2.7.0 ha770c72_1 conda-forge
 libfabric1 2.7.0 hf0f7150_1 conda-forge
@@ -160,13 +161,14 @@ liblapack 3.11.0 12_h5e43f62_mkl conda-forge
 libllvm23 23.1.7 h1f54d52_0 conda-forge
 liblzma 5.8.5 h7cc23a3_0 conda-forge
 libmpdec 4.0.0 hb03c661_2 conda-forge
-libnetcdf 4.10.1 mpi_mpich_h0c1881d_4 conda-forge
+libnetcdf 4.10.1 mpi_openmpi_h04f7245_4 conda-forge
 libnghttp2 1.72.0 hc5e5977_0 conda-forge
 libnl 3.11.0 hb03c661_1 conda-forge
 libntlm 1.8 hebe6cf0_3 conda-forge
 libopengl 1.7.1 ha4b6fd6_1 conda-forge
 libpciaccess 0.19 hb03c661_1 conda-forge
-libpnetcdf 1.15.1 mpi_mpich_h8073dbe_200 conda-forge
+libpmix 5.0.8 h31fc519_4 conda-forge
+libpnetcdf 1.15.1 mpi_openmpi_h1de670d_0 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
 libpq 19.0 hf93e2bc_5 conda-forge
 libprotobuf 7.35.1 h8a00109_4 conda-forge
@@ -210,8 +212,7 @@ mkl 2026.1.0 hd2095e1_246 conda-forge
 molviewspec 1.8.1 pyhd8ed1ab_0 conda-forge
 mpc 1.4.1 ha2cb11d_0 conda-forge
 mpfr 4.2.2 ha2cb11d_1 conda-forge
-mpi 1.0.1 mpich conda-forge
-mpich 5.0.1 hfbb40bb_4 conda-forge
+mpi 1.0.1 openmpi conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
 narwhals 2.31.0 pyh5ded981_0 conda-forge
@@ -220,7 +221,7 @@ nbconvert-core 7.18.0 pyh5ded981_0 conda-forge
 nbformat 5.11.1 pyhcf101f3_0 conda-forge
 ncurses 6.6 hdb14827_1 conda-forge
 nest-asyncio2 1.7.4 pyh5ded981_0 conda-forge
-netcdf-fortran 4.6.4 mpi_mpich_h86e4f51_2 conda-forge
+netcdf-fortran 4.6.4 mpi_openmpi_hd6f6b24_2 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 nlopt 2.11.0 np2py314h813eab2_3 conda-forge
 notebook 7.7.0 pyh5ded981_0 conda-forge
@@ -233,6 +234,7 @@ onednn 3.15 omp_h64ed1e9_0 conda-forge
 opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
 openldap 2.7.2 hbc21106_1 conda-forge
+openmpi 5.0.11 hee33aa4_1 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 optree 0.20.0 py314hb3b7642_3 conda-forge
 overrides 7.7.0 pyhd8ed1ab_1 conda-forge
@@ -265,7 +267,7 @@ pydantic-core 2.50.5 py314h7e8cd81_0 conda-forge
 pygments 2.21.1 pyh5ded981_0 conda-forge
 pyparsing 3.3.4 pyh5ded981_0 conda-forge
 pyside6 6.12.1 py314h574d94f_1 conda-forge
-pytables 3.11.1 np2py314h3fade07_14 conda-forge
+pytables 3.12.0 np2py314h3fade07_0 conda-forge
 python 3.14.11 heae1dce_100_cp314 conda-forge
 python-abi3 3.14 hab9af60_3 conda-forge
 python-dateutil 4.0.0 pyh5ded981_0 conda-forge
@@ -319,6 +321,7 @@ typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 typing_utils 0.1.0 pyhd8ed1ab_1 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
+ucc 1.9.0 hbfe87b3_1 conda-forge
 ucx 1.22.0 h6cc3e34_1 conda-forge
 uri-template 1.3.0 pyhd8ed1ab_1 conda-forge
 urllib3 2.8.1 pyh5ded981_0 conda-forge

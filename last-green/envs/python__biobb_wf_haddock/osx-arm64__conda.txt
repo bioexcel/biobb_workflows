@@ -30,7 +30,7 @@ gmpy2 2.3.2 py312h8d27265_3 conda-forge
 haddock_biobb 2025.11 pyhdfd78af_0 bioconda
 idna 3.22 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
-jsonpickle 4.1.4 pyh5ded981_0 conda-forge
+jsonpickle 5.0.0 pyh5ded981_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
 kaleido-core 0.2.1 h27ca646_0 conda-forge

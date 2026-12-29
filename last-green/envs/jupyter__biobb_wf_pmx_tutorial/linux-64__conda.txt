@@ -48,7 +48,7 @@ contourpy 1.4.0 py314h5383ef5_3 conda-forge
 cpython 3.14.11 py314hd8ed1ab_100 conda-forge
 cycler 0.12.1 pyhcf101f3_2 conda-forge
 cyrus-sasl 2.1.28 h932d562_3 conda-forge
-debugpy 1.8.22 py314hf3b331d_1 conda-forge
+debugpy 1.8.23 py314hf3b331d_0 conda-forge
 defusedxml 0.7.1 pyhd8ed1ab_0 conda-forge
 eigen-abi 5.0.1.80 hf414acd_3 conda-forge
 executing 2.3.0 pyhd8ed1ab_0 conda-forge
@@ -77,8 +77,8 @@ gromacs 2026.3 nompi_h26635d9_100 conda-forge
 h11 0.16.0 pyhcf101f3_1 conda-forge
 hdf4 4.2.15 h9bf83ae_9 conda-forge
 hdf5 2.3.1 nompi_h0d949cc_1 conda-forge
-httpcore2 2.18.2 pyh5ded981_0 conda-forge
-httpx2 2.18.2 pyh3e603af_0 conda-forge
+httpcore2 2.18.4 pyh5ded981_0 conda-forge
+httpx2 2.18.4 pyheece7c1_0 conda-forge
 icu 79.1 py314hb486520_0 conda-forge
 idna 3.22 pyh5ded981_0 conda-forge
 importlib-metadata 10.2.0 pyh5ded981_0 conda-forge
@@ -90,7 +90,7 @@ isoduration 20.11.0 pyhd8ed1ab_1 conda-forge
 jedi 0.20.2 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
 joblib 1.6.0 pyhcf101f3_0 conda-forge
-json5 0.17.3 pyhd8ed1ab_0 conda-forge
+json5 0.18.0 pyhd8ed1ab_0 conda-forge
 jsonpointer 3.12 pyh5ded981_0 conda-forge
 jsonschema 4.26.0 pyhcf101f3_1 conda-forge
 jsonschema-specifications 2025.9.1 pyhcf101f3_0 conda-forge
