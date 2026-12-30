@@ -58,7 +58,7 @@ gmpy2 2.3.2 py314h1867f89_3 conda-forge
 graphite2 1.3.15 h54a6638_1 conda-forge
 gromacs 2026.3 nompi_h26635d9_100 conda-forge
 hdf4 4.2.15 h9bf83ae_9 conda-forge
-hdf5 2.3.1 mpi_openmpi_h36b4388_1 conda-forge
+hdf5 2.3.1 mpi_mpich_h9d224eb_1 conda-forge
 icu 79.1 py314hb486520_0 conda-forge
 idna 3.22 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
@@ -83,7 +83,6 @@ libcurl 8.24.0 h4c5f8ca_0 conda-forge
 libdeflate 1.27 h3e2fecd_0 conda-forge
 libedit 3.1.20260512 pl5321h373387f_0 conda-forge
 libev 4.33 h280c20c_3 conda-forge
-libevent 2.1.12 h5348a74_2 conda-forge
 libexpat 2.11.0 hd2095e1_0 conda-forge
 libfabric 2.7.0 ha770c72_1 conda-forge
 libfabric1 2.7.0 hf0f7150_1 conda-forge
@@ -102,11 +101,10 @@ libjpeg-turbo 3.2.2 hebe6cf0_2 conda-forge
 liblapack 3.11.0 12_h5e43f62_mkl conda-forge
 liblzma 5.8.5 h7cc23a3_0 conda-forge
 libmpdec 4.0.0 hb03c661_2 conda-forge
-libnetcdf 4.10.1 mpi_openmpi_h04f7245_4 conda-forge
+libnetcdf 4.10.1 mpi_mpich_h0c1881d_4 conda-forge
 libnghttp2 1.72.0 hc5e5977_0 conda-forge
 libnl 3.11.0 hb03c661_1 conda-forge
-libpmix 5.0.8 h31fc519_4 conda-forge
-libpnetcdf 1.15.1 mpi_openmpi_h1de670d_0 conda-forge
+libpnetcdf 1.15.1 mpi_mpich_h8073dbe_200 conda-forge
 libpng 1.6.59 h922cc85_0 conda-forge
 libprotobuf 7.35.1 h8a00109_4 conda-forge
 libpsl 0.23.3 h7fe8442_0 conda-forge
@@ -141,12 +139,13 @@ mdurl 0.1.2 pyhd8ed1ab_1 conda-forge
 mkl 2026.1.0 hd2095e1_246 conda-forge
 mpc 1.4.1 ha2cb11d_0 conda-forge
 mpfr 4.2.2 ha2cb11d_1 conda-forge
-mpi 1.0.1 openmpi conda-forge
+mpi 1.0.1 mpich conda-forge
+mpich 5.0.1 hfbb40bb_4 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
 narwhals 2.31.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hdb14827_1 conda-forge
-netcdf-fortran 4.6.4 mpi_openmpi_hd6f6b24_2 conda-forge
+netcdf-fortran 4.6.4 mpi_mpich_h86e4f51_2 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 nlopt 2.11.0 np2py314h813eab2_3 conda-forge
 numba 0.68.1 py314hf3b331d_1 conda-forge
@@ -156,7 +155,6 @@ ocl-icd 2.3.4 h7cc23a3_2 conda-forge
 onednn 3.15 omp_h64ed1e9_0 conda-forge
 opencl-headers 2025.06.13 hcee39b2_1 conda-forge
 openjpeg 2.5.4 heb1ab33_2 conda-forge
-openmpi 5.0.11 hee33aa4_1 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 optree 0.20.0 py314hb3b7642_3 conda-forge
 packaging 26.4 pyhc364b38_0 conda-forge
@@ -213,7 +211,6 @@ typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
-ucc 1.9.0 hbfe87b3_1 conda-forge
 ucx 1.22.0 h6cc3e34_1 conda-forge
 urllib3 2.8.1 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 h280c20c_0 conda-forge

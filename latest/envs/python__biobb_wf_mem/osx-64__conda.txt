@@ -43,7 +43,7 @@ font-ttf-dejavu-sans-mono 2.37 hc364b38_1 conda-forge
 font-ttf-inconsolata 3.000 hc364b38_1 conda-forge
 font-ttf-source-code-pro 2.038 hc364b38_1 conda-forge
 font-ttf-ubuntu 0.83 hc364b38_5 conda-forge
-fontconfig 2.18.4 h0555eca_0 conda-forge
+fontconfig 2.19.0 h2efa0b7_0 conda-forge
 fonts-conda-ecosystem 1 hc364b38_1 conda-forge
 fonts-conda-forge 1 hc364b38_1 conda-forge
 fonttools 4.69.1 py312hb2825a9_1 conda-forge
