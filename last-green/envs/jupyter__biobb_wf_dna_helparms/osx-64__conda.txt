@@ -241,7 +241,7 @@ tk 8.6.13 ha6c374e_4 conda-forge
 tornado 6.6.2 py314hb344954_0 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
 truststore 0.10.5 pyh5ded981_0 conda-forge
-turbohtml 1.18.2 py314hb344954_0 conda-forge
+turbohtml 1.19.0 py314hb344954_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
