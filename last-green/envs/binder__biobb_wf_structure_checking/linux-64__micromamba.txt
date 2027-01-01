@@ -182,13 +182,13 @@ tbb 2023.2.0 haa8c3ee_0 conda-forge
 tcm 1.6.0 haa8c3ee_0 conda-forge
 tk 8.6.13 noxft_h1df4ec4_4 conda-forge
 traitlets 5.16.1 pyhcf101f3_0 conda-forge
-typer 0.33.0 pyh5ded981_0 conda-forge
+typer 0.35.0 pyh5ded981_0 conda-forge
 typing-extensions 4.16.0 h69aa097_0 conda-forge
 typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
 urllib3 2.8.1 pyh5ded981_0 conda-forge
-wcwidth 0.9.6 py311hd139983_0 conda-forge
+wcwidth 0.9.7 py311hd139983_0 conda-forge
 widgetsnbextension 4.0.16 pyhd8ed1ab_0 conda-forge
 xmltodict 1.1.1 pyh5ded981_0 conda-forge
 xorg-libice 1.1.2 h280c20c_0 conda-forge

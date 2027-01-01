@@ -1,4 +1,4 @@
 os=Ubuntu 26.04.1 LTS
-image=20261214.36.1
+image=20261220.41.1
 python=3.14.4
 glibc=2.43

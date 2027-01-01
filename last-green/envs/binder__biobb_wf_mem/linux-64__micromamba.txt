@@ -220,7 +220,7 @@ typing-inspection 0.4.5 pyh5ded981_0 conda-forge
 typing_extensions 4.16.0 pyhcf101f3_0 conda-forge
 tzdata 2026e h5d301ff_0 conda-forge
 urllib3 2.8.1 pyh5ded981_0 conda-forge
-wcwidth 0.9.6 py311hd139983_0 conda-forge
+wcwidth 0.9.7 py311hd139983_0 conda-forge
 widgetsnbextension 4.0.16 pyhd8ed1ab_0 conda-forge
 wrapt 2.5.2 py313h2af15c8_1 conda-forge
 xorg-libice 1.1.2 h280c20c_0 conda-forge

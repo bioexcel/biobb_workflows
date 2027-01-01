@@ -324,7 +324,7 @@ ucx 1.22.0 h6cc3e34_1 conda-forge
 uri-template 1.3.0 pyhd8ed1ab_1 conda-forge
 urllib3 2.8.1 pyh5ded981_0 conda-forge
 wayland 1.26.0 hc1c935e_2 conda-forge
-wcwidth 0.9.6 py311hd139983_0 conda-forge
+wcwidth 0.9.7 py311hd139983_0 conda-forge
 webcolors 26.12.1 pyhd8ed1ab_0 conda-forge
 websocket-client 1.9.2 pyh5ded981_1 conda-forge
 widgetsnbextension 4.0.16 pyhd8ed1ab_0 conda-forge
