@@ -77,7 +77,7 @@ msgpack-python 1.2.4 py313h2551ef2_1 conda-forge
 narwhals 2.31.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hdb14827_1 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
-numpy 2.5.5 py313hb5f73ae_1 conda-forge
+numpy 2.6.0 py313hb5f73ae_0 conda-forge
 onednn 3.15 omp_h64ed1e9_0 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 optree 0.20.0 py313h6bdb861_3 conda-forge

@@ -122,7 +122,7 @@ nest-asyncio2 1.7.4 pyh5ded981_0 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 notebook 7.7.0 pyh5ded981_0 conda-forge
 notebook-shim 0.2.4 pyhd8ed1ab_1 conda-forge
-numpy 2.5.5 py313hb5f73ae_1 conda-forge
+numpy 2.6.0 py313hb5f73ae_0 conda-forge
 onednn 3.15 omp_h64ed1e9_0 conda-forge
 openssl 3.6.5 h781a0a9_0 conda-forge
 optree 0.20.0 py313h6bdb861_3 conda-forge
@@ -146,7 +146,7 @@ pure_eval 0.2.4 pyhd8ed1ab_0 conda-forge
 pybind11 3.1.0 pyh293190f_0 conda-forge
 pybind11-abi 12 hc364b38_0 conda-forge
 pybind11-global 3.1.0 pyh648e204_0 conda-forge
-pycparser 3.12 pyh5ded981_1 conda-forge
+pycparser 3.13 pyh5ded981_0 conda-forge
 pydantic 2.14.4 pyh5ded981_0 conda-forge
 pydantic-core 2.50.5 py313ha296275_0 conda-forge
 pygments 2.21.1 pyh5ded981_0 conda-forge
@@ -173,7 +173,7 @@ rocrate 0.17.0 pyhd8ed1ab_0 conda-forge
 rpds-py 2026.12.2 py313ha296275_0 conda-forge
 scikit-build-core 1.2.1 pyhcb39dcd_0 conda-forge
 scipy 1.18.1 py313hb5f73ae_5 conda-forge
-send2trash 2.2.0 pyh4a3486f_0 conda-forge
+send2trash 2.3.0 pyh4a3486f_0 conda-forge
 setuptools 84.2.1 pyhe730653_0 conda-forge
 six 1.17.0 pyhe01879c_1 conda-forge
 sleef 3.9.0 h8b5b50b_1 conda-forge

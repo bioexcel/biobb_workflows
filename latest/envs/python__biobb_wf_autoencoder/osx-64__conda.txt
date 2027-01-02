@@ -58,7 +58,7 @@ gmpy2 2.3.2 py314h99179dc_3 conda-forge
 graphite2 1.3.15 h2fb4741_1 conda-forge
 gromacs 2026.3 nompi_h77463b1_100 conda-forge
 hdf4 4.2.15 hbb1a10c_9 conda-forge
-hdf5 2.3.1 nompi_hd0bba3f_1 conda-forge
+hdf5 2.3.1 mpi_mpich_hb74dcaf_1 conda-forge
 icu 79.1 py314h75928e5_0 conda-forge
 idna 3.22 pyh5ded981_0 conda-forge
 jinja2 3.1.6 pyhcf101f3_1 conda-forge
@@ -83,6 +83,8 @@ libdeflate 1.27 h2cdcf78_0 conda-forge
 libedit 3.1.20260512 pl5321hba2e2ab_0 conda-forge
 libev 4.33 ha3d0635_3 conda-forge
 libexpat 2.11.0 h3332baf_0 conda-forge
+libfabric 2.7.0 h694c41f_1 conda-forge
+libfabric1 2.7.0 h75c7e09_1 conda-forge
 libffi 3.7.0 h6b3a05b_1 conda-forge
 libfreetype 2.15.0 h9b258c2_2 conda-forge
 libfreetype6 2.15.0 h7638e2d_2 conda-forge
@@ -98,8 +100,9 @@ libjpeg-turbo 3.2.2 h5a9b756_2 conda-forge
 liblapack 3.9.0 20_osx64_mkl conda-forge
 liblzma 5.8.5 ha1762fc_0 conda-forge
 libmpdec 4.0.0 ha1e9b39_2 conda-forge
-libnetcdf 4.10.1 nompi_h1c1b53a_204 conda-forge
+libnetcdf 4.10.1 mpi_mpich_hb66ec75_4 conda-forge
 libnghttp2 1.72.0 hb4d0c77_0 conda-forge
+libpnetcdf 1.15.1 mpi_mpich_h0ac669a_200 conda-forge
 libpng 1.6.59 h4382c61_0 conda-forge
 libprotobuf 7.35.1 h33a1983_4 conda-forge
 libpsl 0.23.3 hea47725_0 conda-forge
@@ -129,11 +132,13 @@ mdurl 0.1.2 pyhd8ed1ab_1 conda-forge
 mkl 2023.2.0 h694c41f_50502 conda-forge
 mpc 1.4.1 ha50206a_0 conda-forge
 mpfr 4.2.2 ha50206a_1 conda-forge
+mpi 1.0.1 mpich conda-forge
+mpich 5.0.1 hef9d0c2_4 conda-forge
 mpmath 1.4.1 pyhd8ed1ab_0 conda-forge
 munkres 1.1.4 pyhd8ed1ab_1 conda-forge
 narwhals 2.31.0 pyh5ded981_0 conda-forge
 ncurses 6.6 hcc0dc9a_1 conda-forge
-netcdf-fortran 4.6.4 nompi_h4de1b4c_102 conda-forge
+netcdf-fortran 4.6.4 mpi_mpich_h8ebe640_2 conda-forge
 networkx 3.7 pyhc364b38_0 conda-forge
 nlopt 2.11.0 np2py314h788c4e2_3 conda-forge
 numba 0.68.1 py314h967db88_1 conda-forge
